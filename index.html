@@ -1435,12 +1435,13 @@ body.cover-open{overflow:hidden}
 .breath.win{background:radial-gradient(circle at 40% 35%, #FBF1DC, #F2D9A8);box-shadow:0 0 0 5px rgba(224,172,90,.18), inset 0 0 0 1px rgba(192,128,54,.22);animation:breathWin .9s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes breathWin{0%{transform:scale(.92)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
 
-.journey-win{display:flex;align-items:center;gap:11px;margin:0 0 14px;padding:12px 13px;border-radius:16px;
+.journey-win{display:flex;flex-wrap:wrap;align-items:center;gap:10px 11px;margin:0 0 14px;padding:12px 13px;border-radius:16px;
   background:linear-gradient(135deg,#FCF4E3,#EEF6F0);border:1px solid #E8D9BA;box-shadow:0 8px 20px rgba(140,110,55,.12)}
 .journey-win img{flex:0 0 auto;width:52px;height:62px;border-radius:12px;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 10px rgba(103,86,50,.16)}
+.journey-win div{flex:1 1 auto;min-width:0}
 .journey-win b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
 .journey-win span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#6E6350;line-height:1.5}
-.journey-win button{flex:0 0 auto;margin-left:auto;min-height:42px;padding:0 12px;border-radius:11px;border:1px solid #D8C9A8;background:#fff;color:#6B5527;font-size:12.5px;font-weight:800;white-space:nowrap}
+.journey-win button{flex:1 1 100%;margin-left:0;min-height:44px;padding:0 12px;border-radius:11px;border:1px solid #D8C9A8;background:#fff;color:#6B5527;font-size:13px;font-weight:800;white-space:nowrap}
 .journey-win.is-new{animation:rewardIn .7s cubic-bezier(.2,1.2,.4,1) both}
 
 .cq-quote{margin:14px 0 0;padding:12px 12px 11px;border-radius:14px;background:#FBF6EA;border:1px solid #EBDCBC;text-align:left}
