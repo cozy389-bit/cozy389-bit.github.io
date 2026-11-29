@@ -3588,7 +3588,7 @@ body.cover-open{overflow:hidden}
       if (sel.length) { note.textContent = '노트에 ' + sel.length + '조각을 담았어요 · 아래 📖 나의 숲 노트에서 확인해 보세요'; }
     }
     var sub = $('noteOpenSub');
-    if (sub) { sub.textContent = notePieceCount() ? '오늘 남긴 ' + notePieceCount() + '조각 · 나만의 작은 책' : '오늘 남긴 조각이 나만의 작은 책이 돼요'; }
+    if (sub) { sub.textContent = recordPieceCount() ? '오늘 남긴 ' + recordPieceCount() + '조각 · 나만의 작은 책' : '오늘 남긴 조각이 나만의 작은 책이 돼요'; }
   }
   function toggleTone(id){
     var sel = toneList();
@@ -3723,7 +3723,7 @@ body.cover-open{overflow:hidden}
       box.innerHTML = html;
     }
     var sub = $('noteOpenSub');
-    if (sub) { sub.textContent = notePieceCount() ? '오늘 남긴 ' + notePieceCount() + '조각 · 나만의 작은 책' : '오늘 남긴 조각이 나만의 작은 책이 돼요'; }
+    if (sub) { sub.textContent = recordPieceCount() ? '오늘 남긴 ' + recordPieceCount() + '조각 · 나만의 작은 책' : '오늘 남긴 조각이 나만의 작은 책이 돼요'; }
     var keep = $('noteKeepDone');
     if (keep && state.noteKeeps && state.noteKeeps.length) {
       keep.hidden = false;
