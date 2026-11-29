@@ -3141,7 +3141,7 @@ body.cover-open{overflow:hidden}
       </div>
       <div class="sheet-body">
         <div class="letter-meta">
-          <img src="assets/tori-min-note.jpg" alt="궁금한 얼굴로 살펴보는 초미니멀 도토리 토리">
+          <img src="assets/tori-min-write.jpg" alt="안경을 쓰고 쪽지를 쓴 초미니멀 도토리 토리">
           <span id="letterDate">어제의 쪽지</span>
         </div>
         <div class="letter-paper" id="letterPaper"></div>
@@ -3762,6 +3762,9 @@ body.cover-open{overflow:hidden}
       paintHome();
       paintCover();
     }
+    var cqf = $('cqToriFace');
+    if (cqf && TORI_FACES && TORI_FACES.cheer) { cqf.setAttribute('src', TORI_FACES.cheer.src); cqf.setAttribute('alt', TORI_FACES.cheer.alt); }
+    toriFaceAndMood('cheer');
     $('cqStage').hidden = true;
     $('cqSwitch').hidden = true;
     $('cqBack').hidden = false;
@@ -5638,6 +5641,12 @@ body.cover-open{overflow:hidden}
     }
     /* 어떤 길로 들어와도 토리는 그 섬을 기억해요 (문 기억과 기분 상태는 따로) */
     if (islandKey) { toriRecordDoor(islandKey, 'island'); }
+    /* 섬·노트·가방·쪽지·살롱 — 들어간 자리에 어울리는 표정으로 바뀝니다 */
+    if (islandKey) { toriFaceAndMood((typeof TORI_ISLAND_FACE !== 'undefined' && TORI_ISLAND_FACE[islandKey]) || 'wave'); }
+    else if (id === 'sheetNote') { toriFaceAndMood('write'); }
+    else if (id === 'sheetBag') { toriFaceAndMood('cheer'); }
+    else if (id === 'sheetLetter') { toriFaceAndMood('write'); }
+    else if (id === 'sheetSalon') { toriFaceAndMood('hug'); }
     var o = $(id);
     o.hidden = false;
     openSheetEl = o;
@@ -5691,8 +5700,7 @@ body.cover-open{overflow:hidden}
     }
     if (cnt >= 4) {
       /* 네 섬 완주 — 토리와 함께 한 번 더 축하해요 */
-      toriSetMood('다정함');
-      toriFace('cheer');
+      toriFaceAndMood('cheer');
       toriSay('<b>네 섬을 모두 돌았어요.</b> 오늘의 산책이 완성됐어요 — 안개가 다 걷혔습니다. 남은 건 노트에 다 담아 두었어요.', 90000);
       toast('🎉 네 섬 완주! 오늘의 산책이 완성됐어요');
       return;
@@ -6031,6 +6039,7 @@ body.cover-open{overflow:hidden}
     }
     save();
     if (gain) { addSeeds(gain, ev); }
+    if (!was) { toriFaceAndMood('active', true); }
     paintMeal();
     paintGuild();
     paintFeed();
@@ -6064,7 +6073,7 @@ body.cover-open{overflow:hidden}
     if (first) { addSeeds(5); }
     paintSeedHints();
     paintNote();
-    toriFace('cheer');
+    toriFaceAndMood('tea');
     toriSay('세 번의 숨을 같이 골랐어요. <b>어깨가 조금 내려간 것 같아요.</b>' + (first ? ' 호흡도 노트에 한 조각으로 남겨 뒀습니다.' : ' 오늘은 이미 한 번 채웠으니, 세는 대신 쉬어 가세요.'), 60000);
   }
   function breathCycle(){
@@ -6598,7 +6607,13 @@ body.cover-open{overflow:hidden}
     '문장 수집가': ['#5B7099', '#EBF0F5', '#D3DEEA'],
     '느긋함': ['#5F6E52', '#EFF2E6', '#DCE2CC'],
     '이슬': ['#3F7D57', '#EAF3ED', '#CDE2D6'],
-    '밤 산책': ['#4A5A72', '#EAEDF4', '#D4DAE7']
+    '밤 산책': ['#4A5A72', '#EAEDF4', '#D4DAE7'],
+    '졸림': ['#4A5A72', '#EAEDF4', '#D4DAE7'],
+    '파이팅': ['#2E5E4E', '#E9F1EC', '#CFE3D6'],
+    '집중': ['#4A6288', '#EBF0F5', '#D3DEEA'],
+    '반짝임': ['#A06B20', '#FBF1E1', '#EDDCBF'],
+    '온기': ['#B0563C', '#FBEDE6', '#EFD8CD'],
+    '호기심': ['#5B7099', '#EBF0F5', '#D3DEEA']
   };
   var TORI_STORIES = [
     { t: '잘한 일을 세는 날보다, 아무 일도 안 일어난 날을 세는 연습도 필요해요.', m: '다정함' },
@@ -6615,22 +6630,39 @@ body.cover-open{overflow:hidden}
     { t: '도토리는 작아도 숲을 만들어요. 오늘 하신 작은 일도 그런 거예요.', m: '너그러움' }
   ];
   var TORI_KEYWORDS = ['엄마', '아빠', '아이', '딸', '아들', '남편', '아내', '가족', '친구', '동료', '제자', '책', '원고', '글', '강의', '수업', '일', '회사', '돈', '건강', '잠', '밥', '산책', '마음', '걱정', '후회', '기쁨', '고마움', '외로움', '그리움', '설렘', '피곤', '아프', '병원', '운동', '집', '창문', '커피', '차', '노래', '꽃', '여행', '숲'];
-  /* 토리 표정 4종 — 상황에 따라 이미지가 바뀝니다 */
+  /* 토리 표정 8종 — 상황·시간대·섬·모임방에 따라 이미지가 바뀝니다 */
   var TORI_FACES = {
     wave: { src: 'assets/tori-min-wave.jpg', alt: '인사하는 초미니멀 도토리 숲지기 토리' },
     tea: { src: 'assets/tori-min-tea.jpg', alt: '찻잔 곁에서 눈 감고 미소 짓는 초미니멀 도토리 토리' },
     cheer: { src: 'assets/tori-min-cheer.jpg', alt: '반달 눈웃음으로 응원하는 초미니멀 도토리 토리' },
-    note: { src: 'assets/tori-min-note.jpg', alt: '나뭇잎 곁에서 궁금한 얼굴을 하는 초미니멀 도토리 토리' }
+    note: { src: 'assets/tori-min-note.jpg', alt: '나뭇잎 곁에서 궁금한 얼굴을 하는 초미니멀 도토리 토리' },
+    sleep: { src: 'assets/tori-min-sleep.jpg', alt: '초승달 곁에서 눈 감고 포근히 잠든 초미니멀 도토리 토리' },
+    active: { src: 'assets/tori-min-active.jpg', alt: '이마에 땀방울 하나, 의욕 넘치는 초미니멀 도토리 토리' },
+    write: { src: 'assets/tori-min-write.jpg', alt: '동그란 안경을 쓰고 연필을 든 초미니멀 도토리 토리' },
+    hug: { src: 'assets/tori-min-hug.jpg', alt: '볼이 발그레하게 웃으며 작은 하트를 띄운 초미니멀 도토리 토리' }
   };
+  /* 표정과 상태 배지는 한 몸으로 — 배지가 표정과 어긋나지 않게 짝을 맞춥니다 */
+  var TORI_FACE_MOOD = {
+    wave: '느긋함', tea: '다정함', cheer: '반짝임', note: '호기심',
+    sleep: '졸림', active: '파이팅', write: '집중', hug: '온기'
+  };
+  /* 시간대 · 섬 · 모임방마다 어울리는 표정 */
+  var TORI_SLOT_FACE = { morning: 'wave', day: 'wave', evening: 'tea', night: 'sleep' };
+  /* 시간대 인사에 붙는 배지 — 표정과 어긋나지 않는 선에서 시간대의 색을 남깁니다 */
+  var TORI_SLOT_BADGE = { morning: '이슬', day: '느긋함', evening: '다정함', night: '졸림' };
+  var TORI_ISLAND_FACE = { forest: 'active', onsen: 'hug', library: 'write', atelier: 'note' };
+  var TORI_ROOM_FACE = { artway: 'write', eating: 'active', posture: 'active', travel: 'note' };
   /* 첫 화면은 가방 멘 토리 — 방 안 초미니멀 도토리와 분리 */
   var TORI_COVER_FACES = {
     wave: { src: 'assets/tori-wave.jpg', alt: '가방을 메고 손을 흔들며 인사하는 도토리 숲지기 토리' },
     tea: { src: 'assets/tori-tea.jpg', alt: '따뜻한 찻잔을 두 손에 들고 미소 짓는 도토리 숲지기 토리' }
   };
   var TORI_MOOD_FACE = {
-    '다정함': 'tea', '너그러움': 'wave', '관찰자': 'note', '솔직함': 'wave',
-    '안내자': 'wave', '질문': 'note', '현실주의': 'tea', '문장 수집가': 'note',
-    '느긋함': 'tea', '이슬': 'wave', '밤 산책': 'tea'
+    '다정함': 'tea', '너그러움': 'hug', '관찰자': 'note', '솔직함': 'wave',
+    '안내자': 'wave', '질문': 'note', '현실주의': 'tea', '문장 수집가': 'write',
+    '느긋함': 'wave', '이슬': 'wave', '밤 산책': 'sleep',
+    '반짝임': 'cheer', '집중': 'write', '파이팅': 'active', '졸림': 'sleep',
+    '온기': 'hug', '호기심': 'note'
   };
   var toriFaceNow = 'wave';
   function toriPreload(){
@@ -6661,14 +6693,27 @@ body.cover-open{overflow:hidden}
       window.setTimeout(function(){ box.classList.remove('is-pop'); }, 560);
     }
   }
+  /* 표정과 배지를 함께 바꾸는 기본 통로 — 상황 전환은 이 함수로 */
+  var toriCtx = { kind: '', at: 0 };
+  function toriFaceAndMood(kind, quiet){
+    var k = (typeof TORI_FACES !== 'undefined' && TORI_FACES[kind]) ? kind : 'wave';
+    toriFace(k, quiet);
+    toriSetMood(TORI_FACE_MOOD[k] || toriSlotMood());
+    toriCtx.kind = k;
+    toriCtx.at = Date.now();
+  }
+  /* 방금 다녀온 자리의 표정은 10분간 기억해요 */
+  function toriRecentFace(){
+    if (toriCtx.kind && (Date.now() - toriCtx.at) < 10 * 60000) { return toriCtx.kind; }
+    return '';
+  }
   function toriIdleFace(){
-    var slot = toriSlot();
-    return (slot === 'evening' || slot === 'night') ? 'tea' : 'wave';
+    return TORI_SLOT_FACE[toriSlot()] || 'wave';
   }
   function toriFaceForMood(tag){
     var want = TORI_MOOD_FACE[tag] || 'wave';
     if (want !== toriFaceNow) { return want; }
-    var ring = ['cheer', 'tea', 'wave', 'note'];
+    var ring = ['cheer', 'tea', 'hug', 'write', 'note', 'active', 'wave', 'sleep'];
     var i = ring.indexOf(toriFaceNow);
     return ring[(i + 1) % ring.length];
   }
@@ -6692,7 +6737,8 @@ body.cover-open{overflow:hidden}
     var h = new Date().getHours();
     if (h >= 5 && h < 11) { return 'morning'; }
     if (h >= 11 && h < 17) { return 'day'; }
-    if (h >= 17 && h < 22) { return 'evening'; }
+    if (h >= 17 && h < 21) { return 'evening'; }
+    /* 밤은 21시부터 새벽 4시 59분까지 — 이 시간에는 토리가 졸린 얼굴이에요 */
     return 'night';
   }
   function toriTodayStamp(){
@@ -6866,9 +6912,14 @@ body.cover-open{overflow:hidden}
     line.classList.remove('is-new');
     void line.offsetWidth;
     line.classList.add('is-new');
-    ks.moodTag = built.mood;
-    toriSetMood(built.mood);
-    toriFace(toriIdleFace(), true);
+    var slotFace = toriIdleFace();
+    var idle = toriRecentFace() || slotFace;
+    var badge = (idle === slotFace)
+      ? (TORI_SLOT_BADGE[toriSlot()] || TORI_FACE_MOOD[idle])
+      : (TORI_FACE_MOOD[idle] || built.mood);
+    ks.moodTag = badge;
+    toriSetMood(badge);
+    toriFace(idle, true);
     paintCoverTori();
   }
   function paintCoverTori(){
@@ -6913,8 +6964,7 @@ body.cover-open{overflow:hidden}
       toriCloseReply();
       var line = $('toriLine');
       if (line && groundLine) { line.innerHTML = groundLine; }
-      toriSetMood(toriSlotMood());
-      toriFace(toriIdleFace());
+      toriFaceAndMood(toriIdleFace());
       return;
     }
     toriOpen = kind;
@@ -7000,8 +7050,7 @@ body.cover-open{overflow:hidden}
   function toriWhere(){
     var slot = TORI_SLOT[toriSlot()].label;
     var rec = toriRecommend();
-    toriSetMood('안내자');
-    toriFace('note');
+    toriFaceAndMood('note');
     var html;
     if (rec) {
       html = '<p class="treply-head">지금 토리의 추천 · ' + slot + ' · 아직 안 가 본 섬</p>'
@@ -7036,10 +7085,10 @@ body.cover-open{overflow:hidden}
     var s = TORI_STORIES[i];
     ks.storyIdx = (i + 1) % TORI_STORIES.length;
     if (ks.seen.indexOf(i) === -1) { ks.seen.push(i); }
-    ks.moodTag = s.m;
+    var wantFace = toriFaceForMood(s.m);
+    ks.moodTag = TORI_FACE_MOOD[wantFace] || s.m;
     save();
-    toriSetMood(s.m);
-    toriFace(toriFaceForMood(s.m));
+    toriFaceAndMood(wantFace);
     toriNod();
     var n = ks.seen.length;
     var head = n >= TORI_STORIES.length
@@ -7054,8 +7103,7 @@ body.cover-open{overflow:hidden}
     var prog = toriProgress();
     var pcs = recordPieces();
     var hasAny = pcs.length > 0 || prog.count > 0 || state.seeds > 0;
-    toriSetMood(hasAny ? '너그러움' : '안내자');
-    toriFace(hasAny ? 'cheer' : 'note');
+    toriFaceAndMood(hasAny ? 'cheer' : 'note');
     var notes = recordPieceCount();
     var badges = toriBadgeCount();
     var g = toriGoal();
@@ -7361,6 +7409,7 @@ body.cover-open{overflow:hidden}
         if (state.steps[k]) {
           var lv = FOREST_LEVELS[forestMode()], c = 0, i;
           for (i = 0; i < lv.keys.length; i++) { if (state.steps[lv.keys[i]]) { c++; } }
+          toriFaceAndMood('active', true);
           toast(c === 1 ? '첫 걸음이에요 · 하나만 해도 오늘은 충분해요'
             : (c === 2 ? '두 걸음째 · 절반 넘었어요'
             : '세 걸음 다 채웠어요 · 미션 완료를 누르면 스탬프가 찍혀요'));
@@ -7784,6 +7833,7 @@ body.cover-open{overflow:hidden}
       save();
       closeSheet($('sheetSalon'));
       paintSalon();
+      toriFaceAndMood('hug');
       $('screens').scrollTop = 0;
       if (first) { addSeeds(5, ev); }
       var shared = shareGift('shareSalon', ev);
@@ -7960,8 +8010,7 @@ body.cover-open{overflow:hidden}
     save();
     paintBag();
     paintBagSheet(true);
-    toriSetMood('다정함');
-    toriFace('cheer');
+    toriFaceAndMood('cheer');
     toriSay('<b>가방에서 ' + esc(pick.name) + '을 꺼냈어요.</b> ' + esc(BAG_LINES[pick.id] || ''), 90000);
     toast('🎒 오늘의 수집품 · ' + pick.name);
   }
@@ -8581,6 +8630,8 @@ body.cover-open{overflow:hidden}
     pendingPhoto = null;
     pendingPhotoUrl = '';
     paintRooms();
+    /* 모임방 성격에 맞춰 토리도 표정을 바꿉니다 */
+    toriFaceAndMood((typeof TORI_ROOM_FACE !== 'undefined' && TORI_ROOM_FACE[id]) || 'note');
     $('screens').scrollTop = 0;
   }
   function toggleMeet(id, ev){
@@ -8593,7 +8644,7 @@ body.cover-open{overflow:hidden}
       if (joined > m.cap) { toast('정원이 마감됐어요'); return; }
       st.meet[id] = stampNow();
       toast('체험용 신청이에요 · 실제 모임은 아직 열리지 않았어요');
-      toriSetMood('다정함'); toriFace('cheer');
+      toriFaceAndMood('cheer');
       toriSay('<b>체험용 신청을 눌러 보셨네요.</b> 실제 모임은 1기에서 열려요. 그때 이 자리에서 다시 안내해 드릴게요.', 70000);
     } else {
       delete st.meet[id];
@@ -8689,10 +8740,12 @@ body.cover-open{overflow:hidden}
     $('screens').scrollTop = scroll;
     if (firstToday) { addSeeds(5, ev); }
     if (stamped) {
-      toriSetMood('너그러움'); toriFace('cheer');
+      toriFaceAndMood('cheer');
       toriSay('<b>' + roomStampDays(room.id).length + '칸째 도장이에요.</b> 오늘 사진 한 장이 내일의 나를 조금 편하게 할 거예요.', 70000);
       toast('오늘 칸에 도장을 찍었어요 · +5 씨앗');
     } else {
+      /* 오늘 칸은 이미 찍었어도, 운동·식사 방에 남긴 인증은 활력 표정으로 */
+      toriFaceAndMood(room.kind === 'challenge' ? 'active' : 'note');
       toast(firstToday ? '인증을 남겼어요 · +5 씨앗' : '인증을 남겼어요');
     }
   }
@@ -8717,6 +8770,7 @@ body.cover-open{overflow:hidden}
     if (!st.artway.weeks[week] || !Array.isArray(st.artway.weeks[week])) { st.artway.weeks[week] = [false, false, false, false]; }
     var w = st.artway.weeks[week];
     w[idx] = !w[idx];
+    var onNow = !!w[idx];
     var all = w[0] && w[1] && w[2] && w[3];
     if (all && !st.artway.done[week]) { st.artway.done[week] = todayKey(); }
     if (!all && st.artway.done[week]) { delete st.artway.done[week]; }
@@ -8728,8 +8782,9 @@ body.cover-open{overflow:hidden}
     paintRooms();
     $('screens').scrollTop = scroll;
     if (pay) { addSeeds(10); }
+    if (!all && onNow) { toriFaceAndMood('write'); }
     if (all) {
-      toriSetMood('다정함'); toriFace('cheer');
+      toriFaceAndMood('cheer');
       toriSay('<b>' + week + '주차 도장을 찍었어요.</b> 네 칸을 다 채운 주는 저도 기억해 둘게요.', 70000);
       toast(week + '주차 완주 · 토리 도장' + (pay ? ' · +10 씨앗' : ''));
     }
