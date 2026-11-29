@@ -1367,11 +1367,23 @@ body.cover-open{overflow:hidden}
   position:relative;flex:none;width:100px;height:122px;border-radius:17px;overflow:hidden;
   background:#F6F3EA;border:1px solid #DED5BF;box-shadow:0 7px 16px rgba(103,86,50,.15);
 }
-.tori-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 40%;animation:toriBreath 8s ease-in-out infinite}
+.tori-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 45%;animation:toriFloat 6.4s ease-in-out infinite}
 .tori-portrait::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), inset 0 -16px 22px rgba(74,60,32,.09);pointer-events:none}
+@keyframes toriFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.026)}}
 @keyframes toriBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.028)}}
+/* 표정이 바뀔 때 — 표정마다 다른 짧은 몸짓 */
 .tori-portrait.is-pop img{animation:toriPop .52s cubic-bezier(.2,.9,.3,1.12)}
 @keyframes toriPop{0%{transform:scale(.945);opacity:.6}55%{transform:scale(1.045);opacity:1}100%{transform:scale(1);opacity:1}}
+.tori-portrait.is-pop[data-face="cheer"] img,
+.tori-portrait.is-pop[data-face="active"] img{animation:toriHop .64s cubic-bezier(.2,.9,.3,1.18)}
+@keyframes toriHop{0%{transform:translateY(4px) scale(.94) rotate(0)}34%{transform:translateY(-8px) scale(1.06) rotate(-4deg)}64%{transform:translateY(0) scale(1.02) rotate(2deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+.tori-portrait.is-pop[data-face="note"] img{animation:toriTilt .66s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes toriTilt{0%{transform:scale(.965) rotate(0)}38%{transform:scale(1.04) rotate(-6.5deg)}70%{transform:scale(1.01) rotate(2.6deg)}100%{transform:scale(1) rotate(0)}}
+.tori-portrait.is-pop[data-face="sleep"] img{animation:toriSettle .95s ease-out}
+@keyframes toriSettle{0%{transform:translateY(-4px) scale(1.025)}46%{transform:translateY(2.5px) scale(.982)}100%{transform:translateY(0) scale(1)}}
+.tori-portrait.is-pop[data-face="tea"] img,
+.tori-portrait.is-pop[data-face="hug"] img{animation:toriWarm .72s ease-out}
+@keyframes toriWarm{0%{transform:scale(.955)}46%{transform:scale(1.038)}100%{transform:scale(1)}}
 .tori-portrait.nod img{animation:toriNod .85s ease}
 @keyframes toriNod{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.03) rotate(-.9deg)}62%{transform:scale(1.02) rotate(.7deg)}}
 .tori-id{flex:1 1 auto;min-width:0;padding-top:1px}
@@ -1432,7 +1444,9 @@ body.cover-open{overflow:hidden}
 
 /* 5초 체험 결과 · 토리 */
 .cq-tori{display:flex;align-items:center;gap:9px;margin:14px 2px 0;padding:11px 0 0;border-top:1px solid #EFE9DF;text-align:left}
-.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 86%;transform:scale(1.4);border:1px solid #E0D8C4;background:#F6F3EA}
+.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 46%;transform:scale(1.4);border:1px solid #E0D8C4;background:#F6F3EA}
+.cq-tori img.is-pop{animation:cqPop .62s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes cqPop{0%{transform:scale(1.12) rotate(0)}36%{transform:scale(1.52) rotate(-5deg)}68%{transform:scale(1.36) rotate(3deg)}100%{transform:scale(1.4) rotate(0)}}
 .cq-tori span{font-size:12.5px;line-height:1.5;color:#4A5A52}
 .cq-tori b{color:#2E5E4E}
 
@@ -1453,6 +1467,7 @@ body.cover-open{overflow:hidden}
 
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .tori-portrait img,.cq-tori img{animation:none !important}
 }
 
 /* ── 아쉬운 점 정비: 단계·호흡·완주·문장·받은 선물 ── */
@@ -1927,7 +1942,7 @@ body.cover-open{overflow:hidden}
 
       <section class="tori" id="toriCard" aria-label="토리, 두 번째 숲지기">
         <div class="tori-top">
-          <figure class="tori-portrait" id="toriPortrait">
+          <figure class="tori-portrait" id="toriPortrait" data-face="wave">
             <img id="toriFace" src="assets/tori-min-wave.jpg" alt="인사하는 초미니멀 도토리 숲지기 토리" width="100" height="122" decoding="async">
           </figure>
           <div class="tori-id">
@@ -3763,7 +3778,14 @@ body.cover-open{overflow:hidden}
       paintCover();
     }
     var cqf = $('cqToriFace');
-    if (cqf && TORI_FACES && TORI_FACES.cheer) { cqf.setAttribute('src', TORI_FACES.cheer.src); cqf.setAttribute('alt', TORI_FACES.cheer.alt); }
+    if (cqf && TORI_FACES && TORI_FACES.cheer) {
+      cqf.setAttribute('src', TORI_FACES.cheer.src);
+      cqf.setAttribute('alt', TORI_FACES.cheer.alt);
+      cqf.classList.remove('is-pop');
+      void cqf.offsetWidth;
+      cqf.classList.add('is-pop');
+      window.setTimeout(function(){ cqf.classList.remove('is-pop'); }, 640);
+    }
     toriFaceAndMood('cheer');
     $('cqStage').hidden = true;
     $('cqSwitch').hidden = true;
@@ -6632,14 +6654,14 @@ body.cover-open{overflow:hidden}
   var TORI_KEYWORDS = ['엄마', '아빠', '아이', '딸', '아들', '남편', '아내', '가족', '친구', '동료', '제자', '책', '원고', '글', '강의', '수업', '일', '회사', '돈', '건강', '잠', '밥', '산책', '마음', '걱정', '후회', '기쁨', '고마움', '외로움', '그리움', '설렘', '피곤', '아프', '병원', '운동', '집', '창문', '커피', '차', '노래', '꽃', '여행', '숲'];
   /* 토리 표정 8종 — 상황·시간대·섬·모임방에 따라 이미지가 바뀝니다 */
   var TORI_FACES = {
-    wave: { src: 'assets/tori-min-wave.jpg', alt: '인사하는 초미니멀 도토리 숲지기 토리' },
-    tea: { src: 'assets/tori-min-tea.jpg', alt: '찻잔 곁에서 눈 감고 미소 짓는 초미니멀 도토리 토리' },
-    cheer: { src: 'assets/tori-min-cheer.jpg', alt: '반달 눈웃음으로 응원하는 초미니멀 도토리 토리' },
-    note: { src: 'assets/tori-min-note.jpg', alt: '나뭇잎 곁에서 궁금한 얼굴을 하는 초미니멀 도토리 토리' },
-    sleep: { src: 'assets/tori-min-sleep.jpg', alt: '초승달 곁에서 눈 감고 포근히 잠든 초미니멀 도토리 토리' },
-    active: { src: 'assets/tori-min-active.jpg', alt: '이마에 땀방울 하나, 의욕 넘치는 초미니멀 도토리 토리' },
-    write: { src: 'assets/tori-min-write.jpg', alt: '동그란 안경을 쓰고 연필을 든 초미니멀 도토리 토리' },
-    hug: { src: 'assets/tori-min-hug.jpg', alt: '볼이 발그레하게 웃으며 작은 하트를 띄운 초미니멀 도토리 토리' }
+    wave: { src: 'assets/tori-min-wave.jpg', alt: '몸을 살짝 기울여 윙크하며 인사하는 초미니멀 도토리 숲지기 토리' },
+    tea: { src: 'assets/tori-min-tea.jpg', alt: '찻잔을 안고 눈 감고 미소 짓는 초미니멀 도토리 토리' },
+    cheer: { src: 'assets/tori-min-cheer.jpg', alt: '껑충 랴올라 별 눈으로 환호하는 초미니멀 도토리 토리' },
+    note: { src: 'assets/tori-min-note.jpg', alt: '고개를 갸우뚱하며 물음표를 띄우는 초미니멀 도토리 토리' },
+    sleep: { src: 'assets/tori-min-sleep.jpg', alt: '초승달 곁에서 하품하며 조는 초미니멀 도토리 토리' },
+    active: { src: 'assets/tori-min-active.jpg', alt: '주먹을 쥐고 땀방울을 튀기며 파이팅하는 초미니멀 도토리 토리' },
+    write: { src: 'assets/tori-min-write.jpg', alt: '동그란 안경을 쓰고 연필로 쪽지를 쓰는 초미니멀 도토리 토리' },
+    hug: { src: 'assets/tori-min-hug.jpg', alt: '볼이 불룩한 채 자신을 꼭 안고 하트를 띄우는 초미니멀 도토리 토리' }
   };
   /* 표정과 상태 배지는 한 몸으로 — 배지가 표정과 어긋나지 않게 짝을 맞춥니다 */
   var TORI_FACE_MOOD = {
@@ -6681,11 +6703,12 @@ body.cover-open{overflow:hidden}
     if (!img) { return; }
     var same = (img.getAttribute('src') === f.src);
     toriFaceNow = kind;
+    var box = $('toriPortrait');
+    if (box) { box.setAttribute('data-face', kind); }
     if (same) { return; }
     img.setAttribute('src', f.src);
     img.setAttribute('alt', f.alt);
     if (quiet) { return; }
-    var box = $('toriPortrait');
     if (box) {
       box.classList.remove('is-pop');
       void box.offsetWidth;
