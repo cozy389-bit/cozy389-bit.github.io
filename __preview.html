@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>preview frame</title>
+<style>
+  html,body{margin:0;background:#dedbd2;font:12px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#555}
+  #wrap{position:absolute;left:20px;top:30px}
+  iframe{border:0;background:#fff;display:block;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  #tag{position:absolute;left:20px;top:6px;font-weight:700;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div id="tag"></div>
+<div id="wrap"><iframe id="f" src="index.html" width="390" height="844" title="preview"></iframe></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w') || '390', 10), h = parseInt(q.get('h') || '844', 10);
+  var f = document.getElementById('f');
+  f.width = w; f.height = h;
+  document.getElementById('tag').textContent = w + '×' + h;
+  window.__errs = [];
+  f.addEventListener('load', function(){
+    var W = f.contentWindow, D = f.contentDocument;
+    try {
+      W.addEventListener('error', function(e){
+        window.__errs.push('error: ' + (e.message || '') + ' @' + (e.filename || '') + ':' + e.lineno);
+      });
+      W.addEventListener('unhandledrejection', function(e){
+        window.__errs.push('reject: ' + e.reason);
+      });
+      D.addEventListener('error', function(e){
+        var t = e.target;
+        if (t && (t.tagName === 'IMG' || t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+          window.__errs.push('res-fail: ' + (t.currentSrc || t.src || t.href));
+        }
+      }, true);
+    } catch (err) {
+      window.__errs.push('harness: ' + err.message);
+    }
+  });
+  window.pstate = function(){
+    try { return JSON.parse(f.contentWindow.localStorage.getItem('secondForest.v1') || '{}'); }
+    catch (e) { return {err: String(e)}; }
+  };
+  window.probe = function(){
+    var W = f.contentWindow, D = f.contentDocument;
+    var g = function(id){ return D.getElementById(id); };
+    var r = function(el){ if (!el) { return null; } var b = el.getBoundingClientRect(); return {t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height)}; };
+    var cover = g('cover'), face = g('toriFace'), scr = g('screens');
+    var imgs = [].slice.call(D.images).map(function(im){ return {src: (im.currentSrc || im.src || '').split('/').pop(), ok: im.complete && im.naturalWidth > 0, w: im.naturalWidth}; });
+    return {
+      vw: W.innerWidth, vh: W.innerHeight,
+      coverHidden: cover ? cover.hidden : null,
+      coverOverflow: cover ? cover.scrollHeight - cover.clientHeight : null,
+      cover: {
+        headline: r(D.querySelector('.headline')),
+        note: r(D.querySelector('.tori-note')),
+        plate: r(D.querySelector('.plate')),
+        doors: r(D.querySelector('.doors')),
+        foot: r(D.querySelector('.mg-foot')),
+        noteLine: (g('coverToriLine') || {}).textContent,
+        face: (g('coverToriFace') || {}).getAttribute ? g('coverToriFace').getAttribute('src') : null
+      },
+      room: {
+        scrollTop: scr ? Math.round(scr.scrollTop) : null,
+        toriCard: r(g('toriCard')),
+        face: face ? face.getAttribute('src') : null,
+        faceLoaded: face ? (face.complete && face.naturalWidth > 0) : null,
+        alt: face ? face.alt : null,
+        line: g('toriLine') ? g('toriLine').innerText : null,
+        mood: g('toriMoodText') ? g('toriMoodText').innerText : null,
+        state: g('toriState') ? g('toriState').innerText : null,
+        replyHidden: g('toriReply') ? g('toriReply').hidden : null,
+        reply: g('toriReply') ? g('toriReply').innerText.slice(0, 400) : null,
+        expanded: ['tchipWhere','tchipMore','tchipReview'].map(function(id){ var b = g(id); return b ? id + '=' + b.getAttribute('aria-expanded') : id + '=?'; }).join(',')
+      },
+      quest: {
+        open: g('coverQuest') ? !g('coverQuest').hidden : null,
+        count: g('cqCount') ? g('cqCount').textContent : null,
+        resultHidden: g('cqResult') ? g('cqResult').hidden : null,
+        seed: g('cqSeed') ? g('cqSeed').innerText : null,
+        keeperLine: g('cqToriLine') ? g('cqToriLine').textContent : null,
+        questFace: (g('cqToriFace') || {}).getAttribute ? g('cqToriFace').getAttribute('src') : null
+      },
+      sheet: [].slice.call(D.querySelectorAll('.overlay.on, .overlay[style*="display: block"]')).map(function(o){ return o.id; }),
+      openSheets: [].slice.call(D.querySelectorAll('.overlay')).filter(function(o){ return getComputedStyle(o).display !== 'none'; }).map(function(o){ return o.id; }),
+      seedText: g('seedValue') ? g('seedValue').textContent : null,
+      images: imgs,
+      errs: window.__errs.slice()
+    };
+  };
+})();
+</script>
+</body>
+</html>
