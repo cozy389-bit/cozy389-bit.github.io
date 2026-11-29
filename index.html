@@ -6008,6 +6008,7 @@ body.cover-open{overflow:hidden}
   }
   function toriWhere(){
     var rec = toriRecommend();
+    toriSetMood('안내자');
     toriFace('note');
     var reward = (rec.key === 'library' || rec.key === 'atelier') ? 20 : 15;
     var visited = !!(state.islands && state.islands[rec.key]);
@@ -6042,6 +6043,7 @@ body.cover-open{overflow:hidden}
   function toriReview(){
     var prog = toriProgress();
     var hasAny = prog.count > 0 || ((state.morning && state.morning.entries) ? state.morning.entries.length : 0) > 0 || state.seeds > 0;
+    toriSetMood(hasAny ? '너그러움' : '안내자');
     toriFace(hasAny ? 'cheer' : 'note');
     var notes = (state.morning && state.morning.entries) ? state.morning.entries.length : 0;
     var badges = toriBadgeCount();
