@@ -974,7 +974,7 @@ select{
 
 /* ── 여정 길 ────────────────────────────── */
 .journey-card{margin:0 0 14px}
-.journey{position:relative;height:94px;margin:6px 0 0;border-radius:16px;background:linear-gradient(90deg,rgba(247,244,236,.95),rgba(242,239,231,.5))}
+.journey{position:relative;height:106px;margin:6px 0 0;border-radius:16px;background:linear-gradient(90deg,rgba(247,244,236,.95),rgba(242,239,231,.5))}
 .jp-line{position:absolute;left:8%;right:8%;top:29px;height:4px;border-radius:999px;background:repeating-linear-gradient(90deg,#D9D2C2 0 7px,transparent 7px 13px)}
 .jp-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#8CBF9F,#2E5E4E);transition:width .95s cubic-bezier(.2,.8,.2,1)}
 .jp-node{position:absolute;top:11px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;transition:opacity .7s ease, filter .7s ease;z-index:2}
@@ -1765,8 +1765,8 @@ body.cover-open{overflow:hidden}
       <div class="journey-win" id="journeyWin" hidden>
         <img src="assets/tori-cheer.jpg" alt="두 손을 들고 축하하는 토리" width="52" height="62">
         <div>
-          <b>네 섬을 모두 둘러봤어요 · 오늘의 완주</b>
-          <span>안개가 다 걷혔어요. 오늘 남긴 기록이 나의 숲 노트 한 권이 됐어요.</span>
+          <b>네 섬 완주 · 안개가 다 걷혔어요</b>
+          <span>오늘 남긴 기록이 나의 숲 노트 한 권이 됐어요.</span>
         </div>
         <button type="button" id="journeyWinNote">노트 열기</button>
       </div>
@@ -3509,7 +3509,9 @@ body.cover-open{overflow:hidden}
   }
   function paintMorning(){
     var m = state.morning || { entries: [], rewardedDay: null };
-    var entries = m.entries || [];
+    var all = m.entries || [];
+    var entries = [];
+    for (var i = 0; i < all.length; i++) { if (all[i].kind !== 'line') { entries.push(all[i]); } }
     var today = m.rewardedDay === todayKey();
     $('drawerCount').textContent = entries.length + '장';
     $('morningSaved').hidden = !today;
@@ -3533,6 +3535,8 @@ body.cover-open{overflow:hidden}
     var bucket = isLine ? state.line : state.morning;
     var first = bucket.rewardedDay !== todayKey();
     state.morning.entries.push({ at: stampNow(), text: text, kind: kind || 'morning' });
+    if (!state.tori || typeof state.tori !== 'object') { toriState(); }
+    state.tori.lastWrite = Date.now();
     if (first) { bucket.rewardedDay = todayKey(); }
     save();
     paintHome();
@@ -5094,6 +5098,7 @@ body.cover-open{overflow:hidden}
       b.disabled = false;
       b.textContent = '닫기';
       b.classList.remove('btn-primary');
+      b.classList.remove('ready-glow');
       b.classList.add('btn-ghost');
     } else {
       b.disabled = false;
@@ -5105,7 +5110,7 @@ body.cover-open{overflow:hidden}
   /* ── 씨앗 보상 미리 안내 ─────────────── */
   /* 각 활동이 실제로 지급하는 금액과 조건을 그대로 뱃지에 적어요 */
   function islandSeedHint(key, n){
-    if (state.islands && state.islands[key]) { return ['✓ +' + n + ' 받음', true]; }
+    if (state.islands && state.islands[key]) { return ['✓ +' + n + ' 씨앗 받음', true]; }
     return ['🌱 +' + n + ' 씨앗', false];
   }
   var SEED_HINTS = {
@@ -5322,7 +5327,10 @@ body.cover-open{overflow:hidden}
       sn.classList.toggle('all', done >= 3);
     }
     var fb = $('forestComplete');
-    if (fb && !state.islands.forest) { fb.classList.toggle('ready-glow', done >= 3); }
+    if (fb && !state.islands.forest) {
+      fb.classList.toggle('ready-glow', done >= 3);
+      fb.textContent = '미션 완료하고 +15 씨앗';
+    }
     $('forestDone').hidden = !state.islands.forest;
     paintIslandButton('forest');
     paintMeal();
@@ -5480,6 +5488,12 @@ body.cover-open{overflow:hidden}
     paintSeedHints();
     paintCritic();
     paintArtDate();
+    var cap = $('breathCap');
+    if (cap && !breathTimer && breathCount < 3) {
+      cap.textContent = breathRewardedToday()
+        ? '오늘 3회를 마쳤어요 · 다시 해도 좋아요'
+        : '4초 들이쉬고 6초 내쉬기 · 3회면 충분해요';
+    }
     var ws = document.querySelectorAll('.weather');
     for (var i = 0; i < ws.length; i++) {
       ws[i].setAttribute('aria-pressed', ws[i].getAttribute('data-weather') === state.weather ? 'true' : 'false');
@@ -5489,9 +5503,11 @@ body.cover-open{overflow:hidden}
       paintIslandButton('onsen');
       $('onsenDone').hidden = false;
     } else if (state.weather) {
+      $('onsenDone').hidden = true;
       b.disabled = false;
       b.textContent = '날씨를 남기고 +15 씨앗';
     } else {
+      $('onsenDone').hidden = true;
       b.disabled = true;
       b.textContent = '날씨를 고르면 완료할 수 있어요';
     }
@@ -5590,9 +5606,9 @@ body.cover-open{overflow:hidden}
     { t: '해와 달이 된 오누이', s: '민담 · 질문 카드', q: '오누이가 문을 열지 않은 것은, 겁이 많아서였을까요?' },
     { t: '바리데기', s: '민담 · 질문 카드', q: '버려진 아이가 약이 되기까지, 무엇이 그를 움직였을까요?' },
     { t: '우렁각시', s: '민담 · 질문 카드', q: '보이지 않게 도와준 사람에게 우리는 무엇을 해 줄 수 있을까요?' },
-    { t: '삶의 질문 · 첫째', s: '삶의 질문 카드', q: '내가 남에게 가장 자주 하던 말은 무엇이었나요?' },
-    { t: '삶의 질문 · 둘째', s: '삶의 질문 카드', q: '지금의 나를 만든 고마운 사람 한 명은 누구인가요?' },
-    { t: '삶의 질문 · 셋째', s: '삶의 질문 카드', q: '내가 처음으로 어른이 되었다고 느낀 날은 언제였나요?' },
+    { t: '삶의 질문 · 말버릇', s: '삶의 질문 카드', q: '내가 남에게 가장 자주 하던 말은 무엇이었나요?' },
+    { t: '삶의 질문 · 고마운 사람', s: '삶의 질문 카드', q: '지금의 나를 만든 고마운 사람 한 명은 누구인가요?' },
+    { t: '삶의 질문 · 어른이 된 날', s: '삶의 질문 카드', q: '내가 처음으로 어른이 되었다고 느낀 날은 언제였나요?' },
     { t: '전환기 삶 디자인', s: '책과 함께 · 질문 카드', q: '지금 쓰던 문장을 하나 바꾼다면, 어떤 문장으로 시작하고 싶나요?' },
     { t: '공부 말고 삶의 도구', s: '책과 함께 · 질문 카드', q: '내가 다음 세대에 물려주고 싶은 삶의 도구 하나는 무엇인가요?' },
     { t: '시민숙의학교', s: '함께 사는 법 · 질문 카드', q: '내가 사는 동네에서, 혼자서는 바꿀 수 없지만 함께라면 바꿀 수 있는 것은 무엇일까요?' },
@@ -5732,9 +5748,11 @@ body.cover-open{overflow:hidden}
       paintIslandButton('library');
       $('libraryDone').hidden = false;
     } else if (state.deckIdx !== null && typeof state.deckIdx !== 'undefined') {
+      $('libraryDone').hidden = true;
       b.disabled = false;
       b.textContent = (a.a1 && a.a2 && a.a3) ? '세 줄 남기고 +20 씨앗' : '이대로 마치고 +20 씨앗';
     } else {
+      $('libraryDone').hidden = true;
       b.disabled = true;
       b.textContent = '카드를 한 장 뒤집으면 완료할 수 있어요';
     }
@@ -5757,9 +5775,11 @@ body.cover-open{overflow:hidden}
       paintIslandButton('atelier');
       $('atelierDone').hidden = false;
     } else if (state.craft && state.craft.trim()) {
+      $('atelierDone').hidden = true;
       b.disabled = false;
       b.textContent = '노하우 남기고 +20 씨앗';
     } else {
+      $('atelierDone').hidden = true;
       b.disabled = true;
       b.textContent = '한 줄 적으면 완료할 수 있어요';
     }
@@ -6112,7 +6132,8 @@ body.cover-open{overflow:hidden}
     var ks = toriState();
     /* 1) 방금 들어간 문·섬 — 기분을 눌러도 이 기억은 그대로 남아요 */
     var doorFresh = ks.door && (ks.doorDay === todayKey() || (Date.now() - ks.doorAt) < 15 * 60000);
-    if (doorFresh && TORI_DOOR[ks.door]) {
+    var freshWrite = !!ks.lastWrite && (Date.now() - ks.lastWrite) < 3 * 60000;
+    if (!freshWrite && doorFresh && TORI_DOOR[ks.door]) {
       return TORI_DOOR[ks.door].observe;
     }
     /* 2) 서재에 두고 간 문장 — '다음에 다시 꺼내 드릴게요' 약속 */
