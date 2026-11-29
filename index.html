@@ -1254,7 +1254,7 @@ body.cover-open{overflow:hidden}
 }
 
 /* ── 짧은 화면 ── */
-@media (max-width:759px) and (max-height:730px){
+@media (max-width:759px) and (max-height:790px){
   .cover .masthead{padding-top:12px;padding-bottom:9px}
   .cover .headline{padding-top:14px}
   .cover .kicker{margin-bottom:8px}
@@ -1405,7 +1405,7 @@ body.cover-open{overflow:hidden}
 
 /* 5초 체험 결과 · 토리 */
 .cq-tori{display:flex;align-items:center;gap:9px;margin:14px 2px 0;padding:11px 0 0;border-top:1px solid #EFE9DF;text-align:left}
-.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 12%;transform:scale(1.85);border:1px solid #E0D8C4;background:#F6F3EA}
+.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 42%;transform:scale(1.45);border:1px solid #E0D8C4;background:#F6F3EA}
 .cq-tori span{font-size:12.5px;line-height:1.5;color:#4A5A52}
 .cq-tori b{color:#2E5E4E}
 
@@ -1462,6 +1462,378 @@ body.cover-open{overflow:hidden}
 .gh-apply-cta #guildApplyToggle{margin-top:0}
 .gh-first{margin:9px 2px 0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;color:#4A5A52;line-height:1.5}
 .post-first{margin:9px 0 0;font-size:11.5px;font-weight:600;color:#8A8272;line-height:1.5}
+/* ═══════════════════════════════════════════════════════════
+   확장 5종 — 토리 가방 · 내일 쪽지 · 모임방 · 도장판 · 오프 모임
+   (앞선 규칙을 덮지 않도록 뒤에 붙입니다)
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 내 방 · 내일 쪽지 봉투 ─────────────────── */
+.letter-zone{margin:0 0 14px}
+.letter-env{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:13px 14px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(158deg,#FFF9EC,#F8EFDB);
+  border:1.5px solid #E8D9B8;box-shadow:0 8px 20px rgba(160,120,50,.10);
+  animation:envIn .5s cubic-bezier(.2,.85,.2,1) both;
+}
+@keyframes envIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.letter-env .env-ico{
+  position:relative;flex:0 0 auto;width:46px;height:38px;border-radius:8px;
+  background:#FFFDF6;border:1.5px solid #DCC9A4;display:grid;place-items:center;
+}
+.letter-env .env-ico b{position:relative;font-size:16px;line-height:1}
+.letter-env .env-txt{flex:1 1 auto;min-width:0}
+.letter-env .env-txt small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#A5813F}
+.letter-env .env-txt strong{display:block;font-size:15px;font-weight:800;letter-spacing:-.015em;color:#5B4630;line-height:1.4}
+.letter-env .env-txt span{display:block;margin-top:1px;font-size:12.5px;color:#8A7452}
+.letter-env .env-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#A5813F;white-space:nowrap}
+.letter-test-row{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding-top:9px;border-top:1px dashed #E9E2D2}
+.letter-test-row span{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.45;color:#9AA39D}
+.letter-test{flex:0 0 auto;white-space:nowrap}
+.letter-test{
+  display:inline-flex;align-items:center;gap:4px;min-height:30px;
+  font-size:11.5px;font-weight:700;color:#A9A08D;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D8D0BE;
+}
+.letter-paper{
+  position:relative;margin:2px 0 12px;padding:20px 20px 16px;border-radius:4px 18px 18px 18px;
+  background:#FFFDF6;border:1px solid #EADFC6;
+  box-shadow:0 10px 26px rgba(120,95,55,.10);
+  font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Batang","바탕",serif;
+  font-size:15px;line-height:1.85;color:#4A4030;
+}
+.letter-paper::before{
+  content:"";position:absolute;left:0;top:0;width:3px;height:100%;
+  border-radius:3px 0 0 3px;background:linear-gradient(#D9C49A,#C7B07F);
+}
+.letter-paper .lp-hello{display:block;margin:0 0 10px;font-size:12px;letter-spacing:.16em;color:#A5813F;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:800}
+.letter-paper .lp-quote{
+  margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#FBF4E4;
+  font-size:15.5px;line-height:1.7;color:#4A4030;
+}
+.letter-paper .lp-quote span{display:block;margin-top:6px;font-size:11.5px;color:#A0906C;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.letter-paper p{margin:0 0 10px}
+.letter-paper .lp-sign{margin:8px 0 0;text-align:right;font-size:13.5px;color:#7C6A48}
+.letter-meta{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;color:#9AA39D}
+.letter-meta img{width:30px;height:37px;border-radius:8px;object-fit:cover}
+
+/* ── 토리 가방 버튼 · 도감 ─────────────────── */
+.bag-bar{margin:10px 0 0}
+.bag-btn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:10px 12px;border-radius:15px;background:#FFFDF6;border:1.5px solid #E4DCC8;
+  box-shadow:0 3px 10px rgba(120,95,55,.06);
+}
+.bag-btn:active{transform:scale(.995)}
+.bag-btn .bag-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#F4E9D4;font-size:17px}
+.bag-btn .bag-txt{flex:1 1 auto;min-width:0}
+.bag-btn .bag-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:#5B4630;line-height:1.35}
+.bag-btn .bag-txt em{display:block;font-style:normal;font-size:11.5px;color:#9A8B70;line-height:1.4}
+.bag-btn .bag-count{
+  flex:0 0 auto;font-size:11.5px;font-weight:800;color:#8A7452;background:#F6EFE2;
+  border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums;
+}
+.bag-btn.opened{background:#F8F5EC;border-color:#E7E1D5}
+.bag-btn.opened .bag-ico{background:#EFE9DA}
+.bag-ready{
+  margin:9px 0 0;padding:9px 12px;border-radius:12px;background:var(--green-soft);
+  border:1px solid #CFE3D6;font-size:12.5px;font-weight:800;color:var(--green-dark);line-height:1.5;
+}
+.bag-reveal{
+  margin:2px 0 12px;padding:14px 14px 12px;border-radius:18px;text-align:center;
+  background:radial-gradient(circle at 50% 0%, #FFFCF2, #F6EFE0 70%);
+  border:1px solid #E9DFC9;
+}
+.bag-reveal .br-emoji{
+  display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:50%;
+  background:#FFFDF6;border:1.5px solid #E4D6B6;font-size:30px;line-height:1;
+  box-shadow:0 8px 18px rgba(150,115,50,.14);
+}
+.bag-reveal.revealed .br-emoji{animation:brPop .6s cubic-bezier(.2,.9,.2,1) both}
+@keyframes brPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}60%{transform:scale(1.08) rotate(3deg)}100%{transform:none;opacity:1}}
+.bag-reveal .br-name{margin:0;font-size:15.5px;font-weight:800;color:#5B4630;letter-spacing:-.01em}
+.bag-reveal .br-line{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:#7C6A48}
+.bag-goal{
+  margin:0 0 4px;padding:11px 13px;border-radius:14px;border:1.5px dashed #DCC9A4;
+  background:#FFFCF4;font-size:13px;line-height:1.6;color:#8A7452;
+}
+.bag-goal b{color:#5B4630}
+.bag-goal .bg-bar{display:block;height:6px;margin-top:9px;border-radius:999px;background:#EFE7D5;overflow:hidden}
+.bag-goal .bg-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#C89A55,#E0B472)}
+.bag-goal.done{border-style:solid;border-color:#E4C98B;background:linear-gradient(150deg,#FFF8E4,#FBEFD2);color:#7A5C1F}
+.bag-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:10px 0 0}
+.bag-cell{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:6px 2px;border-radius:12px;background:#F7F3EA;border:1.5px dashed #E3DAC6;
+  color:#C1B7A2;font-size:18px;line-height:1;
+}
+.bag-cell b{font-size:9.5px;font-weight:800;color:#B5AA93;letter-spacing:-.03em;line-height:1.2;text-align:center}
+.bag-cell.got{background:#FFFDF6;border:1.5px solid #E4D6B6;box-shadow:0 4px 12px rgba(140,110,55,.08);color:#5B4630}
+.bag-cell.got b{color:#7C6A48}
+.bag-cell.fresh{border-color:#C89A55;box-shadow:0 0 0 2px rgba(200,154,85,.18),0 6px 14px rgba(140,110,55,.12)}
+
+/* ── 광장 · 모임방 ─────────────────────────── */
+.plaza-tabs{grid-template-columns:repeat(4,1fr)}
+.plaza-tabs button{font-size:clamp(11px,3.1vw,13px);letter-spacing:-.03em;padding:0 2px}
+.room-lead{margin:-4px 2px 12px;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.room-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.room-list{display:flex;flex-direction:column;gap:10px}
+.room-card{
+  display:block;width:100%;text-align:left;padding:14px;border-radius:20px;
+  background:#fff;border:1.5px solid var(--line);box-shadow:0 6px 18px rgba(46,94,78,.05);
+}
+.room-card.feature{border-color:#D8C9A6;background:linear-gradient(160deg,#FFFDF6,#FBF6E8)}
+.room-card:active{transform:scale(.997)}
+.room-top{display:flex;align-items:flex-start;gap:10px}
+.room-ico{
+  flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:var(--green-soft);font-size:21px;line-height:1;
+}
+.room-card.feature .room-ico{background:#F5E9CE}
+.room-main{flex:1 1 auto;min-width:0}
+.room-tag{
+  display:inline-block;margin:0 0 4px;padding:2px 8px;border-radius:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#7A5C1F;background:#F7EBD1;
+}
+.room-card.challenge .room-tag{color:#2E5E4E;background:#E7F0EA}
+.room-card.team .room-tag{color:#5B7099;background:#EBF0F5}
+.room-name{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
+.room-intro{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.room-meta{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:9px;
+  font-size:11.5px;font-weight:700;color:#8A948E;
+}
+.room-meta i{font-style:normal;color:#D6CFC1}
+.room-meta .rm-go{margin-left:auto;font-weight:800;color:var(--green-dark)}
+.room-mini-board{display:flex;gap:3px;margin-top:9px}
+.room-mini-board span{flex:1 1 0;height:5px;border-radius:999px;background:#EDE9DF}
+.room-mini-board span.on{background:var(--green)}
+.new-room{width:100%;margin-top:12px;min-height:52px;font-size:15px;border-radius:15px;border-style:dashed}
+
+.room-back{
+  display:inline-flex;align-items:center;gap:5px;min-height:38px;margin:0 0 8px;
+  font-size:13px;font-weight:800;color:#6C7A72;
+}
+.room-hero{padding:15px 16px;border-radius:20px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.room-hero .room-tag{margin-bottom:6px}
+.room-hero h2{font-size:20px;line-height:1.35;letter-spacing:-.025em}
+.room-hero p{margin:5px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+.room-hero .room-meta{margin-top:10px;font-size:12px}
+
+/* 오프라인 모임 카드 */
+.offcard{
+  margin:12px 0 0;padding:14px;border-radius:18px;
+  background:linear-gradient(158deg,#F3F7F4,#E9F1EC);border:1.5px solid #D3E3D9;
+}
+.offcard-kicker{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#3F7D57}
+.offcard-kicker .oc-dday{margin-left:auto;padding:2px 7px;border-radius:999px;background:#fff;color:#2E5E4E;font-size:10.5px}
+.offcard b{display:block;margin:7px 0 0;font-size:15px;font-weight:800;letter-spacing:-.015em;color:#1F2A25;line-height:1.4}
+.offcard .oc-where{margin:2px 0 0;font-size:12.5px;color:#4A5A52;line-height:1.5}
+.offcard .oc-foot{display:flex;align-items:center;gap:8px;margin-top:11px;flex-wrap:wrap}
+.offcard .oc-cap{font-size:11.5px;font-weight:800;color:#3F7D57;font-variant-numeric:tabular-nums}
+.offcard .oc-join{
+  margin-left:auto;min-height:38px;padding:0 14px;border-radius:11px;
+  background:var(--green);color:#fff;font-size:12.5px;font-weight:800;
+}
+.offcard .oc-join.on{background:#fff;color:var(--green-dark);border:1.5px solid #B4D2C1}
+.offcard .oc-ics{
+  min-height:38px;padding:0 11px;border-radius:11px;background:#fff;
+  border:1.5px solid #D9E4DC;font-size:12px;font-weight:800;color:#3F7D57;
+}
+.offcard .oc-ics:active{transform:scale(.98)}
+
+/* 도장판 */
+.board-wrap{margin:12px 0 0;padding:14px;border-radius:18px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.board-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.board-head h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.015em}
+.board-head span{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.board-tori{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:12.5px;line-height:1.5;color:#4A5A52}
+.board-tori img{width:26px;height:32px;border-radius:8px;object-fit:cover;flex:0 0 auto}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.board.w12{grid-template-columns:repeat(6,1fr)}
+.board-cell{
+  position:relative;aspect-ratio:1/1;border-radius:10px;background:#F6F3EA;
+  border:1px solid #EAE3D5;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#C0B8A6;font-variant-numeric:tabular-nums;
+}
+.board-cell.on{background:#2E5E4E;color:#fff;border-color:#2E5E4E;box-shadow:0 3px 8px rgba(46,94,78,.20)}
+.board-cell.on::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.board-cell.today{outline:2px solid #C08036;outline-offset:1px;color:#A5813F}
+.board-cell.today.on{outline-color:#C08036}
+.board-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:11.5px;color:#9AA39D}
+.board-demo{font-size:11px;font-weight:700;color:#B3AA97;text-decoration:underline;text-underline-offset:3px}
+.board-demo:active{color:#8A7452}
+
+/* 아티웨이 주차 루틴 */
+.week-box{margin:12px 0 0;padding:14px;border-radius:18px;background:#FFFDF6;border:1.5px solid #E7DFCB}
+.week-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.week-head b{font-size:14.5px;font-weight:800;color:#5B4630}
+.week-head span{margin-left:auto;font-size:11.5px;font-weight:800;color:#A5813F;font-variant-numeric:tabular-nums}
+.week-row{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 2px;
+  border-bottom:1px solid #F1EADA;font-size:13.5px;font-weight:600;color:#4A4030;text-align:left;
+}
+.week-row:last-of-type{border-bottom:0}
+.week-row input{width:22px;height:22px;flex:0 0 auto;accent-color:#2E5E4E}
+.week-row.done{color:#8A948E}
+.week-note{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#7C6A48}
+.week-stamp{margin:9px 0 0;padding:9px 12px;border-radius:12px;background:#E9F1EC;font-size:12.5px;font-weight:800;color:#2E5E4E;line-height:1.5}
+
+/* 인증 폼 · 피드 */
+.proof-form{margin:14px 0 0;padding:14px;border-radius:18px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.proof-form h3{margin:0 0 4px;font-size:15.5px;font-weight:800;letter-spacing:-.015em}
+.proof-form p{margin:0 0 10px;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.proof-pick{display:block;position:relative;overflow:hidden;border-radius:12px}
+.proof-file{
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+}
+.proof-pick-label{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;
+  border-radius:12px;border:1.5px dashed #CFC6B0;background:#FBFAF6;
+  font-size:13px;font-weight:800;color:#7C8A82;
+}
+.proof-preview{display:block;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px;border:1px solid var(--line)}
+.proof-line{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;margin-bottom:9px;font-size:14px}
+.proof-save{width:100%;min-height:50px;font-size:15px;border-radius:13px}
+.proof-feed{margin-top:16px;display:flex;flex-direction:column;gap:11px}
+.proof-item{padding:13px 14px;border-radius:18px;background:#fff;border:1.5px solid var(--line)}
+.proof-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.proof-ava{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#E7F0EA;font-size:12px;font-weight:800;color:#2E5E4E}
+.proof-ava.sample{background:#F2EEE4;color:#8A7452}
+.proof-head b{font-size:13px;font-weight:800;color:var(--ink)}
+.proof-head time{margin-left:auto;font-size:11px;color:#A8B0AB;font-variant-numeric:tabular-nums}
+.proof-photo{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:13px;margin:0 0 9px;background:#F3F0E8}
+.proof-fallback{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  height:104px;margin:0 0 9px;border-radius:13px;
+  background:linear-gradient(150deg,#F7F3E8,#EDE7D6);font-size:26px;line-height:1;
+}
+.proof-fallback em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#A79E88}
+.proof-text{margin:0 0 9px;font-size:13.5px;line-height:1.62;color:#3B4742}
+.stamp-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.stamp-chip{
+  display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;
+  background:#F7F5EF;border:1px solid #E8E2D4;font-size:11.5px;font-weight:800;color:#7C8A82;
+  font-variant-numeric:tabular-nums;
+}
+.stamp-chip[aria-pressed="true"]{background:#E7F0EA;border-color:#BFD9CB;color:#2E5E4E}
+.comment-list{margin:0 0 8px;padding:0;list-style:none}
+.comment-list li{margin:0 0 5px;font-size:12.5px;line-height:1.55;color:#4A5A52}
+.comment-list li b{font-weight:800;color:#2E5E4E}
+.comment-form{display:flex;gap:6px}
+.comment-form input{
+  flex:1 1 auto;min-width:0;min-height:40px;padding:0 11px;border-radius:10px;
+  border:1px solid var(--line);background:#FBFAF6;font-size:12.5px;
+}
+.comment-form button{
+  flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:10px;
+  background:var(--green-soft);color:var(--green-dark);font-size:12px;font-weight:800;
+}
+.tori-cheer{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:#F3F7F1;font-size:11.5px;line-height:1.5;color:#4A7B5E}
+.notice-list{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.notice-list li{padding:12px 14px;border-radius:15px;background:#F7F9F7;border:1px solid #E2EAE4}
+.notice-list b{display:block;font-size:13.5px;font-weight:800;color:#1F2A25;line-height:1.45}
+.notice-list time{display:block;margin-top:2px;font-size:11px;color:#9AA39D}
+.notice-list p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:#4A5A52}
+.artway-finish{
+  margin:12px 0 0;padding:16px;border-radius:18px;
+  background:linear-gradient(150deg,#FFF8E4,#F8EBCB);border:1.5px solid #E4C98B;
+}
+.artway-finish b{display:block;font-size:15px;font-weight:800;color:#7A5C1F}
+.artway-finish p{margin:4px 0 10px;font-size:12.5px;line-height:1.6;color:#8A6B2C}
+.artway-finish .btn{width:100%;min-height:48px;font-size:14.5px;border-radius:13px;background:#8A6B2C;color:#fff;box-shadow:none}
+
+/* ── 첫 화면 · 1안(매거진 + 큰 토리) · 2안(토리 히어로) ── */
+.cover[data-layout="v1"] [data-cover="v2"],
+.cover[data-layout="v2"] [data-cover="v1"]{display:none !important}
+
+/* 1안 · 토리 목소리 카드 */
+.cover .tori-voice{
+  display:flex;align-items:center;gap:11px;margin:13px 0 0;padding:9px 12px 9px 9px;
+  border-radius:14px;background:#FFFDF6;border:1px solid var(--mg-line);
+  box-shadow:0 4px 14px rgba(120,95,55,.07);
+}
+.cover .tori-voice .tv-face{flex:0 0 auto;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#F7F3EA}
+.cover .tori-voice .tv-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cover .tori-voice .tv-body{flex:1 1 auto;min-width:0}
+.cover .tori-voice .tv-body b{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--mg-muted);text-transform:uppercase}
+.cover .tori-voice .tv-body span{display:block;margin-top:2px;font-size:13.5px;line-height:1.55;letter-spacing:-.01em;color:var(--mg-ink)}
+.cover .tori-voice .tv-tail{
+  position:relative;flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;background:var(--mg-green);color:#fff;font-size:12px;
+}
+
+/* 2안 · 토리 히어로 */
+.cover .tori-hero{
+  position:relative;display:flex;align-items:flex-end;gap:0;
+  margin:10px 0 0;padding:0 22px 0 10px;
+}
+.cover .tori-hero .th-fig{position:relative;flex:0 0 auto;width:52%;max-width:210px}
+.cover .tori-hero .th-fig img{display:block;width:100%;height:auto;max-height:252px;object-fit:contain}
+.cover .tori-hero .th-bubble{
+  position:relative;flex:1 1 auto;min-width:0;margin:0 0 26px -12px;padding:12px 14px;
+  border-radius:16px 16px 16px 4px;background:#FFFDF6;border:1px solid var(--mg-line);
+  box-shadow:0 8px 20px rgba(120,95,55,.10);
+}
+.cover .tori-hero .th-bubble .b-hi{margin:0;font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:var(--mg-ink);line-height:1.45}
+.cover .tori-hero .th-bubble .b-line{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--mg-ink2)}
+.cover .tori-hero .th-bubble .b-sub{margin:8px 0 0;padding-top:7px;border-top:1px solid var(--mg-line);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--mg-muted)}
+.cover .tori-hero .th-badge{
+  position:absolute;left:22px;bottom:6px;display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:999px;background:var(--mg-paper);border:1px solid var(--mg-line);
+  font-size:9px;letter-spacing:.1em;color:var(--mg-ink2);text-transform:uppercase;
+}
+/* 1안 모바일: 토리 카드가 커진 만큼 오브제 사진 높이를 줄여 무스크롤 유지 */
+@media (max-width:759px){
+  .cover[data-layout="v1"] .plate{height:clamp(170px,calc(100dvh - 640px),282px)}
+  .cover[data-layout="v2"] .mg-body.v2{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:6px}
+}
+@media (min-width:760px){
+  .cover .tori-hero{grid-area:tori;align-items:center;padding:24px 0 0;margin:0;height:100%}
+  .cover .tori-hero .th-fig{width:58%;max-width:360px}
+  .cover .tori-hero .th-fig img{max-height:none}
+  .cover .tori-hero .th-bubble{margin:0 0 40px -40px;padding:16px 18px;border-radius:18px 18px 18px 5px}
+  .cover .tori-hero .th-bubble .b-hi{font-size:19px;line-height:1.5}
+  .cover .tori-hero .th-bubble .b-line{font-size:14px;margin-top:8px}
+  .cover .tori-hero .th-bubble .b-sub{font-size:9.5px;margin-top:10px;padding-top:9px}
+  .cover .tori-hero .th-badge{left:0;bottom:14px;font-size:10px;padding:5px 11px}
+  .cover[data-layout="v2"] .mg-body.v2{
+    grid-template-areas:"head tori" "doors tori" "skip tori";
+  }
+  .cover[data-layout="v2"] .mg-body.v2 .tori-hero{grid-area:tori}
+}
+@media (max-width:759px) and (max-height:790px){
+  /* 짧은 화면: 1안 토리 카드와 오브제 사진을 더 줄여 스크롤을 최소화 */
+  .cover .tori-voice{margin-top:8px;padding:6px 10px 6px 6px;gap:8px;border-radius:12px}
+  .cover .tori-voice .tv-face{width:38px;height:38px;border-radius:9px}
+  .cover .tori-voice .tv-body b{font-size:8.5px;letter-spacing:.1em}
+  .cover .tori-voice .tv-body span{font-size:11.5px;margin-top:1px;line-height:1.45}
+  .cover .tori-voice .tv-tail{display:none}
+  .cover[data-layout="v1"] .plate{height:150px}
+  .cover[data-layout="v2"] .tori-hero{margin-top:2px}
+  .cover[data-layout="v2"] .standfirst{margin-top:8px;padding-top:7px}
+  .cover .tori-hero .th-fig{width:38%;max-width:150px}
+  .cover .tori-hero .th-fig img{max-height:196px}
+  .cover .tori-hero .th-bubble{padding:10px 12px;margin-bottom:20px}
+  .cover .tori-hero .th-bubble .b-hi{font-size:14px}
+  .cover .tori-hero .th-bubble .b-line{font-size:11.5px}
+  .cover .tori-voice{padding:7px 10px 7px 7px;gap:9px;margin-top:10px}
+  .cover .tori-voice .tv-face{width:44px;height:44px}
+  .cover .tori-voice .tv-body span{font-size:12.5px}
+}
+
+/* 아주 짧은 화면(iPhone SE 375×667 등): 1안 커버를 한 줄 더 조여 스크롤 없이 */
+@media (max-width:759px) and (max-height:700px){
+  .cover[data-layout="v1"] .plate{height:122px}
+  .cover[data-layout="v1"] .tori-voice{padding:5px 8px 5px 5px;gap:7px;margin-top:6px;border-radius:11px}
+  .cover[data-layout="v1"] .tori-voice .tv-face{width:32px;height:32px;border-radius:8px}
+  .cover[data-layout="v1"] .tori-voice .tv-body b{display:none}
+  .cover[data-layout="v1"] .tori-voice .tv-body span{font-size:11px;line-height:1.35}
+  .cover[data-layout="v1"] .headline{padding-top:12px}
+  .cover[data-layout="v1"] .standfirst{font-size:11px;line-height:1.55}
+  .cover[data-layout="v2"] .standfirst{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -1486,6 +1858,17 @@ body.cover-open{overflow:hidden}
 
     <!-- ═══ 화면 1 · 내 방 ═══ -->
     <section class="screen" id="screen-home" aria-labelledby="homeTitle">
+      <section class="letter-zone" id="letterZone" aria-label="토리의 내일 쪽지">
+        <button class="letter-env" id="letterEnv" type="button" hidden>
+          <span class="env-ico" aria-hidden="true"><b>✉️</b></span>
+          <span class="env-txt">
+            <small>토리의 내일 쪽지</small>
+            <strong>봉투 한 장이 도착했어요</strong>
+            <span id="letterEnvSub">어제 남긴 문장을 다시 꺼내 두었어요</span>
+          </span>
+          <span class="env-go">열어 보기</span>
+        </button>
+      </section>
       <div class="greet-row">
         <h1 id="homeTitle">좋은 아침이에요, 탐험가님</h1>
         <button class="name-btn" id="nameBtn" type="button" aria-expanded="false" aria-controls="nameEditor" aria-label="인사에 쓸 이름 바꾸기" title="이름 바꾸기">
@@ -1507,7 +1890,7 @@ body.cover-open{overflow:hidden}
       <section class="tori" id="toriCard" aria-label="토리, 두 번째 숲지기">
         <div class="tori-top">
           <figure class="tori-portrait" id="toriPortrait">
-            <img id="toriFace" src="assets/tori-wave.jpg" alt="가방을 메고 손을 흔들며 인사하는 도토리 숲지기 토리" width="92" height="115" decoding="async">
+            <img id="toriFace" src="assets/tori-min-wave.jpg" alt="인사하는 초미니멀 도토리 숲지기 토리" width="100" height="122" decoding="async">
           </figure>
           <div class="tori-id">
             <p class="tori-role">Second Forest</p>
@@ -1521,6 +1904,14 @@ body.cover-open{overflow:hidden}
           <button class="tchip" type="button" id="tchipWhere" aria-expanded="false" aria-controls="toriReply"><span class="tc-ico" aria-hidden="true">🧭</span>오늘 어디 갈까요?</button>
           <button class="tchip" type="button" id="tchipMore" aria-expanded="false" aria-controls="toriReply"><span class="tc-ico" aria-hidden="true">💬</span>한 마디 더</button>
           <button class="tchip" type="button" id="tchipReview" aria-expanded="false" aria-controls="toriReply"><span class="tc-ico" aria-hidden="true">🧶</span>내 기록 짚어주기</button>
+        </div>
+        <div class="bag-bar">
+          <button class="bag-btn" id="bagOpen" type="button" aria-haspopup="dialog" aria-controls="sheetBag">
+            <span class="bag-ico" aria-hidden="true">🎒</span>
+            <span class="bag-txt"><b>토리의 가방 열기</b><em id="bagSub">하루 한 번, 작은 수집품 하나</em></span>
+            <span class="bag-count" id="bagCount">0/12</span>
+          </button>
+          <p class="bag-ready" id="bagReady" hidden>🎉 12칸을 다 모았어요 — 토리의 보물지도(1기 소풍 초대장)가 열렸어요</p>
         </div>
         <div class="tori-reply" id="toriReply" hidden aria-live="polite"></div>
       </section>
@@ -1576,6 +1967,7 @@ body.cover-open{overflow:hidden}
           <input id="quickLine" type="text" maxlength="80" placeholder="한 줄만 덧붙이고 싶다면 (선택)" aria-label="오늘 한 줄 기록">
           <button type="button" id="quickLineBtn">노트에 담기</button>
         </div>
+        <p class="letter-test-row"><span>오늘 한 줄을 남기면, 내일 아침에 토리의 쪽지가 와요</span><button class="letter-test" id="letterTest" type="button">미리 받아보기</button></p>
         <p class="tone-note" id="toneNote" hidden></p>
 
         <div class="morning-block">
@@ -1764,7 +2156,7 @@ body.cover-open{overflow:hidden}
       </div>
 
       <div class="journey-win" id="journeyWin" hidden>
-        <img src="assets/tori-cheer.jpg" alt="두 손을 들고 축하하는 토리" width="52" height="62">
+        <img src="assets/tori-min-cheer.jpg" alt="반달 눈웃음으로 축하하는 초미니멀 도토리 토리" width="52" height="62">
         <div>
           <b>네 섬 완주 · 안개가 다 걷혔어요</b>
           <span>오늘 남긴 기록이 나의 숲 노트 한 권이 됐어요.</span>
@@ -1834,12 +2226,28 @@ body.cover-open{overflow:hidden}
     <!-- ═══ 화면 3 · 동네 광장 ═══ -->
     <section class="screen" id="screen-plaza" aria-labelledby="plazaTitle" hidden>
       <h1 id="plazaTitle">동네 광장</h1>
-      <p class="lead">활력의 숲 3조 · 여섯 명의 원정대</p>
+      <p class="lead">방에 들어가 오늘을 인증하고, 서로 응원해요</p>
 
       <div class="plaza-tabs" role="tablist" aria-label="동네 광장 안내판">
-        <button type="button" role="tab" id="ptabCrew" data-ptab="crew" aria-selected="true" aria-controls="plazaCrew">조원 응원</button>
+        <button type="button" role="tab" id="ptabRooms" data-ptab="rooms" aria-selected="true" aria-controls="plazaRooms">모임방</button>
+        <button type="button" role="tab" id="ptabCrew" data-ptab="crew" aria-selected="false" aria-controls="plazaCrew">조원 응원</button>
         <button type="button" role="tab" id="ptabSalon" data-ptab="salon" aria-selected="false" aria-controls="plazaSalon">온기 살롱</button>
-        <button type="button" role="tab" id="ptabPumasi" data-ptab="pumasi" aria-selected="false" aria-controls="plazaPumasi">품앗이 교환소</button>
+        <button type="button" role="tab" id="ptabPumasi" data-ptab="pumasi" aria-selected="false" aria-controls="plazaPumasi">품앗이</button>
+      </div>
+
+      <!-- ── 0. 모임방 (밴드형 방 목록 · 도장판 챌린지) ── -->
+      <div id="plazaRooms" role="tabpanel" aria-labelledby="ptabRooms">
+        <div id="roomList">
+          <div class="room-list-head">
+            <h2 style="font-size:19px">모임방</h2>
+            <span class="hint" id="roomCountHint">4개 방</span>
+          </div>
+          <p class="room-lead">관심 있는 방에 들어가 오늘의 인증을 남기고, 서로 응원해요. 방마다 다음 오프 모임도 함께 있어요.</p>
+          <div id="roomCards" class="room-list"></div>
+          <button class="btn btn-ghost new-room" id="newRoomBtn" type="button">＋ 새 모임 방 만들기</button>
+        </div>
+        <div id="roomDetail" hidden></div>
+        <p class="foot-note">방 이름·인원·수치는 화면을 보여 드리기 위한 예시예요. <br>내가 올린 인증과 사진은 이 기기의 이 브라우저에만 저장돼요.</p>
       </div>
 
       <!-- ── 1. 조원 응원 & 경험 카드 ── -->
@@ -2645,12 +3053,105 @@ body.cover-open{overflow:hidden}
     </div>
   </div>
 
+  <!-- ═══ 토리의 도토리 가방 ═══ -->
+  <div class="overlay" id="sheetBag" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="bagTitle">토리의 도토리 가방</h2>
+        <p>하루 한 번, 가방을 열면 작은 수집품 하나를 꺼내 드려요.</p>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="bag-reveal" id="bagReveal">
+          <div class="br-emoji" id="bagRevealIcon" aria-hidden="true">🎒</div>
+          <p class="br-name" id="bagRevealName">오늘의 수집품</p>
+          <p class="br-line" id="bagRevealLine">가방을 열면, 토리가 오늘의 작은 것을 하나 꺼내 줄 거예요.</p>
+        </div>
+        <button class="btn btn-primary" id="bagOpenBtn" type="button">🎒 가방 열기</button>
+
+        <div class="bag-goal" id="bagGoal">
+          <b id="bagGoalHead">12칸을 다 모으면 무엇이 올까요?</b><br>
+          <span id="bagGoalText">토리의 보물지도 — 1기 소풍 초대장이 함께 와요.</span>
+          <span class="bg-bar"><i id="bagGoalBar" style="width:0%"></i></span>
+        </div>
+
+        <div class="section-head" style="margin:18px 0 0">
+          <h2 style="font-size:17px">수집 도감</h2>
+          <span class="hint" id="bagCountHint">0 / 12</span>
+        </div>
+        <div class="bag-grid" id="bagGrid"></div>
+        <p class="foot-note" style="text-align:left;margin:12px 2px 4px">모은 수집품은 이 기기에만 저장돼요. 같은 것이 다시 나오면, 토리가 다른 한 칸을 골라 줄게요.</p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-ghost" type="button" data-close>닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 토리의 내일 쪽지 ═══ -->
+  <div class="overlay" id="sheetLetter" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="letterTitle">토리의 내일 쪽지</h2>
+        <p>어제 남긴 문장을 오늘 아침에 다시 꺼내 드려요.</p>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="letter-meta">
+          <img src="assets/tori-min-note.jpg" alt="궁금한 얼굴로 살펴보는 초미니멀 도토리 토리">
+          <span id="letterDate">어제의 쪽지</span>
+        </div>
+        <div class="letter-paper" id="letterPaper"></div>
+        <p class="foot-note" id="letterTestNote" hidden>시제품 체험용으로 지금 바로 받아 본 쪽지예요. 내일부터는 하루가 지나면 도착해요.</p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-primary" id="letterKeep" type="button">쪽지를 덮고 내 방으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 새 모임 방 만들기 ═══ -->
+  <div class="overlay" id="sheetRoomNew" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="roomNewTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="roomNewTitle">새 모임 방 만들기</h2>
+        <p>이름과 한 줄 소개만 적으면 바로 방이 열려요.</p>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="field">
+          <label for="roomNewName">방 이름</label>
+          <input id="roomNewName" type="text" maxlength="24" placeholder="예) 새벽 산책 모임" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="roomNewIntro">한 줄 소개</label>
+          <input id="roomNewIntro" type="text" maxlength="60" placeholder="예) 아침 6시, 20분만 걸어요" autocomplete="off">
+        </div>
+        <p class="form-hint">방을 만들면 인증 피드와 오프라인 모임 카드가 함께 생겨요. 지금은 이 기기에서만 보이고, 정식 버전에서는 함께 초대할 수 있어요.</p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-primary" id="roomNewSave" type="button">방 열기</button>
+      </div>
+    </div>
+  </div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<!-- ═══ 첫 화면 · 매거진 오브제 (시안 2) ═══ -->
-<div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="두 번째 숲 첫 화면" tabindex="-1" hidden>
-  <div class="cover-inner">
+<!-- ═══ 첫 화면 · 1안(매거진+큰 토리) / 2안(토리 히어로) ═══ -->
+<div class="cover" id="cover" data-layout="v1" role="dialog" aria-modal="true" aria-label="두 번째 숲 첫 화면" tabindex="-1" hidden>
+
+  <!-- ── 1안 · 매거진 오브제 + 토리 목소리 ── -->
+  <div class="cover-inner" data-cover="v1">
     <header class="masthead">
       <div class="nm"><b>두 번째 숲</b><span>Second Forest</span></div>
       <div class="rt">시제품 · №01</div>
@@ -2664,10 +3165,14 @@ body.cover-open{overflow:hidden}
           당신의 <em>두 번째 숲</em>
         </h1>
         <p class="standfirst"><b>50·60대의 자기돌봄 놀이터.</b> 오늘은 네 개의 섬 중 한 곳만 다녀와도 충분합니다.</p>
-        <p class="tori-note" id="coverTori">
-          <span class="kn-face"><img id="coverToriFace" src="assets/tori-wave.jpg" alt="" width="38" height="38"></span>
-          <span class="kn-txt"><b>토리 · 두 번째 숲지기</b><span id="coverToriLine">문 하나만 골라도 충분해요. 저는 그 뒤에 있을게요.</span></span>
-        </p>
+        <figure class="tori-voice">
+          <span class="tv-face"><img id="coverToriFace" src="assets/tori-wave.jpg" alt="" width="52" height="52"></span>
+          <span class="tv-body">
+            <b>토리 · 두 번째 숲지기</b>
+            <span id="coverToriLine">낮이에요. 어느 문이든 천천히 고르세요.</span>
+          </span>
+          <span class="tv-tail" aria-hidden="true">✦</span>
+        </figure>
       </section>
 
       <figure class="plate">
@@ -2705,6 +3210,65 @@ body.cover-open{overflow:hidden}
       <span class="note"><span class="mg-note">한 섬만 다녀와도 충분해요</span><span class="dot" aria-hidden="true"></span><button class="notice-btn" type="button" id="coverNotice"><span aria-hidden="true">ⓘ</span> 안내</button></span>
     </footer>
   </div>
+
+  <!-- ── 2안 · 가방 멘 토리 히어로 ── -->
+  <div class="cover-inner" data-cover="v2">
+    <header class="masthead">
+      <div class="nm"><b>두 번째 숲</b><span>Second Forest</span></div>
+      <div class="rt">시제품 · №01</div>
+    </header>
+
+    <div class="mg-body v2">
+      <section class="headline">
+        <p class="kicker">오늘의 숲지기 · 토리</p>
+        <h1>
+          <span class="thin">아직 아무것도 심지 않은,</span>
+          당신의 <em>두 번째 숲</em>
+        </h1>
+        <p class="standfirst"><b>50·60대의 자기돌봄 놀이터.</b> 오늘은 한 곳만 다녀와도 충분해요.</p>
+      </section>
+
+      <div class="tori-hero">
+        <div class="th-fig">
+          <img id="coverToriFace2" src="assets/tori-wave.jpg" alt="가방을 메고 손을 흔들며 인사하는 도토리 숲지기 토리" width="480" height="600">
+        </div>
+        <div class="th-bubble">
+          <p class="b-hi" id="coverHello">어서 오세요, 탐험가님.</p>
+          <p class="b-line" id="coverToriLine2">낮이에요. 어느 문이든 천천히 고르세요.</p>
+          <p class="b-sub">오늘의 한 마디 · 토리</p>
+        </div>
+        <span class="th-badge">가방 메고 기다리는 중</span>
+      </div>
+
+      <nav class="doors" aria-label="오늘 마음에 맞는 문 하나를 골라 주세요">
+        <p class="lbl"><span>Choose a door</span><span class="mg-seed">문 하나 지나면 씨앗 +10</span></p>
+        <button class="door" type="button" data-door="forest">
+          <span class="idx" aria-hidden="true">01</span>
+          <span class="txt"><strong>몸이 좀 지쳤어요</strong><small>활력의 숲 · 물 한 잔, 5초 숨 고르기</small></span>
+          <span class="arw" aria-hidden="true">→</span>
+        </button>
+        <button class="door" type="button" data-door="onsen">
+          <span class="idx" aria-hidden="true">02</span>
+          <span class="txt"><strong>마음이 심심해요</strong><small>마음의 온천 · 5초 눈 감고 숨 고르기</small></span>
+          <span class="arw" aria-hidden="true">→</span>
+        </button>
+        <button class="door" type="button" data-door="library">
+          <span class="idx" aria-hidden="true">03</span>
+          <span class="txt"><strong>뭔가 새로 시작하고 싶어요</strong><small>지혜의 서재 · 재능의 공방</small></span>
+          <span class="arw" aria-hidden="true">→</span>
+        </button>
+      </nav>
+
+      <div class="mg-skip">
+        <button class="cover-skip" type="button" id="coverSkip2">먼저 숲 전체를 둘러볼래요 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+
+    <footer class="mg-foot">
+      <span class="mg-join">가입 없이 30초</span>
+      <span class="note"><span class="mg-note">한 섬만 다녀와도 충분해요</span><span class="dot" aria-hidden="true"></span><button class="notice-btn" type="button" id="coverNotice2"><span aria-hidden="true">ⓘ</span> 안내</button></span>
+    </footer>
+  </div>
 </div>
 
 <!-- ═══ 첫 5초 체험 카드 ═══ -->
@@ -2726,7 +3290,7 @@ body.cover-open{overflow:hidden}
     <div class="cq-result" id="cqResult" hidden>
       <div class="cq-seed" id="cqSeed">🌱 씨앗 +10</div>
       <p class="cq-done-line" id="cqDoneLine">몸이 조금 풀렸어요.</p>
-      <p class="cq-tori"><img id="cqToriFace" src="assets/tori-cheer.jpg" alt="" width="34" height="34"><span><b>토리</b> · <span id="cqToriLine">문을 열어 두었어요. 천천히 들어오세요.</span></span></p>
+      <p class="cq-tori"><img id="cqToriFace" src="assets/tori-min-cheer.jpg" alt="" width="34" height="34"><span><b>토리</b> · <span id="cqToriLine">문을 열어 두었어요. 천천히 들어오세요.</span></span></p>
       <div class="cq-quote" id="cqQuote" hidden>
         <label for="cqQuoteInput" id="cqQuoteLabel">마음에 남은 문장 한 줄 (선택)</label>
         <div class="cq-quote-row">
@@ -2846,6 +3410,9 @@ body.cover-open{overflow:hidden}
       letter: null,
       lesson: { progress: 0, done: false, note: '' },
       tori: { door: '', doorAt: 0, doorFrom: '', doorDay: '', storyIdx: 0, seen: [], moodTag: '', line: '', holdUntil: 0 },
+      bag: { days: {}, items: [] },
+      letter: { pending: null, delivered: null },
+      rooms: { custom: [], posts: {}, stamps: {}, meet: {}, myStamps: {}, extraComments: {}, artway: { weeks: {}, done: {}, noteSaved: false } },
       poster: { name: '', quote: '', source: '', reason: '', caption: '', nameEdited: false, ready: false, saved: false, shared: false, rewarded: false }
     };
   }
@@ -3055,6 +3622,7 @@ body.cover-open{overflow:hidden}
   }
   function showCover(){
     coverState();
+    applyCoverLayout();
     paintCover();
     paintCoverTori();
     closeCoverQuest();
@@ -3212,6 +3780,7 @@ body.cover-open{overflow:hidden}
       return;
     }
     state.quote = { text: v, day: todayKey(), src: key };
+    letterCapture(v);
     save();
     paintNote();
     paintLibrary();
@@ -3536,6 +4105,7 @@ body.cover-open{overflow:hidden}
     var bucket = isLine ? state.line : state.morning;
     var first = bucket.rewardedDay !== todayKey();
     state.morning.entries.push({ at: stampNow(), text: text, kind: kind || 'morning' });
+    letterCapture(text);
     if (!state.tori || typeof state.tori !== 'object') { toriState(); }
     state.tori.lastWrite = Date.now();
     if (first) { bucket.rewardedDay = todayKey(); }
@@ -3623,7 +4193,8 @@ body.cover-open{overflow:hidden}
     var shown = 0;
     for (var e = entries.length - 1; e >= 0 && shown < 2; e--) {
       var isLine = (entries[e].kind === 'line');
-      out.push({ ico: isLine ? '✒️' : '📖', label: isLine ? '한 줄 기록' : '모닝 페이지', text: shorten(entries[e].text, 70) });
+      var isAw = (entries[e].kind === 'artway');
+      out.push({ ico: isAw ? '🌿' : (isLine ? '✒️' : '📖'), label: isAw ? '12주 아티웨이 완주' : (isLine ? '한 줄 기록' : '모닝 페이지'), text: shorten(entries[e].text, 70) });
       shown++;
     }
     var q = state.quote || {};
@@ -4360,8 +4931,8 @@ body.cover-open{overflow:hidden}
   }
 
   /* ── 광장 하위 탭 ────────────────────── */
-  var plazaTab = 'crew';
-  var PLAZA_PANELS = { crew: 'plazaCrew', salon: 'plazaSalon', pumasi: 'plazaPumasi' };
+  var plazaTab = 'rooms';
+  var PLAZA_PANELS = { rooms: 'plazaRooms', crew: 'plazaCrew', salon: 'plazaSalon', pumasi: 'plazaPumasi' };
   function paintPlazaTabs(){
     var btns = document.querySelectorAll('.plaza-tabs [data-ptab]');
     for (var i = 0; i < btns.length; i++) {
@@ -6006,10 +6577,10 @@ body.cover-open{overflow:hidden}
   var TORI_KEYWORDS = ['엄마', '아빠', '아이', '딸', '아들', '남편', '아내', '가족', '친구', '동료', '제자', '책', '원고', '글', '강의', '수업', '일', '회사', '돈', '건강', '잠', '밥', '산책', '마음', '걱정', '후회', '기쁨', '고마움', '외로움', '그리움', '설렘', '피곤', '아프', '병원', '운동', '집', '창문', '커피', '차', '노래', '꽃', '여행', '숲'];
   /* 토리 표정 4종 — 상황에 따라 이미지가 바뀝니다 */
   var TORI_FACES = {
-    wave: { src: 'assets/tori-wave.jpg', alt: '가방을 메고 손을 흔들며 인사하는 도토리 숲지기 토리' },
-    tea: { src: 'assets/tori-tea.jpg', alt: '따뜻한 찻잔을 두 손에 들고 미소 짓는 토리' },
-    cheer: { src: 'assets/tori-cheer.jpg', alt: '두 손을 들고 반짝이며 응원하는 토리' },
-    note: { src: 'assets/tori-note.jpg', alt: '나뭇잎 메모지를 들고 살펴보는 토리' }
+    wave: { src: 'assets/tori-min-wave.jpg', alt: '인사하는 초미니멀 도토리 숲지기 토리' },
+    tea: { src: 'assets/tori-min-tea.jpg', alt: '찻잔 곁에서 눈 감고 미소 짓는 초미니멀 도토리 토리' },
+    cheer: { src: 'assets/tori-min-cheer.jpg', alt: '반달 눈웃음으로 응원하는 초미니멀 도토리 토리' },
+    note: { src: 'assets/tori-min-note.jpg', alt: '나뭇잎 곁에서 궁금한 얼굴을 하는 초미니멀 도토리 토리' }
   };
   var TORI_MOOD_FACE = {
     '다정함': 'tea', '너그러움': 'wave', '관찰자': 'note', '솔직함': 'wave',
@@ -6252,14 +6823,19 @@ body.cover-open{overflow:hidden}
     paintCoverTori();
   }
   function paintCoverTori(){
-    var el = $('coverToriLine');
-    if (!el) { return; }
     var slot = toriSlot();
-    el.textContent = TORI_COVER[slot];
-    var face = $('coverToriFace');
-    if (face) {
-      var kind = (slot === 'evening' || slot === 'night') ? 'tea' : 'wave';
-      if (face.getAttribute('src') !== TORI_FACES[kind].src) { face.setAttribute('src', TORI_FACES[kind].src); }
+    var line = TORI_COVER[slot];
+    var el = $('coverToriLine');
+    if (el) { el.textContent = line; }
+    var el2 = $('coverToriLine2');
+    if (el2) { el2.textContent = line; }
+    var hi = $('coverHello');
+    if (hi) { hi.textContent = '어서 오세요, ' + displayName() + '님.'; }
+    var kind = (slot === 'evening' || slot === 'night') ? 'tea' : 'wave';
+    var faces = [$('coverToriFace'), $('coverToriFace2')];
+    for (var i = 0; i < faces.length; i++) {
+      var face = faces[i];
+      if (face && face.getAttribute('src') !== TORI_FACES[kind].src) { face.setAttribute('src', TORI_FACES[kind].src); }
     }
   }
   function toriReplyRender(html){
@@ -6535,6 +7111,7 @@ body.cover-open{overflow:hidden}
 
   function bind(){
     bindTori();
+    bindExtras();
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener('click', function(){
@@ -7210,6 +7787,1066 @@ body.cover-open{overflow:hidden}
     });
   }
 
+  /* ═══════════════════════════════════════════════════════════
+     5가지 재미 요소 — ① 토리 가방 ② 내일 쪽지 ③ 모임방·도장판
+     ④ 12주 아티웨이 ⑤ 오프라인 모임
+     ═══════════════════════════════════════════════════════════ */
+
+  /* ── ① 토리의 도토리 가방 ───────────────── */
+  var BAG_ITEMS = [
+    { id: 'acorn',   ico: '🌰', name: '도토리' },
+    { id: 'ginkgo',  ico: '🍂', name: '은행잎' },
+    { id: 'pebble',  ico: '🪨', name: '조약돌' },
+    { id: 'flower',  ico: '🌸', name: '말린 꽃' },
+    { id: 'pinecone',ico: '🌲', name: '솔방울' },
+    { id: 'tealeaf', ico: '🍃', name: '찻잎' },
+    { id: 'key',     ico: '🗝️', name: '작은 열쇠' },
+    { id: 'feather', ico: '🪶', name: '새 깃털' },
+    { id: 'shell',   ico: '🐚', name: '조개껍데기' },
+    { id: 'star',    ico: '⭐', name: '작은 별' },
+    { id: 'thread',  ico: '🧵', name: '실타래' },
+    { id: 'map',     ico: '🗺️', name: '찢어진 지도 조각' }
+  ];
+  var BAG_LINES = {
+    acorn: '도토리는 숲의 첫 칸이에요. 오늘 마음에 남기고 싶은 것을 하나만 정해 볼까요?',
+    ginkgo: '은행잎은 노랗게 물들 때 가장 예뻐요. 늦었다고 생각한 때가 사실 가장 알맞은 때이기도 하죠.',
+    pebble: '조약돌은 오래 물에 닳아 둥글어졌어요. 오늘은 다정한 마음 하나만 골라 보세요.',
+    flower: '말린 꽃은 향이 아니라 모양으로 남아요. 지난 계절의 좋은 일 하나를 떠올려 봐요.',
+    pinecone: '솔방울은 비가 오면 오므라들고, 볕이 나면 다시 펴져요. 마음도 그렇다고 하더라고요.',
+    tealeaf: '찻잎은 뜨거운 물에서야 향을 내요. 오늘은 쉬는 시간에 차 한 잔 어떠세요?',
+    key: '작은 열쇠는 어느 문을 여는지 모르는 열쇠예요. 오늘은 새로 열어 보고 싶은 문 하나를 적어 볼까요?',
+    feather: '새 깃털은 가볍지만 공기를 붙잡아요. 가벼운 말 한 마디가 하루를 바꾸기도 해요.',
+    shell: '조개껍데기는 파도 소리를 품고 와요. 오늘은 귀를 기울이면 들리는 것을 하나 적어 보세요.',
+    star: '작은 별은 낮에도 거기 있어요. 잘 보이지 않는 것도 사라진 건 아니라는 뜻이에요.',
+    thread: '실타래는 한 가닥씩 풀면 길어져요. 오늘 할 일도 하나씩 풀면 되겠죠.',
+    map: '찢어진 지도 조각은 아직 모르는 길을 가리켜요. 12주 아티웨이 방에서 이어 붙여 볼까요?'
+  };
+  function bagState(){
+    if (!state.bag || typeof state.bag !== 'object') { state.bag = { days: {}, items: [] }; }
+    if (!state.bag.days || typeof state.bag.days !== 'object') { state.bag.days = {}; }
+    if (!Array.isArray(state.bag.items)) { state.bag.items = []; }
+    return state.bag;
+  }
+  function bagItem(id){
+    for (var i = 0; i < BAG_ITEMS.length; i++) { if (BAG_ITEMS[i].id === id) { return BAG_ITEMS[i]; } }
+    return null;
+  }
+  function paintBag(){
+    var bs = bagState();
+    var btn = $('bagOpen');
+    if (!btn) { return; }
+    var today = bs.days[todayKey()] || '';
+    var n = bs.items.length;
+    $('bagCount').textContent = n + '/12';
+    btn.classList.toggle('opened', !!today);
+    $('bagSub').textContent = today
+      ? '오늘은 열었어요 · 도감 보기'
+      : '하루 한 번, 작은 수집품 하나';
+    var ready = $('bagReady');
+    if (ready) { ready.hidden = n < 12; }
+  }
+  function paintBagSheet(fresh){
+    var bs = bagState();
+    var today = bs.days[todayKey()] || '';
+    var item = today ? bagItem(today) : null;
+    var reveal = $('bagReveal');
+    if (item) {
+      $('bagRevealIcon').textContent = item.ico;
+      $('bagRevealName').textContent = '오늘의 수집품 · ' + item.name;
+      $('bagRevealLine').textContent = BAG_LINES[item.id] || '가방에서 작은 것을 하나 꺼냈어요.';
+      if (reveal) {
+        reveal.classList.remove('revealed');
+        if (fresh) { void reveal.offsetWidth; reveal.classList.add('revealed'); }
+      }
+      $('bagOpenBtn').textContent = '확인 · 도감에 담아 두기';
+    } else {
+      $('bagRevealIcon').textContent = '🎒';
+      $('bagRevealName').textContent = '오늘의 수집품';
+      $('bagRevealLine').textContent = '가방을 열면, 토리가 오늘의 작은 것을 하나 꺼내 줄 거예요.';
+      if (reveal) { reveal.classList.remove('revealed'); }
+      $('bagOpenBtn').textContent = '🎒 가방 열기';
+    }
+    var grid = '';
+    for (var i = 0; i < BAG_ITEMS.length; i++) {
+      var it = BAG_ITEMS[i];
+      var got = bs.items.indexOf(it.id) !== -1;
+      var isFresh = got && it.id === today;
+      grid += '<div class="bag-cell' + (got ? ' got' : '') + (isFresh && fresh ? ' fresh' : '') + '">' +
+        '<span aria-hidden="true">' + (got ? it.ico : '·') + '</span>' +
+        '<b>' + (got ? esc(it.name) : '???') + '</b></div>';
+    }
+    $('bagGrid').innerHTML = grid;
+    $('bagCountHint').textContent = bs.items.length + ' / 12';
+    var goal = $('bagGoal');
+    var pct = Math.round((bs.items.length / 12) * 100);
+    $('bagGoalBar').style.width = pct + '%';
+    var goalHead = $('bagGoalHead');
+    if (bs.items.length >= 12) {
+      if (goalHead) { goalHead.textContent = '12칸을 다 모았어요'; }
+      if (goal) { goal.classList.add('done'); }
+      $('bagGoalText').innerHTML = '<b>보물지도가 열렸어요.</b> 1기 소풍 초대장이 함께 왔어요. 내 방의 ‘내일 쪽지’ 옆에서 다시 볼 수 있어요.';
+    } else {
+      if (goalHead) { goalHead.textContent = '12칸을 다 모으면 무엇이 올까요?'; }
+      if (goal) { goal.classList.remove('done'); }
+      $('bagGoalText').textContent = '토리의 보물지도 — 1기 소풍 초대장이 함께 와요. 남은 칸 ' + (12 - bs.items.length) + '개.';
+    }
+  }
+  function openBag(){
+    paintBagSheet(false);
+    openSheet('sheetBag');
+  }
+  function bagDraw(ev){
+    var bs = bagState();
+    var today = bs.days[todayKey()];
+    if (today) { paintBagSheet(false); return; }
+    var pool = [];
+    for (var i = 0; i < BAG_ITEMS.length; i++) {
+      if (bs.items.indexOf(BAG_ITEMS[i].id) === -1) { pool.push(BAG_ITEMS[i]); }
+    }
+    if (!pool.length) { pool = BAG_ITEMS.slice(); }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (bs.items.indexOf(pick.id) === -1) { bs.items.push(pick.id); }
+    bs.days[todayKey()] = pick.id;
+    save();
+    paintBag();
+    paintBagSheet(true);
+    toriSetMood('다정함');
+    toriFace('cheer');
+    toriSay('<b>가방에서 ' + esc(pick.name) + '을 꺼냈어요.</b> ' + esc(BAG_LINES[pick.id] || ''), 90000);
+    toast('🎒 오늘의 수집품 · ' + pick.name);
+  }
+
+  /* ── ② 토리의 내일 쪽지 ─────────────────── */
+  function letterState(){
+    if (!state.letter || typeof state.letter !== 'object') { state.letter = { pending: null, delivered: null }; }
+    return state.letter;
+  }
+  function latestTodaySentence(){
+    var list = (state.morning && state.morning.entries) || [];
+    var pre = toriTodayStamp();
+    for (var i = list.length - 1; i >= 0; i--) {
+      var e = list[i];
+      if (e && typeof e.at === 'string' && e.at.indexOf(pre) === 0 && e.text && String(e.text).trim()) {
+        return String(e.text);
+      }
+    }
+    return '';
+  }
+  function letterCapture(text){
+    var s = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!s) { return; }
+    var ls = letterState();
+    ls.pending = { day: todayKey(), at: stampNow(), text: shorten(s, 100) };
+    save();
+  }
+  function letterDeliverIfDue(){
+    var ls = letterState();
+    if (ls.pending && ls.pending.day && ls.pending.day !== todayKey()) {
+      ls.delivered = { text: ls.pending.text, day: ls.pending.day, at: ls.pending.at, opened: false, test: false };
+      ls.pending = null;
+      save();
+    }
+  }
+  function letterFor(d){
+    var name = displayName();
+    var t = (d && d.text) ? String(d.text) : '';
+    var variant = ((d && d.day) ? String(d.day).length + String(t).length : 0) % 3;
+    var intro = [
+      '어제 남긴 문장을 오늘 아침에 다시 꺼내 두었어요.',
+      '어제의 문장을 하루 묵혀서, 오늘의 눈으로 다시 읽어 보았어요.',
+      '어제 적은 한 줄을 봉투에 넣어 두었다가, 오늘 아침에 열어 보았어요.'
+    ][variant];
+    var body = [
+      '같은 사람이 쓴 문장인데, 하루가 지나면 조금 다르게 읽히더라고요. 그게 어제의 ' + esc(name) + '님이 오늘의 ' + esc(name) + '님에게 남긴 인사 같아서요.',
+      '그때의 마음이 오늘은 조금 가벼워졌는지 궁금했어요. 아직 무겁다면 오늘은 쉼표 하나만 골라도 충분해요.',
+      '어제의 한 걸음이 오늘의 출발점이에요. 오늘은 같은 길을 조금 다르게 걸어 볼까요? 문 하나만 골라도 저는 따라갈게요.'
+    ][variant];
+    return '<p class="lp-hello">TO · ' + esc(name) + '님</p>' +
+      '<p class="lp-quote">“' + esc(t) + '”<span>' + esc(d && d.at ? d.at : '어제 남긴 한 줄') + ' · 어제의 기록에서</span></p>' +
+      '<p>' + intro + '</p>' +
+      '<p>' + body + '</p>' +
+      '<p>오늘 쪽지에 답하지 않아도 괜찮아요. 다만 오늘 한 줄을 남기면, 내일 아침에 또 봉투 하나가 도착할 거예요.</p>' +
+      '<p class="lp-sign">— 토리</p>';
+  }
+  function paintLetter(){
+    var ls = letterState();
+    var d = ls.delivered;
+    var env = $('letterEnv');
+    if (!env) { return; }
+    env.hidden = !d;
+    var zone = $('letterZone');
+    if (zone) { zone.hidden = !d; }
+    if (d) {
+      $('letterEnvSub').textContent = d.opened
+        ? '서랍에서 다시 꺼내 볼 수 있어요'
+        : (d.test ? '시제품 체험으로 받은 쪽지예요' : '어제 남긴 문장을 다시 꺼내 두었어요');
+      var strong = env.querySelector('strong');
+      if (strong) { strong.textContent = d.opened ? '어제의 쪽지가 서랍에 있어요' : '봉투 한 장이 도착했어요'; }
+      var go = env.querySelector('.env-go');
+      if (go) { go.textContent = d.opened ? '다시 읽기' : '열어 보기'; }
+    }
+  }
+  function openLetter(){
+    var d = letterState().delivered;
+    if (!d) { return false; }
+    $('letterPaper').innerHTML = letterFor(d);
+    $('letterDate').textContent = d.test ? '시제품 체험 쪽지 · ' + d.at : '어제의 쪽지 · ' + d.at;
+    var note = $('letterTestNote');
+    if (note) { note.hidden = !d.test; }
+    d.opened = true;
+    save();
+    paintLetter();
+    openSheet('sheetLetter');
+    return true;
+  }
+  function letterTest(ev){
+    var ls = letterState();
+    var src = (ls.pending && ls.pending.text) ? ls.pending.text : latestTodaySentence();
+    if (!src && state.quote && state.quote.text) { src = String(state.quote.text); }
+    if (!src) {
+      toast('먼저 오늘 한 줄을 남겨 주세요 · 아침 마음 비우기나 한 줄 기록');
+      return;
+    }
+    ls.delivered = {
+      text: shorten(src, 100),
+      day: todayKey(),
+      at: stampNow(),
+      opened: false,
+      test: true
+    };
+    save();
+    paintLetter();
+    openLetter();
+    toast('시제품 체험용으로 지금 도착했어요');
+    if (ev) { /* 체험용이라 씨앗은 지급하지 않아요 */ }
+  }
+
+  /* ── ③④⑤ 모임방 · 도장판 · 12주 아티웨이 · 오프 모임 ── */
+  var ROOMS = [
+    {
+      id: 'artway', kind: 'artway', tag: '대표 프로그램', ico: '📖', members: 24,
+      name: '새로운 시작을 위한 12주 아티웨이',
+      intro: '줄리아 카메론의 길을 12주로 나눠 걷어요 · 주마다 네 가지 루틴',
+      meet: { when: '2026-12-12T10:00', label: '12월 12일(토) 오전 10시', place: '서울 합정 · 숲길 북카페 2층', cap: 16, joined: 11, title: '12주 아티웨이 오프닝 북토크' }
+    },
+    {
+      id: 'eating', kind: 'challenge', tag: '21일 챌린지', ico: '🥗', members: 38, days: 21,
+      name: '21일 와이드에이징 식습관 챌린지',
+      intro: '한 끼를 바꾸면 몸의 계절이 바뀌어요 · 하루 한 장 인증',
+      meet: { when: '2026-12-06T14:00', label: '12월 6일(토) 오후 2시', place: '서울 합정 · 숲길 북카페 2층', cap: 12, joined: 7, title: '21일 식습관 · 중간 만남' }
+    },
+    {
+      id: 'posture', kind: 'challenge', tag: '21일 챌린지', ico: '🧘', members: 19, days: 21,
+      name: '체형교정 챌린지',
+      intro: '하루 10분, 굳은 어깨와 등을 풀어요',
+      meet: { when: '2026-12-09T19:30', label: '12월 9일(수) 오후 7시 30분', place: '온라인 줌 · 링크는 당일 방 공지', cap: 30, joined: 22, title: '체형교정 · 자세 점검 라이브' }
+    },
+    {
+      id: 'travel', kind: 'team', tag: '팀 방', ico: '🧳', members: 16,
+      name: '인생여행학교',
+      intro: '인생 후반의 여행을 함께 설계하는 팀 방',
+      meet: { when: '2026-12-20T11:00', label: '12월 20일(일) 오전 11시', place: '부천 · 시민공원 입구', cap: 10, joined: 8, title: '인생여행학교 · 겨울 산책 모임' }
+    }
+  ];
+  var ARTWAY_TITLES = [
+    '안전지대 만들기', '나를 심는 시간', '기억의 정원', '마음의 거울',
+    '회복의 길', '돈과 풍요', '완벽주의 내려놓기', '상처 입은 아이',
+    '두려움의 정면', '다시 그리는 지도', '문장 수집가', '새로운 시작'
+  ];
+  var ARTWAY_ROUTINES = [
+    '모닝 페이지 3장 쓰기',
+    '나홀로 소풍 다녀오기',
+    '이번 주 질문에 한 줄 답하기',
+    '사진 1장 남기기'
+  ];
+  var STAMP_KINDS = [
+    { key: 'cheer', emo: '👏', label: '응원' },
+    { key: 'warm', emo: '🌿', label: '함께' },
+    { key: 'coffee', emo: '☕', label: '수고' }
+  ];
+  var ROOM_FALLBACK = { eating: '🥗', posture: '🧘', travel: '🧳', artway: '📖' };
+  var SAMPLE_POSTS = {
+    eating: [
+      { id: 's-eat1', who: '김영숙', mine: false, at: '오늘 08:12', text: '아침에 양배추 한 접시를 먼저 먹었어요. 속이 편했어요.', stamps: { cheer: 4, warm: 2, coffee: 1 }, comments: [{ who: '박철수', text: '저도 내일 아침에 해볼게요' }] },
+      { id: 's-eat2', who: '이정희', mine: false, at: '어제 19:40', text: '저녁에 국물 대신 물 한 잔으로 마무리했어요. 생각보다 괜찮았어요.', stamps: { cheer: 3, warm: 1, coffee: 0 }, comments: [] }
+    ],
+    posture: [
+      { id: 's-post1', who: '정미영', mine: false, at: '오늘 07:30', text: '벽에 등 대고 10분 서 봤어요. 어깨가 내려간 게 느껴져요.', stamps: { cheer: 5, warm: 2, coffee: 0 }, comments: [{ who: '김영숙', text: '저도 따라 해봤어요. 좋네요' }] },
+      { id: 's-post2', who: '박철수', mine: false, at: '어제 21:10', text: '책상 높이를 올렸더니 목이 덜 아파요.', stamps: { cheer: 2, warm: 1, coffee: 1 }, comments: [] }
+    ],
+    travel: [
+      { id: 's-trv1', who: '순자', mine: false, at: '오늘 09:05', text: '한 달 살아 볼 후보로 전주를 적어 두었어요. 시장이 가까운 집이면 좋겠어요.', stamps: { cheer: 3, warm: 3, coffee: 0 }, comments: [] },
+      { id: 's-trv2', who: '미영', mine: false, at: '어제 18:22', text: '여행 노트 첫 장에 “가볍게 갈 것”이라고 썼어요.', stamps: { cheer: 2, warm: 1, coffee: 0 }, comments: [{ who: '순자', text: '좋은 다짐이에요' }] }
+    ],
+    artway: [
+      { id: 's-art1', who: '김영숙', mine: false, at: '오늘 06:40', text: '1주차 모닝 페이지 세 장을 채웠어요. 손이 먼저 움직이더라고요.', stamps: { cheer: 6, warm: 3, coffee: 1 }, comments: [] },
+      { id: 's-art2', who: '이정희', mine: false, at: '어제 22:05', text: '나홀로 소풍으로 동네 서점에 다녀왔어요. 표지가 예뻐서 한 권 집어 왔어요.', stamps: { cheer: 4, warm: 2, coffee: 0 }, comments: [{ who: '김영숙', text: '어떤 책인지 궁금해요' }] }
+    ]
+  };
+  var TRAVEL_NOTICES = [
+    { at: '11월 27일', title: '12월 모임 주제 — “한 달 살아 보기” 후보지 나누기', body: '각자 마음에 둔 도시 하나씩 가져와요. 정해지지 않아도 괜찮아요.' },
+    { at: '11월 21일', body: '여행 노트 대신 세 줄 체크리스트를 방 공지에 올려 두었어요.', title: '여행 노트 템플릿 공유' }
+  ];
+
+  var openRoomId = '';
+  var awWeek = 0;
+  var proofDraft = '';
+  var commentDrafts = {};
+  var pendingPhoto = null;
+  var pendingPhotoUrl = '';
+  var photoMemo = {};
+  var photoUrls = {};
+  var idbDb = null;
+
+  function roomsState(){
+    if (!state.rooms || typeof state.rooms !== 'object') { state.rooms = {}; }
+    var r = state.rooms;
+    if (!Array.isArray(r.custom)) { r.custom = []; }
+    if (!r.posts || typeof r.posts !== 'object') { r.posts = {}; }
+    if (!r.stamps || typeof r.stamps !== 'object') { r.stamps = {}; }
+    if (!r.meet || typeof r.meet !== 'object') { r.meet = {}; }
+    if (!r.myStamps || typeof r.myStamps !== 'object') { r.myStamps = {}; }
+    if (!r.extraComments || typeof r.extraComments !== 'object') { r.extraComments = {}; }
+    if (!r.artway || typeof r.artway !== 'object') { r.artway = { weeks: {}, done: {}, noteSaved: false }; }
+    if (!r.artway.weeks || typeof r.artway.weeks !== 'object') { r.artway.weeks = {}; }
+    if (!r.artway.done || typeof r.artway.done !== 'object') { r.artway.done = {}; }
+    return r;
+  }
+  function allRooms(){
+    var list = ROOMS.slice();
+    var custom = roomsState().custom;
+    for (var i = 0; i < custom.length; i++) {
+      list.push({
+        id: custom[i].id, kind: 'team', tag: '내가 만든 방', ico: '🌱', members: 1,
+        name: custom[i].name, intro: custom[i].intro || '한 줄 소개를 기다리는 방이에요.', meet: null, custom: true
+      });
+    }
+    return list;
+  }
+  function roomById(id){
+    var list = allRooms();
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+  function roomStampDays(id){
+    var s = roomsState().stamps[id];
+    return Array.isArray(s) ? s : [];
+  }
+  function roomPosts(id){
+    var p = roomsState().posts[id];
+    if (!Array.isArray(p)) { p = []; roomsState().posts[id] = p; }
+    return p;
+  }
+  function samplePosts(id){ return SAMPLE_POSTS[id] || []; }
+  function weekData(n){
+    var w = roomsState().artway.weeks[n];
+    if (!Array.isArray(w) || w.length < 4) { w = [false, false, false, false]; }
+    return [!!w[0], !!w[1], !!w[2], !!w[3]];
+  }
+  function artwayDoneCount(){
+    var c = 0;
+    for (var w = 1; w <= 12; w++) { if (weekData(w).every(Boolean)) { c++; } }
+    return c;
+  }
+  function artwayCurrentWeek(){
+    for (var w = 1; w <= 12; w++) { if (!weekData(w).every(Boolean)) { return w; } }
+    return 12;
+  }
+  function daysUntil(when){
+    var d = new Date(when);
+    if (isNaN(d.getTime())) { return ''; }
+    var t = new Date();
+    var a = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    var b = Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
+    var diff = Math.round((a - b) / 86400000);
+    if (diff === 0) { return '오늘'; }
+    if (diff > 0) { return 'D-' + diff; }
+    return 'D+' + Math.abs(diff);
+  }
+
+  /* ── 사진: 640px JPEG 압축 + IndexedDB ── */
+  function idbOpen(){
+    try {
+      if (!window.indexedDB) { return; }
+      var req = window.indexedDB.open('secondForestPhotos', 1);
+      req.onupgradeneeded = function(){
+        var db = req.result;
+        if (!db.objectStoreNames.contains('photos')) { db.createObjectStore('photos'); }
+      };
+      req.onsuccess = function(){ idbDb = req.result; };
+      req.onerror = function(){ idbDb = null; };
+    } catch (e) { idbDb = null; }
+  }
+  function idbPut(key, blob){
+    photoMemo[key] = blob;
+    if (!idbDb) { return; }
+    try {
+      var tx = idbDb.transaction('photos', 'readwrite');
+      tx.objectStore('photos').put(blob, key);
+    } catch (e) { /* 메모리에만 남겨요 */ }
+  }
+  function idbGet(key, cb){
+    if (photoMemo[key]) { cb(photoMemo[key]); return; }
+    if (!idbDb) { cb(null); return; }
+    try {
+      var tx = idbDb.transaction('photos', 'readonly');
+      var r = tx.objectStore('photos').get(key);
+      r.onsuccess = function(){ if (r.result) { photoMemo[key] = r.result; } cb(r.result || null); };
+      r.onerror = function(){ cb(null); };
+    } catch (e) { cb(null); }
+  }
+  function compressImage(file, cb){
+    if (!file || !window.FileReader || !window.Image || !window.HTMLCanvasElement) { cb(null, ''); return; }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 640;
+        var w = img.width, h = img.height;
+        var scale = Math.min(1, max / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var url = '';
+        try { url = c.toDataURL('image/jpeg', 0.82); } catch (e) { url = ''; }
+        if (c.toBlob) {
+          c.toBlob(function(blob){ cb(blob, url); }, 'image/jpeg', 0.82);
+        } else {
+          cb(null, url);
+        }
+      };
+      img.onerror = function(){ cb(null, ''); };
+      img.src = String(reader.result);
+    };
+    reader.onerror = function(){ cb(null, ''); };
+    reader.readAsDataURL(file);
+  }
+  function pickProofPhoto(file){
+    if (!file) { return; }
+    compressImage(file, function(blob, url){
+      pendingPhoto = blob;
+      pendingPhotoUrl = url;
+      var prev = $('proofPreview');
+      if (prev) { prev.src = url; prev.hidden = false; }
+      var lab = $('proofPickLabel');
+      if (lab) { lab.textContent = '✓ 사진을 골랐어요 · 눌러서 바꾸기'; }
+      toast('사진을 640px로 줄여 이 기기에 담아 두었어요');
+    });
+  }
+  function hydratePhotos(root){
+    var imgs = root.querySelectorAll('img[data-photo]');
+    for (var i = 0; i < imgs.length; i++) {
+      (function(img){
+        var key = img.getAttribute('data-photo');
+        if (!key) { return; }
+        if (photoUrls[key]) { img.src = photoUrls[key]; return; }
+        idbGet(key, function(blob){
+          if (!blob) { img.removeAttribute('data-photo'); img.style.display = 'none'; return; }
+          try {
+            var u = URL.createObjectURL(blob);
+            photoUrls[key] = u;
+            img.src = u;
+          } catch (e) { img.style.display = 'none'; }
+        });
+      })(imgs[i]);
+    }
+  }
+
+  /* ── 모임방 목록 ── */
+  function paintRooms(){
+    var list = $('roomList');
+    var det = $('roomDetail');
+    if (!list || !det) { return; }
+    if (openRoomId && !roomById(openRoomId)) { openRoomId = ''; }
+    if (openRoomId) {
+      list.hidden = true;
+      det.hidden = false;
+      renderRoomDetail(openRoomId);
+    } else {
+      list.hidden = false;
+      det.hidden = true;
+      renderRoomList();
+    }
+    var hint = $('roomCountHint');
+    if (hint) { hint.textContent = allRooms().length + '개 방'; }
+  }
+  function roomMetaHTML(room){
+    var bits = [];
+    bits.push('👥 ' + (room.members || 1) + '명 함께');
+    if (room.kind === 'challenge') {
+      bits.push('내 도장 ' + roomStampDays(room.id).length + '/' + (room.days || 21));
+    } else if (room.kind === 'artway') {
+      bits.push('내 완주 ' + artwayDoneCount() + '/12주');
+    }
+    if (room.meet) { bits.push('다음 모임 ' + meetShort(room.meet)); }
+    return bits.join('<i>·</i>');
+  }
+  function meetShort(m){
+    var d = new Date(m.when);
+    if (isNaN(d.getTime())) { return '날짜 미정'; }
+    return (d.getMonth() + 1) + '/' + d.getDate();
+  }
+  function miniBoard(room){
+    if (room.kind === 'challenge') {
+      var n = roomStampDays(room.id).length;
+      var out = '';
+      for (var i = 0; i < (room.days || 21); i++) { out += '<span' + (i < n ? ' class="on"' : '') + '></span>'; }
+      return '<div class="room-mini-board">' + out + '</div>';
+    }
+    if (room.kind === 'artway') {
+      var out2 = '';
+      for (var w = 1; w <= 12; w++) { out2 += '<span' + (weekData(w).every(Boolean) ? ' class="on"' : '') + '></span>'; }
+      return '<div class="room-mini-board">' + out2 + '</div>';
+    }
+    return '';
+  }
+  function renderRoomList(){
+    var list = allRooms();
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var cls = 'room-card' + (r.id === 'artway' ? ' feature' : '') + (r.kind === 'challenge' ? ' challenge' : '') + (r.kind === 'team' ? ' team' : '');
+      html += '<button class="' + cls + '" type="button" data-room="' + esc(r.id) + '">' +
+        '<span class="room-top">' +
+          '<span class="room-ico" aria-hidden="true">' + (r.ico || '🌱') + '</span>' +
+          '<span class="room-main">' +
+            '<span class="room-tag">' + esc(r.tag || '모임방') + '</span>' +
+            '<b class="room-name">' + esc(r.name) + '</b>' +
+            '<span class="room-intro">' + esc(r.intro) + '</span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="room-meta">' + roomMetaHTML(r) + '<span class="rm-go">들어가기 ›</span></span>' +
+        miniBoard(r) +
+      '</button>';
+    }
+    $('roomCards').innerHTML = html;
+  }
+  function offlineCardHTML(room){
+    var m = room.meet;
+    if (!m) {
+      return '<div class="offcard"><div class="offcard-kicker">다음 오프라인 모임</div>' +
+        '<b>아직 정해지지 않았어요</b>' +
+        '<p class="oc-where">이 방에서 날짜와 장소를 정하면 여기에 카드로 떠요.</p></div>';
+    }
+    var st = roomsState();
+    var mine = !!st.meet[room.id];
+    var joined = (m.joined || 0) + (mine ? 1 : 0);
+    var full = joined >= m.cap && !mine;
+    return '<div class="offcard">' +
+      '<div class="offcard-kicker">다음 오프라인 모임<span class="oc-dday">' + daysUntil(m.when) + '</span></div>' +
+      '<b>' + esc(m.label) + (m.title ? ' · ' + esc(m.title) : '') + '</b>' +
+      '<p class="oc-where">📍 ' + esc(m.place) + '</p>' +
+      '<div class="oc-foot">' +
+        '<span class="oc-cap">신청 ' + joined + '/' + m.cap + '명</span>' +
+        '<button class="oc-ics" type="button" data-ics="' + esc(room.id) + '">📅 캘린더 저장</button>' +
+        '<button class="oc-join' + (mine ? ' on' : '') + '" type="button" data-meet="' + esc(room.id) + '"' + (full ? ' disabled' : '') + '>' +
+          (mine ? '신청 완료 · 취소' : (full ? '정원 마감' : '참여 신청')) + '</button>' +
+      '</div></div>';
+  }
+  function boardHTML(room){
+    var days = room.days || 21;
+    var n = roomStampDays(room.id).length;
+    var cells = '';
+    for (var i = 1; i <= days; i++) {
+      cells += '<span class="board-cell' + (i <= n ? ' on' : '') + (i === n + 1 ? ' today' : '') + '">' + i + '</span>';
+    }
+    var toriLine = n
+      ? '토리도 오늘 도장을 보고 있어요 · 지금 ' + n + '칸째, 이어서 가요.'
+      : '토리: 첫 칸은 누구나 떨려요. 오늘 한 칸만 찍어 볼까요?';
+    return '<div class="board-wrap">' +
+      '<div class="board-head"><h3>' + days + '칸 도장판</h3><span>' + n + ' / ' + days + '</span></div>' +
+      '<p class="board-tori"><img src="assets/tori-min-cheer.jpg" alt="">' + esc(toriLine) + '</p>' +
+      '<div class="board">' + cells + '</div>' +
+      '<div class="board-foot"><span>사진·한 줄을 남기면 오늘 칸에 도장</span>' +
+        (n < days ? '<button class="board-demo" type="button" data-board-demo="' + esc(room.id) + '">예시로 3칸 채우기</button>' : '<span>완주했어요 🌿</span>') +
+      '</div></div>';
+  }
+  function artwayHTML(room){
+    var done = artwayDoneCount();
+    var cur = artwayCurrentWeek();
+    if (!awWeek) { awWeek = cur; }
+    var cells = '';
+    for (var i = 1; i <= 12; i++) {
+      var all = weekData(i).every(Boolean);
+      cells += '<span class="board-cell' + (all ? ' on' : '') + (i === cur ? ' today' : '') + '">' + i + '</span>';
+    }
+    var w = weekData(awWeek);
+    var rows = '';
+    for (var r = 0; r < 4; r++) {
+      rows += '<label class="week-row' + (w[r] ? ' done' : '') + '">' +
+        '<input type="checkbox" data-week="' + awWeek + '" data-r="' + r + '"' + (w[r] ? ' checked' : '') + '>' +
+        '<span>' + esc(ARTWAY_ROUTINES[r]) + '</span></label>';
+    }
+    var doneAll = w.every(Boolean);
+    var stampNote = doneAll
+      ? '<p class="week-stamp">🌰 ' + awWeek + '주차 도장을 찍었어요 · 토리: 이번 주에 남긴 문장이 ' + (awWeek + 2) + '개나 돼요. 잘 걷고 있어요.</p>'
+      : '';
+    return '<div class="board-wrap">' +
+      '<div class="board-head"><h3>12주 도장판</h3><span>' + done + ' / 12주</span></div>' +
+      '<p class="board-tori"><img src="assets/tori-min-cheer.jpg" alt="">' + esc('토리: 12주는 길어 보여도, 한 주에 네 칸이면 충분해요.') + '</p>' +
+      '<div class="board w12">' + cells + '</div>' +
+      '<div class="board-foot"><span>주차를 누르면 그 주의 루틴이 열려요</span><span>' + esc(ARTWAY_TITLES[Math.max(0, Math.min(11, awWeek - 1))]) + '</span></div>' +
+      '</div>' +
+      '<div class="week-box">' +
+        '<div class="week-head"><b>' + awWeek + '주차 · ' + esc(ARTWAY_TITLES[Math.max(0, Math.min(11, awWeek - 1))]) + '</b><span>' + w.filter(Boolean).length + '/4</span></div>' +
+        rows + stampNote +
+        '<p class="week-note">네 가지 루틴을 모두 채우면 그 주에 토리 도장이 찍혀요. 사진은 인증 피드에 한 장만 남겨도 충분해요.</p>' +
+      '</div>';
+  }
+  function teamNoticesHTML(room){
+    if (room.custom) {
+      return '<ul class="notice-list">' +
+        '<li><b>방 공지 자리</b><time>오늘</time><p>이 방에 들어온 사람에게 함께 보이는 공지예요. 정식 버전에서는 방장이 공지를 올릴 수 있어요.</p></li>' +
+      '</ul>';
+    }
+    var out = '';
+    for (var i = 0; i < TRAVEL_NOTICES.length; i++) {
+      var n = TRAVEL_NOTICES[i];
+      out += '<li><b>' + esc(n.title) + '</b><time>' + esc(n.at) + '</time><p>' + esc(n.body) + '</p></li>';
+    }
+    return '<ul class="notice-list">' + out + '</ul>';
+  }
+  function proofFormHTML(room){
+    var label = room.kind === 'challenge' ? '오늘의 인증' : (room.kind === 'artway' ? '이번 주 인증' : '자유 인증');
+    return '<div class="proof-form">' +
+      '<h3>' + label + '</h3>' +
+      '<p>사진 한 장과 한 줄이면 충분해요. 사진은 640px로 줄여 이 기기에만 저장돼요.</p>' +
+      '<label class="proof-pick"><span class="proof-pick-label" id="proofPickLabel">📷 폰 사진첩에서 사진 고르기</span>' +
+        '<input class="proof-file" id="proofPhoto" type="file" accept="image/*" aria-label="인증 사진 고르기"></label>' +
+      '<img class="proof-preview" id="proofPreview" alt="고른 인증 사진" hidden>' +
+      '<input class="proof-line" id="proofLine" type="text" maxlength="80" value="' + esc(proofDraft) + '" placeholder="오늘의 한 줄 (예: 아침에 채소부터 먹었어요)" aria-label="오늘의 인증 한 줄">' +
+      '<button class="btn btn-primary proof-save" type="button" id="proofSave">오늘 인증 남기기 <span class="seed-pill" data-seed="proof">🌱 하루 첫 인증 +5 씨앗</span></button>' +
+      '</div>';
+  }
+  function stampCount(post, kind){
+    var base = (post.stamps && post.stamps[kind]) || 0;
+    return base + (roomsState().myStamps[post.id + ':' + kind] ? 1 : 0);
+  }
+  function commentsOf(post){
+    var ex = roomsState().extraComments[post.id] || [];
+    return (post.comments || []).concat(ex);
+  }
+  function postHTML(post){
+    var h = '<article class="proof-item">' +
+      '<div class="proof-head"><span class="proof-ava' + (post.mine ? '' : ' sample') + '">' + esc(String(post.mine ? '나' : (post.who || '이웃')).charAt(0)) + '</span>' +
+      '<b>' + esc(post.mine ? displayName() + ' 님' : (post.who || '이웃') + ' 님') + '</b><time>' + esc(post.at || '') + '</time></div>';
+    if (post.photo) {
+      h += '<img class="proof-photo" data-photo="' + esc(post.photo) + '" alt="인증 사진">';
+    } else {
+      h += '<div class="proof-fallback" aria-hidden="true"><span>' + (post.emo || '🌿') + '</span><em>사진 없이 남긴 인증</em></div>';
+    }
+    if (post.text) { h += '<p class="proof-text">' + nl2br(esc(post.text)) + '</p>'; }
+    h += '<div class="stamp-row">';
+    for (var s = 0; s < STAMP_KINDS.length; s++) {
+      var k = STAMP_KINDS[s];
+      var on = !!roomsState().myStamps[post.id + ':' + k.key];
+      h += '<button class="stamp-chip" type="button" data-stamp="' + esc(k.key) + '" data-post="' + esc(post.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        k.emo + ' ' + k.label + ' ' + stampCount(post, k.key) + '</button>';
+    }
+    h += '</div>';
+    var cs = commentsOf(post);
+    if (cs.length) {
+      h += '<ul class="comment-list">';
+      for (var c = 0; c < cs.length; c++) {
+        h += '<li><b>' + esc(cs[c].who || '이웃') + '</b> ' + esc(cs[c].text) + '</li>';
+      }
+      h += '</ul>';
+    }
+    h += '<div class="comment-form"><input type="text" maxlength="50" data-comment-input="' + esc(post.id) + '" value="' + esc(commentDrafts[post.id] || '') + '" placeholder="한 줄 댓글 (선택)" aria-label="댓글 한 줄">' +
+      '<button type="button" data-comment-add="' + esc(post.id) + '">남기기</button></div>';
+    if (post.mine) {
+      h += '<p class="tori-cheer">🐿️ 토리: 오늘도 한 칸 남기셨네요. 이 기록은 내일 쪽지로도 이어질 거예요.</p>';
+    }
+    return h + '</article>';
+  }
+  function nl2br(s){
+    return String(s == null ? '' : s).replace(/\n/g, '<br>');
+  }
+  function feedHTML(room){
+    var mine = roomPosts(room.id);
+    var samples = samplePosts(room.id);
+    var html = '<div class="proof-feed">';
+    for (var i = 0; i < mine.length; i++) { html += postHTML(mine[i]); }
+    for (var j = 0; j < samples.length; j++) { html += postHTML(samples[j]); }
+    if (!mine.length && !samples.length) {
+      html += '<p class="foot-note" style="text-align:left;margin:2px">아직 인증이 없어요. 첫 칸을 남겨 보세요.</p>';
+    }
+    return html + '</div>';
+  }
+  function artwayFinishHTML(room){
+    var done = artwayDoneCount();
+    var saved = !!roomsState().artway.noteSaved;
+    if (done < 12) {
+      return '<div class="board-wrap" style="background:#FBF8EF">' +
+        '<div class="board-head"><h3>12주를 다 채우면</h3><span>' + done + '/12</span></div>' +
+        '<p class="week-note" style="margin:2px 0 0">12주를 완주하면 지금까지의 인증과 주차별 문장이 <b>나의 숲 노트 한 권</b>으로 묶여 저장돼요. 남은 주차 ' + (12 - done) + '개.</p></div>';
+    }
+    return '<div class="artway-finish">' +
+      '<b>🌿 12주 아티웨이를 완주했어요</b>' +
+      '<p>매주 네 가지 루틴을 채운 기록이 모였어요. 나의 숲 노트에 한 권으로 담아 두면, 다음 계절에 다시 꺼내 볼 수 있어요.</p>' +
+      '<button class="btn" type="button" data-artway-save="1">' + (saved ? '📖 나의 숲 노트 열기' : '📖 나의 숲 노트 한 권으로 저장') + '</button></div>';
+  }
+  function renderRoomDetail(id){
+    var room = roomById(id);
+    var det = $('roomDetail');
+    if (!room) { det.hidden = true; return; }
+    var h = '<button class="room-back" type="button" data-roomback="1">‹ 모임방 목록</button>' +
+      '<div class="room-hero">' +
+        '<span class="room-tag">' + esc(room.tag || '모임방') + '</span>' +
+        '<h2>' + esc(room.name) + '</h2>' +
+        '<p>' + esc(room.intro) + '</p>' +
+        '<div class="room-meta">' + roomMetaHTML(room) + '</div>' +
+      '</div>' +
+      offlineCardHTML(room);
+    if (room.kind === 'challenge') { h += boardHTML(room); }
+    if (room.kind === 'artway') { h += artwayHTML(room) + artwayFinishHTML(room); }
+    if (room.kind === 'team') { h += teamNoticesHTML(room); }
+    h += proofFormHTML(room);
+    h += feedHTML(room);
+    det.innerHTML = h;
+    hydratePhotos(det);
+  }
+
+  /* ── 방 동작 ── */
+  function openRoom(id){
+    openRoomId = id;
+    awWeek = 0;
+    proofDraft = '';
+    pendingPhoto = null;
+    pendingPhotoUrl = '';
+    paintRooms();
+    $('screens').scrollTop = 0;
+  }
+  function toggleMeet(id, ev){
+    var room = roomById(id);
+    if (!room || !room.meet) { return; }
+    var st = roomsState();
+    var m = room.meet;
+    if (!st.meet[id]) {
+      var joined = (m.joined || 0) + 1;
+      if (joined > m.cap) { toast('정원이 마감됐어요'); return; }
+      st.meet[id] = stampNow();
+      toast('참여 신청했어요 · 캘린더에도 저장할 수 있어요');
+      toriSetMood('다정함'); toriFace('cheer');
+      toriSay('<b>모임 신청을 남겼어요.</b> 만나는 날, 제가 앞에서 기다리고 있을게요.', 70000);
+    } else {
+      delete st.meet[id];
+      toast('참여 신청을 취소했어요');
+    }
+    save();
+    paintRooms();
+  }
+  function icsEsc(s){
+    return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function icsStamp(d){
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + p(d.getUTCMinutes()) + '00Z';
+  }
+  function downloadIcs(id, ev){
+    var room = roomById(id);
+    if (!room || !room.meet) { return; }
+    var m = room.meet;
+    var start = new Date(m.when);
+    if (isNaN(start.getTime())) { toast('모임 날짜를 읽지 못했어요'); return; }
+    var end = new Date(start.getTime() + 90 * 60000);
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Second Forest//Prototype//KO',
+      'CALSCALE:GREGORIAN',
+      'BEGIN:VEVENT',
+      'UID:' + id + '-meet@secondforest',
+      'DTSTAMP:' + icsStamp(new Date()),
+      'DTSTART:' + icsStamp(start),
+      'DTEND:' + icsStamp(end),
+      'SUMMARY:' + icsEsc((m.title ? m.title : room.name) + ' · 두 번째 숲'),
+      'LOCATION:' + icsEsc(m.place),
+      'DESCRIPTION:' + icsEsc('두 번째 숲 모임방 · ' + room.name),
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ];
+    var text = lines.join('\r\n') + '\r\n';
+    var name = '두번째숲-' + id + '-' + (m.when || '').slice(0, 10) + '.ics';
+    try {
+      var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(function(){ if (a.parentNode) { a.parentNode.removeChild(a); } URL.revokeObjectURL(url); }, 1200);
+      toast('캘린더 파일을 내려받았어요 · ' + name);
+    } catch (e) {
+      toast('이 브라우저에서는 캘린더 저장이 잠시 막혀 있어요');
+    }
+    if (ev) { /* 저장 자체에는 씨앗을 주지 않아요 */ }
+  }
+  function toggleStamp(postId, kind){
+    var st = roomsState();
+    var key = postId + ':' + kind;
+    if (st.myStamps[key]) { delete st.myStamps[key]; } else { st.myStamps[key] = true; }
+    save();
+    var scroll = $('screens').scrollTop;
+    paintRooms();
+    $('screens').scrollTop = scroll;
+  }
+  function addComment(postId){
+    var st = roomsState();
+    var text = String(commentDrafts[postId] || '').trim();
+    if (!text) { toast('한 줄만 적어 주세요'); return; }
+    var mine = null;
+    var list = roomPosts(openRoomId);
+    for (var i = 0; i < list.length; i++) { if (list[i].id === postId) { mine = list[i]; } }
+    if (mine) {
+      if (!Array.isArray(mine.comments)) { mine.comments = []; }
+      mine.comments.push({ who: displayName(), text: shorten(text, 50) });
+    } else {
+      if (!Array.isArray(st.extraComments[postId])) { st.extraComments[postId] = []; }
+      st.extraComments[postId].push({ who: displayName(), text: shorten(text, 50) });
+    }
+    commentDrafts[postId] = '';
+    save();
+    var scroll = $('screens').scrollTop;
+    paintRooms();
+    $('screens').scrollTop = scroll;
+    toast('한 줄 댓글을 남겼어요');
+  }
+  function saveProof(ev){
+    if (!openRoomId) { return; }
+    var room = roomById(openRoomId);
+    if (!room) { return; }
+    var lineEl = $('proofLine');
+    var text = lineEl ? String(lineEl.value || '').trim() : '';
+    if (!text) {
+      toast('오늘의 한 줄을 먼저 적어 주세요');
+      if (lineEl) { lineEl.focus(); }
+      return;
+    }
+    var st = roomsState();
+    var posts = roomPosts(room.id);
+    var id = 'p' + Date.now();
+    var post = {
+      id: id, mine: true, who: displayName(), at: stampNow(), text: shorten(text, 80),
+      stamps: { cheer: 0, warm: 0, coffee: 0 }, comments: [], emo: ROOM_FALLBACK[room.id] || '🌿'
+    };
+    if (pendingPhoto) {
+      post.photo = 'r:' + room.id + ':' + id;
+      idbPut(post.photo, pendingPhoto);
+    }
+    posts.unshift(post);
+    var stamped = false;
+    if (room.kind === 'challenge') {
+      var days = room.days || 21;
+      var arr = st.stamps[room.id];
+      if (!Array.isArray(arr)) { arr = []; st.stamps[room.id] = arr; }
+      if (arr.indexOf(todayKey()) === -1 && arr.length < days) {
+        arr.push(todayKey());
+        stamped = true;
+      }
+    }
+    var firstToday = st.lastProofDay !== todayKey();
+    if (firstToday) { st.lastProofDay = todayKey(); }
+    save();
+    proofDraft = '';
+    pendingPhoto = null;
+    pendingPhotoUrl = '';
+    var scroll = $('screens').scrollTop;
+    paintRooms();
+    $('screens').scrollTop = scroll;
+    if (firstToday) { addSeeds(5, ev); }
+    if (stamped) {
+      toriSetMood('너그러움'); toriFace('cheer');
+      toriSay('<b>' + roomStampDays(room.id).length + '칸째 도장이에요.</b> 오늘 사진 한 장이 내일의 나를 조금 편하게 할 거예요.', 70000);
+      toast('오늘 칸에 도장을 찍었어요 · +5 씨앗');
+    } else {
+      toast(firstToday ? '인증을 남겼어요 · +5 씨앗' : '인증을 남겼어요');
+    }
+  }
+  function demoStamps(id){
+    var room = roomById(id);
+    if (!room || room.kind !== 'challenge') { return; }
+    var st = roomsState();
+    var arr = st.stamps[id];
+    if (!Array.isArray(arr)) { arr = []; st.stamps[id] = arr; }
+    var days = room.days || 21;
+    var add = 0;
+    while (arr.length < 3 && arr.length < days) {
+      var d = new Date();
+      d.setDate(d.getDate() - (3 - arr.length));
+      var key = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      if (arr.indexOf(key) === -1) { arr.push(key); add++; }
+    }
+    save();
+    paintRooms();
+    toast(add ? '시제품용으로 ' + add + '칸을 채워 봤어요' : '이미 채워져 있어요');
+  }
+  function toggleRoutine(week, idx){
+    var st = roomsState();
+    if (!st.artway.weeks[week] || !Array.isArray(st.artway.weeks[week])) { st.artway.weeks[week] = [false, false, false, false]; }
+    var w = st.artway.weeks[week];
+    w[idx] = !w[idx];
+    var all = w[0] && w[1] && w[2] && w[3];
+    if (all && !st.artway.done[week]) { st.artway.done[week] = todayKey(); }
+    if (!all && st.artway.done[week]) { delete st.artway.done[week]; }
+    save();
+    var scroll = $('screens').scrollTop;
+    paintRooms();
+    $('screens').scrollTop = scroll;
+    if (all) {
+      toriSetMood('다정함'); toriFace('cheer');
+      toriSay('<b>' + week + '주차 도장을 찍었어요.</b> 네 칸을 다 채운 주는 저도 기억해 둘게요.', 70000);
+      toast(week + '주차 완주 · 토리 도장');
+    }
+  }
+  function artwayNoteSave(){
+    var st = roomsState();
+    if (artwayDoneCount() < 12) { toast('12주를 다 채우면 노트로 묶을 수 있어요'); return; }
+    if (!st.artway.noteSaved) {
+      st.artway.noteSaved = true;
+      state.morning.entries.push({
+        at: stampNow(),
+        kind: 'artway',
+        text: '12주 아트웨이를 완주했어요. 매주 모닝 페이지·나홀로 소풍·질문·사진 한 장을 채워 열두 개의 주를 지나왔습니다.'
+      });
+      save();
+      paintNote();
+      paintHome();
+    }
+    paintNote();
+    openSheet('sheetNote');
+    toast('12주 완주가 나의 숲 노트에 한 조각으로 담겼어요');
+  }
+  function saveNewRoom(){
+    var nameEl = $('roomNewName');
+    var introEl = $('roomNewIntro');
+    var name = nameEl ? String(nameEl.value || '').trim() : '';
+    var intro = introEl ? String(introEl.value || '').trim() : '';
+    if (!name) { toast('방 이름을 먼저 적어 주세요'); if (nameEl) { nameEl.focus(); } return; }
+    var st = roomsState();
+    var id = 'c' + Date.now();
+    st.custom.push({ id: id, name: shorten(name, 24), intro: shorten(intro || '한 줄 소개를 기다리는 방이에요.', 60), at: stampNow() });
+    save();
+    if (nameEl) { nameEl.value = ''; }
+    if (introEl) { introEl.value = ''; }
+    closeSheet($('sheetRoomNew'));
+    openRoomId = id;
+    paintRooms();
+    $('screens').scrollTop = 0;
+    toast('새 모임 방을 열었어요 · ' + name);
+  }
+
+  /* ── 첫 화면 배치 (1안/2안) ───────────── */
+  var COVER_LAYOUT_DEFAULT = 'v2';
+  function applyCoverLayout(){
+    var q = String(window.location.search || '');
+    var m = q.match(/[?&]cover=(1|2)/);
+    var layout = m ? ('v' + m[1]) : COVER_LAYOUT_DEFAULT;
+    var cover = $('cover');
+    if (cover) { cover.setAttribute('data-layout', layout); }
+    return { layout: layout, forced: !!m };
+  }
+
+  /* ── 이벤트 연결 ─────────────────────── */
+  function bindExtras(){
+    var el;
+    el = $('bagOpen'); if (el) { el.addEventListener('click', openBag); }
+    el = $('bagOpenBtn'); if (el) { el.addEventListener('click', function(ev){
+      var bs = bagState();
+      if (bs.days[todayKey()]) { closeSheet($('sheetBag')); return; }
+      bagDraw(ev);
+    }); }
+    el = $('letterEnv'); if (el) { el.addEventListener('click', openLetter); }
+    el = $('letterTest'); if (el) { el.addEventListener('click', letterTest); }
+    el = $('letterKeep'); if (el) { el.addEventListener('click', function(){ closeSheet($('sheetLetter')); }); }
+    el = $('coverSkip2'); if (el) {
+      el.addEventListener('click', function(){
+        hideCover(true);
+        switchTab('map');
+        $('screens').scrollTop = 0;
+        toast('숲 전체 지도를 열었어요');
+      });
+    }
+    el = $('coverNotice2'); if (el) { el.addEventListener('click', openNotice); }
+    el = $('newRoomBtn'); if (el) {
+      el.addEventListener('click', function(){
+        openSheet('sheetRoomNew');
+        window.setTimeout(function(){ var f = $('roomNewName'); if (f) { f.focus(); } }, 320);
+      });
+    }
+    el = $('roomNewSave'); if (el) { el.addEventListener('click', saveNewRoom); }
+
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      var r = t.closest('[data-room]');
+      if (r && !t.closest('[data-roomback]')) { openRoom(r.getAttribute('data-room')); return; }
+      if (t.closest('[data-roomback]')) {
+        openRoomId = '';
+        proofDraft = '';
+        pendingPhoto = null;
+        pendingPhotoUrl = '';
+        paintRooms();
+        $('screens').scrollTop = 0;
+        return;
+      }
+      var mb = t.closest('[data-meet]');
+      if (mb) { toggleMeet(mb.getAttribute('data-meet'), e); return; }
+      var ic = t.closest('[data-ics]');
+      if (ic) { downloadIcs(ic.getAttribute('data-ics'), e); return; }
+      var sc = t.closest('[data-stamp]');
+      if (sc) { toggleStamp(sc.getAttribute('data-post'), sc.getAttribute('data-stamp')); return; }
+      var cf = t.closest('[data-comment-add]');
+      if (cf) { addComment(cf.getAttribute('data-comment-add')); return; }
+      var wk = t.closest('[data-weekcell]');
+      if (wk) {
+        awWeek = parseInt(wk.getAttribute('data-weekcell'), 10) || 1;
+        var sc2 = $('screens').scrollTop;
+        paintRooms();
+        $('screens').scrollTop = sc2;
+        return;
+      }
+      var dm = t.closest('[data-board-demo]');
+      if (dm) { demoStamps(dm.getAttribute('data-board-demo')); return; }
+      var aw = t.closest('[data-artway-save]');
+      if (aw) { artwayNoteSave(); return; }
+      var ps = t.closest('#proofSave');
+      if (ps) { saveProof(e); return; }
+      var bc = t.closest('.board-cell');
+      if (bc) {
+        var box = bc.parentNode;
+        if (box && box.classList.contains('w12')) {
+          var idx = Array.prototype.indexOf.call(box.children, bc) + 1;
+          awWeek = idx;
+          var sc3 = $('screens').scrollTop;
+          paintRooms();
+          $('screens').scrollTop = sc3;
+        }
+      }
+    });
+    document.addEventListener('change', function(e){
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      var w = t.closest('[data-week]');
+      if (w) { toggleRoutine(parseInt(w.getAttribute('data-week'), 10) || 1, parseInt(w.getAttribute('data-r'), 10) || 0); return; }
+      if (t.id === 'proofPhoto') {
+        pickProofPhoto(t.files && t.files[0]);
+      }
+    });
+    document.addEventListener('input', function(e){
+      var t = e.target;
+      if (!t || !t.closest) { return; }
+      if (t.id === 'proofLine') { proofDraft = t.value; return; }
+      var ci = t.closest('[data-comment-input]');
+      if (ci) { commentDrafts[ci.getAttribute('data-comment-input')] = ci.value; }
+    });
+  }
+
   function paintAll(){
     paintDate();
     paintHome();
@@ -7233,6 +8870,10 @@ body.cover-open{overflow:hidden}
     paintLessonTags();
     paintLessonProgress();
     paintPosterBadge();
+    paintBag();
+    letterDeliverIfDue();
+    paintLetter();
+    paintRooms();
     if (!storageOk) {
       toast('이 브라우저에서는 저장이 잠시 꺼져 있어요');
     }
@@ -7258,6 +8899,7 @@ body.cover-open{overflow:hidden}
   paintDate();
   if (state.day !== todayKey()) { resetDaily(); }
   toriPreload();
+  idbOpen();
   paintAll();
   paintToriState();
   bind();
@@ -7265,7 +8907,8 @@ body.cover-open{overflow:hidden}
   paintAll();
   restoreMorningDraft();
   restoreMorningTimer();
-  if (!coverState().passed) { showCover(); }
+  var coverLayoutInfo = applyCoverLayout();
+  if (coverLayoutInfo.forced || !coverState().passed) { showCover(); }
 
   /* 날짜는 기기 시계로 매번 다시 계산합니다 (자정 넘김·탭 복귀 포함) */
   var dayStamp = todayKey();
