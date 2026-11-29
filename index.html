@@ -304,8 +304,8 @@ h2{margin:0;font-size:21px;line-height:1.35;letter-spacing:-.02em;font-weight:80
   font-size:11px;font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.15;letter-spacing:-.02em;
 }
 .badge i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;background:var(--amber-soft);border:1.5px solid #F0DCC0}
-.badge.locked{opacity:.55}
-.badge.locked i{background:#F3F1EC;border-color:#E7E3DA;filter:grayscale(1)}
+.badge.locked{opacity:.8}
+.badge.locked i{background:#F3F1EC;border:1.5px dashed #DCD6C8;filter:grayscale(1)}
 .progress-line{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
 .bar{height:8px;border-radius:999px;background:#F1EDE4;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7DB295,#2E5E4E);transition:width .5s ease}
@@ -1337,7 +1337,7 @@ body.cover-open{overflow:hidden}
 }
 .tori-top{position:relative;z-index:1;display:flex;align-items:flex-start;gap:12px}
 .tori-portrait{
-  position:relative;flex:none;width:92px;height:115px;border-radius:16px;overflow:hidden;
+  position:relative;flex:none;width:100px;height:122px;border-radius:17px;overflow:hidden;
   background:#F6F3EA;border:1px solid #DED5BF;box-shadow:0 7px 16px rgba(103,86,50,.15);
 }
 .tori-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 40%;animation:toriBreath 8s ease-in-out infinite}
@@ -1427,6 +1427,40 @@ body.cover-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+
+/* ── 아쉬운 점 정비: 단계·호흡·완주·문장·받은 선물 ── */
+.step-note{margin:0 0 10px;text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.5}
+.step-note.all{color:var(--green-dark);background:var(--green-soft);border:1px solid #CFE3D6;border-radius:12px;padding:7px 10px}
+#forestComplete.ready-glow{box-shadow:0 0 0 4px rgba(46,94,78,.12), 0 8px 20px rgba(46,94,78,.2)}
+.breath.win{background:radial-gradient(circle at 40% 35%, #FBF1DC, #F2D9A8);box-shadow:0 0 0 5px rgba(224,172,90,.18), inset 0 0 0 1px rgba(192,128,54,.22);animation:breathWin .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes breathWin{0%{transform:scale(.92)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+.journey-win{display:flex;align-items:center;gap:11px;margin:0 0 14px;padding:12px 13px;border-radius:16px;
+  background:linear-gradient(135deg,#FCF4E3,#EEF6F0);border:1px solid #E8D9BA;box-shadow:0 8px 20px rgba(140,110,55,.12)}
+.journey-win img{flex:0 0 auto;width:52px;height:62px;border-radius:12px;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 10px rgba(103,86,50,.16)}
+.journey-win b{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.journey-win span{display:block;margin-top:2px;font-size:12px;font-weight:600;color:#6E6350;line-height:1.5}
+.journey-win button{flex:0 0 auto;margin-left:auto;min-height:42px;padding:0 12px;border-radius:11px;border:1px solid #D8C9A8;background:#fff;color:#6B5527;font-size:12.5px;font-weight:800;white-space:nowrap}
+.journey-win.is-new{animation:rewardIn .7s cubic-bezier(.2,1.2,.4,1) both}
+
+.cq-quote{margin:14px 0 0;padding:12px 12px 11px;border-radius:14px;background:#FBF6EA;border:1px solid #EBDCBC;text-align:left}
+.cq-quote label{display:block;margin:0 0 7px;font-size:12.5px;font-weight:800;color:#7A6540}
+.cq-quote-row{display:flex;gap:6px}
+.cq-quote-row input{flex:1 1 auto;min-width:0;height:44px;min-height:44px;border:1.5px solid #E3D3B2;border-radius:11px;background:#fff;padding:0 11px;font-size:14px;color:var(--ink)}
+.cq-quote-row button{flex:0 0 auto;height:44px;padding:0 13px;border-radius:11px;background:var(--green);color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.cq-quote-note{margin:8px 0 0;font-size:11.5px;font-weight:600;color:#8A7452;line-height:1.5}
+
+.kept-quote{margin:0 0 14px;padding:11px 13px;border-radius:14px;background:#F7F3E9;border:1px solid #E7DFCC}
+.kept-quote .kicker{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#8A7452;text-transform:uppercase}
+.kept-quote p{margin:6px 0 0;font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Batang","바탕",serif;font-size:15px;font-weight:700;line-height:1.55;color:#3C3730}
+.kept-quote .when{display:block;margin-top:5px;font-size:11.5px;font-weight:600;color:#8A8272}
+
+.gh-apply-cta{margin:14px 0 0;padding:12px 13px 10px;border-radius:16px;border:1.5px dashed #DCCDB0;background:#FFFDF7;text-align:center}
+.gh-apply-label{margin:0 0 6px;font-size:12px;font-weight:800;color:#8A7452}
+.gh-apply-cta .seed-hint-row{justify-content:center}
+.gh-apply-cta #guildApplyToggle{margin-top:0}
+.gh-first{margin:9px 2px 0;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600;color:#4A5A52;line-height:1.5}
+.post-first{margin:9px 0 0;font-size:11.5px;font-weight:600;color:#8A8272;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1522,7 +1556,7 @@ body.cover-open{overflow:hidden}
           <h2>오늘의 쉼표</h2>
           <span class="head-meta">
             <span class="hint" id="toneCount">톡 고르기</span>
-            <span class="seed-pill" data-seed="morning">🌱 첫 기록 +10 씨앗</span>
+            <span class="seed-pill" data-seed="line">🌱 한 줄 +10 씨앗</span>
           </span>
         </div>
         <p class="secret-note">
@@ -1546,7 +1580,7 @@ body.cover-open{overflow:hidden}
         <div class="morning-block">
           <div class="morning-block-head">
             <h3>아침 마음 비우기</h3>
-            <span class="hint">모닝 페이지</span>
+            <span class="seed-pill" data-seed="morning">🌱 첫 장 +10 씨앗</span>
           </div>
           <p class="morning-lead">생각나는 대로 편하게 쏟아내세요. 다른 사람에게는 절대 보이지 않아요.</p>
           <div class="timer-box morning-timer soft" id="morningTimerBox">
@@ -1728,6 +1762,15 @@ body.cover-open{overflow:hidden}
         <p class="journey-caption" id="journeyCaption">출발선에 서 있어요</p>
       </div>
 
+      <div class="journey-win" id="journeyWin" hidden>
+        <img src="assets/tori-cheer.jpg" alt="두 손을 들고 축하하는 토리" width="52" height="62">
+        <div>
+          <b>네 섬을 모두 둘러봤어요 · 오늘의 완주</b>
+          <span>안개가 다 걷혔어요. 오늘 남긴 기록이 나의 숲 노트 한 권이 됐어요.</span>
+        </div>
+        <button type="button" id="journeyWinNote">노트 열기</button>
+      </div>
+
       <button class="lecture-card" type="button" data-lesson aria-label="오늘의 10분 미니 강의 듣기">
         <span class="lecture-thumb" aria-hidden="true">
           <img src="data:image/jpeg;base64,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" alt="">
@@ -1803,7 +1846,7 @@ body.cover-open{overflow:hidden}
         <div class="card">
           <div class="crew-head">
             <h2>활력의 숲 3조</h2>
-            <span class="crew-count" id="crewCount">6명 함께</span>
+            <span class="crew-count" id="crewCount">6명 함께 · 예시</span>
           </div>
           <div class="avatar-row" id="avatarRow"></div>
           <button class="btn btn-soft cheer-btn" id="cheerBtn" type="button">
@@ -1836,7 +1879,7 @@ body.cover-open{overflow:hidden}
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
           내 경험 카드 올리기
         </button>
-        <p class="foot-note">‘궁금해요’는 말 대신 누르는 인사예요. <br>올린 카드는 이 기기의 이 브라우저에만 저장돼요.</p>
+        <p class="foot-note">‘궁금해요’는 말 대신 누르는 인사예요. <br>올린 카드는 이 기기의 이 브라우저에만 저장돼요.<br>조원 이름과 인원·스탬프 수치는 화면을 보여 드리기 위한 예시예요.</p>
       </div>
 
       <!-- ── 2. 모닥불 온기 살롱 ── -->
@@ -1866,7 +1909,7 @@ body.cover-open{overflow:hidden}
       <div id="plazaPumasi" role="tabpanel" aria-labelledby="ptabPumasi" hidden>
         <div class="safety-badge">
           <span class="ico" aria-hidden="true">🛡️</span>
-          <span>기본 퀘스트 1주 이상 완주자만 열 수 있어요 · 현금/대리결제·고위험 의료행위 제외</span>
+          <span>1기부터는 기본 퀘스트 1주 이상 완주자만 열려요 · 현금/대리결제·고위험 의료행위 제외 · 지금은 시제품이라 누구나 둘러볼 수 있어요</span>
         </div>
         <div class="share-tip" id="tipPumasi">
           <span class="ico" aria-hidden="true">🤝</span>
@@ -1968,6 +2011,7 @@ body.cover-open{overflow:hidden}
             <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </button>
         </div>
+        <p class="step-note" id="forestStepNote" aria-live="polite">세 걸음 중 0개 · 하나만 해도 오늘은 충분해요</p>
         <div class="timer-box" id="forestTimerBox">
           <div>
             <div class="time" id="forestTimer">05:00</div>
@@ -2055,6 +2099,7 @@ body.cover-open{overflow:hidden}
           <div class="breath" id="breathCircle">숨을 고르러<br>와 보세요</div>
           <div class="breath-cap" id="breathCap">4초 들이쉬고 6초 내쉬기 · 3회면 충분해요</div>
           <button class="chip" type="button" id="breathBtn">호흡 시작</button>
+          <p class="seed-hint-row" style="margin:9px 0 0"><span class="seed-pill" data-seed="breath">🌱 호흡 3회 +5 씨앗</span></p>
         </div>
 
         <div class="artdate" id="artDateBox">
@@ -2101,6 +2146,11 @@ body.cover-open{overflow:hidden}
         <div class="done-banner" id="libraryDone" hidden>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="#2E5E4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           오늘의 이야기를 남겼어요 · +20 씨앗
+        </div>
+        <div class="kept-quote" id="keptQuote" hidden>
+          <span class="kicker">내가 서재에 둔 문장</span>
+          <p id="keptQuoteText"></p>
+          <span class="when" id="keptQuoteWhen">첫 화면 03번 문에서 두고 간 문장이에요 · 나의 숲 노트에도 담겨 있어요</span>
         </div>
         <div class="flip-row" id="flipRow"></div>
         <span class="flip-hint" id="flipHint">뒷면이 보이는 세 장 중 한 장을 골라 뒤집어 보세요.</span>
@@ -2214,14 +2264,17 @@ body.cover-open{overflow:hidden}
           <h2>오늘의 길드장 · 재능 맛보기</h2>
           <span class="head-meta">
             <span class="hint">5명이면 개설</span>
-            <span class="seed-pill" data-seed="guildVote">🌱 5명 채우면 +5 씨앗</span>
+            <span class="seed-pill" data-seed="guildVote">🌱 ‘배우고 싶어요’ 5명 차면 +5 씨앗</span>
           </span>
         </div>
         <div class="gh-list" id="guildList"></div>
         <p class="gh-note">‘배우고 싶어요’는 말 대신 누르는 신청이에요. 5명이 차면 그분의 원데이 클래스가 열리고, 수강료는 강사 몫 50~60%로 정산돼요.</p>
 
-        <p class="seed-hint-row"><span class="seed-pill" data-seed="guild">🌱 첫 신청 +10 씨앗</span></p>
-        <button class="btn btn-ghost btn-sm" type="button" id="guildApplyToggle" aria-expanded="false" aria-controls="guildApplyBox">나도 길드장 신청해 보기 (체험)</button>
+        <div class="gh-apply-cta">
+          <p class="gh-apply-label">내 경험을 10분 수업으로 열고 싶다면</p>
+          <p class="seed-hint-row" style="margin:0 0 8px"><span class="seed-pill" data-seed="guild">🌱 ‘나도 길드장 신청’ +10 씨앗</span></p>
+          <button class="btn btn-ghost btn-sm" type="button" id="guildApplyToggle" aria-expanded="false" aria-controls="guildApplyBox">나도 길드장 신청해 보기 (체험)</button>
+        </div>
         <div class="done-banner" id="guildApplyDone" hidden>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="#2E5E4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           후보 등록 완료! 공방 목록에 내 재능 카드가 올라갔어요
@@ -2673,6 +2726,14 @@ body.cover-open{overflow:hidden}
       <div class="cq-seed" id="cqSeed">🌱 씨앗 +10</div>
       <p class="cq-done-line" id="cqDoneLine">몸이 조금 풀렸어요.</p>
       <p class="cq-tori"><img id="cqToriFace" src="assets/tori-cheer.jpg" alt="" width="34" height="34"><span><b>토리</b> · <span id="cqToriLine">문을 열어 두었어요. 천천히 들어오세요.</span></span></p>
+      <div class="cq-quote" id="cqQuote" hidden>
+        <label for="cqQuoteInput" id="cqQuoteLabel">마음에 남은 문장 한 줄 (선택)</label>
+        <div class="cq-quote-row">
+          <input id="cqQuoteInput" type="text" maxlength="70" placeholder="예) 늦은 게 아니라, 다른 계절에 심는 중">
+          <button type="button" id="cqQuoteSave">두고 가기</button>
+        </div>
+        <p class="cq-quote-note" id="cqQuoteNote">서재와 나의 숲 노트에 남아요 · 다음에 다시 꺼내 드려요</p>
+      </div>
     </div>
 
     <div class="cq-actions" id="cqActions" hidden>
@@ -2746,6 +2807,9 @@ body.cover-open{overflow:hidden}
       quickDraft: '',
       quests: { water: false, manual: false },
       morning: { entries: [], rewardedDay: null },
+      line: { rewardedDay: null },
+      breath: { day: '', done: false },
+      quote: { text: '', day: '', src: '' },
       morningDraft: '',
       morningTimer: { left: 180, endAt: 0, running: false },
       noteKeeps: [],
@@ -2780,7 +2844,7 @@ body.cover-open{overflow:hidden}
       hand: [],
       letter: null,
       lesson: { progress: 0, done: false, note: '' },
-      tori: { door: '', doorAt: 0, storyIdx: 0, seen: [], moodTag: '', line: '', holdUntil: 0 },
+      tori: { door: '', doorAt: 0, doorFrom: '', doorDay: '', storyIdx: 0, seen: [], moodTag: '', line: '', holdUntil: 0 },
       poster: { name: '', quote: '', source: '', reason: '', caption: '', nameEdited: false, ready: false, saved: false, shared: false, rewarded: false }
     };
   }
@@ -3017,7 +3081,7 @@ body.cover-open{overflow:hidden}
     var d = COVER_DOORS[key];
     if (!d) { return; }
     coverDoor = key;
-    toriRecordDoor(key);
+    toriRecordDoor(key, 'cover');
     coverAwarded = false;
     if (coverTimer) { window.clearInterval(coverTimer); coverTimer = null; }
     var card = $('cqCard');
@@ -3033,6 +3097,7 @@ body.cover-open{overflow:hidden}
     $('cqStart').textContent = '5초 체험 시작';
     $('cqCount').textContent = '5';
     resetCoverRing();
+    openQuoteEditor(key);
     var sw = COVER_SWITCH[key];
     $('cqSwitch').hidden = !sw || coverDone(key);
     if (sw) { $('cqSwitch').textContent = sw.label; }
@@ -3107,6 +3172,53 @@ body.cover-open{overflow:hidden}
     q.hidden = true;
     resetCoverRing();
   }
+  /* 5초 체험 뒤 — '서재에 그 문장을 두고 가세요'를 실제 칸으로 */
+  function openQuoteEditor(key){
+    var box = $('cqQuote');
+    if (!box) { return; }
+    var canKeep = (key === 'library' || key === 'atelier');
+    box.hidden = !canKeep;
+    if (!canKeep) { return; }
+    var lib = (key === 'library');
+    var label = $('cqQuoteLabel'), input = $('cqQuoteInput'), note = $('cqQuoteNote');
+    if (label) { label.textContent = lib ? '마음에 남은 문장 한 줄 (선택)' : '내가 잘하는 것 한 줄 (선택)'; }
+    if (input) {
+      input.placeholder = lib ? '예) 늦은 게 아니라, 다른 계절에 심는 중' : '예) 김장 물 맞추기 — 배추 20포기에 소금물은 이만큼';
+      input.value = lib ? ((state.quote && state.quote.text) || '') : (state.craft || '');
+    }
+    if (note) {
+      note.textContent = lib
+        ? '적어 두면 서재와 나의 숲 노트에 남아요 · 다음에 다시 꺼내 드려요'
+        : '적어 두면 공방의 한 줄 칸에 그대로 담겨요';
+    }
+  }
+  function saveCoverQuote(){
+    var key = coverDoor;
+    var input = $('cqQuoteInput');
+    var v = input ? String(input.value || '').trim() : '';
+    var note = $('cqQuoteNote');
+    if (!v) {
+      if (note) { note.textContent = '한 줄만 적어 주세요. 적지 않고 그냥 가도 괜찮아요.'; }
+      if (input) { input.focus(); }
+      return;
+    }
+    if (key === 'atelier') {
+      state.craft = v;
+      save();
+      paintAtelier();
+      if (note) { note.textContent = '공방의 한 줄 칸에 담아 두었어요. 공방에서 완료하면 노트에도 남아요.'; }
+      toast('공방의 한 줄 칸에 담아 두었어요');
+      return;
+    }
+    state.quote = { text: v, day: todayKey(), src: key };
+    save();
+    paintNote();
+    paintLibrary();
+    if (note) { note.textContent = '서재에 두었어요. 나의 숲 노트에도 한 조각으로 남았고, 다음에 다시 꺼내 드릴게요.'; }
+    var tl = $('cqToriLine');
+    if (tl) { tl.textContent = '그 문장, 서재 창가에 꽂아 두었어요. 다음에 다시 꺼내 드릴게요.'; }
+    toast('서재에 두고 왔어요 · 나의 숲 노트에도 남았어요');
+  }
   function openNotice(){
     $('noticeOverlay').hidden = false;
     var b = $('noticeOverlay').querySelector('[data-notice-close]');
@@ -3124,6 +3236,10 @@ body.cover-open{overflow:hidden}
       });
     }
     $('cqStart').addEventListener('click', startCoverQuest);
+    $('cqQuoteSave').addEventListener('click', saveCoverQuote);
+    $('cqQuoteInput').addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter') { ev.preventDefault(); saveCoverQuote(); }
+    });
     $('cqClose').addEventListener('click', function(){
       var k = coverDoor;
       closeCoverQuest();
@@ -3412,16 +3528,19 @@ body.cover-open{overflow:hidden}
   }
   function addMorningEntry(text, kind, ev){
     if (!state.morning) { state.morning = { entries: [], rewardedDay: null }; }
-    var first = state.morning.rewardedDay !== todayKey();
+    if (!state.line || typeof state.line !== 'object') { state.line = { rewardedDay: null }; }
+    var isLine = (kind === 'line');
+    var bucket = isLine ? state.line : state.morning;
+    var first = bucket.rewardedDay !== todayKey();
     state.morning.entries.push({ at: stampNow(), text: text, kind: kind || 'morning' });
-    if (first) { state.morning.rewardedDay = todayKey(); }
+    if (first) { bucket.rewardedDay = todayKey(); }
     save();
     paintHome();
     if (first) {
       addSeeds(10, ev);
-      toast((kind === 'line' ? '한 줄을 노트에 담았어요' : '비밀 서랍에 넣었어요') + ' · +10 씨앗');
+      toast((isLine ? '한 줄을 노트에 담았어요' : '비밀 서랍에 넣었어요') + ' · +10 씨앗');
     } else {
-      toast(kind === 'line' ? '한 줄을 노트에 담았어요' : '서랍에 한 장 더 넣었어요');
+      toast(isLine ? '한 줄을 노트에 담았어요' : '서랍에 한 장 더 넣었어요');
     }
   }
   function saveMorning(ev){
@@ -3498,8 +3617,16 @@ body.cover-open{overflow:hidden}
     var entries = (state.morning && state.morning.entries) || [];
     var shown = 0;
     for (var e = entries.length - 1; e >= 0 && shown < 2; e--) {
-      out.push({ ico: entries[e].kind === 'line' ? '✒️' : '📖', label: '내가 남긴 한 줄', text: shorten(entries[e].text, 70) });
+      var isLine = (entries[e].kind === 'line');
+      out.push({ ico: isLine ? '✒️' : '📖', label: isLine ? '한 줄 기록' : '모닝 페이지', text: shorten(entries[e].text, 70) });
       shown++;
+    }
+    var q = state.quote || {};
+    if (q.text && String(q.text).trim()) {
+      out.push({ ico: '📜', label: '서재에 둔 문장', text: shorten(q.text, 70) });
+    }
+    if (state.breath && state.breath.day === todayKey() && state.breath.done) {
+      out.push({ ico: '🌬️', label: '마음의 온천 호흡', text: '4초 들이쉬고 6초 내쉬기 · 3회' });
     }
     if (state.artDates && state.artDates.length) {
       var ad = state.artDates[state.artDates.length - 1];
@@ -3515,15 +3642,41 @@ body.cover-open{overflow:hidden}
     if (ls.note && String(ls.note).trim()) {
       out.push({ ico: '🎧', label: '미니 강의 한 단어', text: shorten(ls.note, 40) });
     }
+    if (state.craft && String(state.craft).trim() && state.islands && state.islands.atelier) {
+      out.push({ ico: '🧶', label: '공방 노하우 한 줄', text: shorten(state.craft, 70) });
+    }
+    if (state.myCards && state.myCards.length) {
+      var mc = state.myCards[state.myCards.length - 1];
+      out.push({ ico: '🗂️', label: '경험 카드', text: shorten(mc.title + ' — ' + mc.tip, 80) });
+    }
+    if (state.salon && state.salon.posts && state.salon.posts.length) {
+      var sp = state.salon.posts[0];
+      out.push({ ico: '🕯️', label: '온기 살롱에 남긴 글', text: shorten(sp.body, 70) });
+    }
     var islands = 0, names = [];
     var order = [['forest', '활력의 숲'], ['onsen', '마음의 온천'], ['library', '지혜의 서재'], ['atelier', '재능의 공방']];
     for (var k = 0; k < order.length; k++) {
       if (state.islands && state.islands[order[k][0]]) { islands++; names.push(order[k][1]); }
     }
-    if (islands) { out.push({ ico: '🌿', label: '오늘 다녀온 섬 ' + islands + '/4', text: names.join(' · ') }); }
+    if (islands) { out.push({ ico: '🌿', label: '오늘 다녀온 섬 ' + islands + '/4', text: names.join(' · '), auto: true }); }
     return out;
   }
   function notePieceCount(){ return notePieces().length; }
+  /* 내가 직접 적은 기록만 (섬 방문 요약은 빼고) — 토리가 짚어 주는 조각 수 */
+  function recordPieces(){
+    var all = notePieces();
+    var out = [];
+    for (var i = 0; i < all.length; i++) { if (!all[i].auto) { out.push(all[i]); } }
+    return out;
+  }
+  function recordPieceCount(){ return recordPieces().length; }
+  function toriLatestPiece(){
+    var pcs = recordPieces();
+    for (var i = pcs.length - 1; i >= 0; i--) {
+      if (pcs[i].text && String(pcs[i].text).trim()) { return pcs[i]; }
+    }
+    return null;
+  }
   function noteSamples(){
     return [
       { ico: '🌤', label: '오늘의 쉼표', text: '마음이 조금 가벼운 하루', sample: true },
@@ -3715,6 +3868,15 @@ body.cover-open{overflow:hidden}
     var cap = $('journeyCaption');
     cap.textContent = JOURNEY_CAPS[count];
     cap.classList.toggle('done', count >= 4);
+    var win = $('journeyWin');
+    if (win) {
+      win.hidden = count < 4;
+      if (count >= 4 && lastJourney >= 0 && lastJourney < 4) {
+        win.classList.remove('is-new');
+        void win.offsetWidth;
+        win.classList.add('is-new');
+      }
+    }
     if (lastJourney >= 0 && count > lastJourney) {
       horse.classList.remove('walk');
       void horse.offsetWidth;
@@ -4119,7 +4281,7 @@ body.cover-open{overflow:hidden}
         '<button class="heart" type="button" data-like="' + m.id + '" aria-pressed="' + (liked ? 'true' : 'false') + '">' +
         '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.3-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.7 12 20 12 20Z" stroke="currentColor" stroke-width="1.8"/></svg>' +
         '궁금해요 <b data-like-count="' + m.id + '">' + (m.likes || 0) + '</b></button>' +
-        '<span class="hint">내가 올린 카드</span></div></div></article>';
+        '<span class="hint">내가 올린 카드 · 아직 첫 반응 전이에요</span></div></div></article>';
     }
     for (i = 0; i < CARDS.length; i++) {
       var c = CARDS[i];
@@ -4264,11 +4426,16 @@ body.cover-open{overflow:hidden}
           '<span class="se" aria-hidden="true">' + st.emo + '</span>' +
           '<span>' + esc(st.label) + ' <b data-salcount="' + esc(mk) + '">' + n + '</b></span></button>';
       }
-      html += '</div></article>';
+      html += '</div>';
+      if (p.mine && !(p.base && (p.base.pat || p.base.same || p.base.cheer))) {
+        html += '<p class="post-first">아직 첫 반응 전이에요. 1인 체험에서는 0으로 시작하는 게 자연스러워요 — 다른 분 글에 온기를 먼저 놓아 봐도 좋아요.</p>';
+      }
+      html += '</article>';
     }
     list.innerHTML = html;
     $('salonCount').textContent = '글 ' + posts.length + '개';
     paintSeedHints();
+    paintTips();
   }
   var salonAsk = '토닥임 받기';
   function paintSalonAsk(){
@@ -4311,7 +4478,7 @@ body.cover-open{overflow:hidden}
         '<div class="ex-line want"><span class="tag">받을 것</span><span>' + esc(m.want) + '</span></div>' +
         '</div>' +
         '<span class="ex-meta">' + esc(m.meta) + ' · 내가 올린 품앗이</span>' +
-        '<p class="ex-state">상대가 제안하면 이 자리에서 알려 드려요</p></article>';
+        '<p class="ex-state">아직 첫 제안 전이에요 · 누군가 제안하면 이 자리에서 알려 드려요</p></article>';
     }
     for (i = 0; i < PUMASI_SAMPLES.length; i++) {
       var p = PUMASI_SAMPLES[i];
@@ -4323,11 +4490,12 @@ body.cover-open{overflow:hidden}
         '</div>' +
         '<span class="ex-meta">' + esc(p.meta) + '</span>' +
         (done
-          ? '<p class="ex-state">✓ 제안 완료! 상대방과 연결 대기 중</p>'
+          ? '<p class="ex-state">✓ 제안을 보냈어요 · 토리가 연결을 살피는 중이에요 (보통 1~2일)</p>'
           : '<button class="btn btn-soft btn-sm ex-btn" type="button" data-propose="' + esc(p.id) + '">교환 제안해 보기 (+5 씨앗)</button>') +
         '</article>';
     }
     list.innerHTML = html;
+    paintTips();
   }
   function paintPumasiForm(){
     var give = $('pumasiGive').value.trim();
@@ -4851,6 +5019,12 @@ body.cover-open{overflow:hidden}
   var lastFocus = null;
   function openSheet(id){
     lastFocus = document.activeElement;
+    var islandKey = null, key;
+    for (key in ISLANDS) {
+      if (Object.prototype.hasOwnProperty.call(ISLANDS, key) && ISLANDS[key].sheet === id) { islandKey = key; }
+    }
+    /* 어떤 길로 들어와도 토리는 그 섬을 기억해요 (문 기억과 기분 상태는 따로) */
+    if (islandKey) { toriRecordDoor(islandKey, 'island'); }
     var o = $(id);
     o.hidden = false;
     openSheetEl = o;
@@ -4898,6 +5072,18 @@ body.cover-open{overflow:hidden}
     paintMap();
     paintHome();
     paintTimer();
+    var cnt = 0, ik;
+    for (ik in state.islands) {
+      if (Object.prototype.hasOwnProperty.call(state.islands, ik) && state.islands[ik]) { cnt++; }
+    }
+    if (cnt >= 4) {
+      /* 네 섬 완주 — 토리와 함께 한 번 더 축하해요 */
+      toriSetMood('다정함');
+      toriFace('cheer');
+      toriSay('<b>네 섬을 모두 돌았어요.</b> 오늘의 산책이 완성됐어요 — 안개가 다 걷혔습니다. 남은 건 노트에 다 담아 두었어요.', 90000);
+      toast('🎉 네 섬 완주! 오늘의 산책이 완성됐어요');
+      return;
+    }
     toast((opts && opts.toast) ? opts.toast : '🌿 ' + meta.name + ' 스탬프를 찍었어요');
   }
   function paintIslandButton(key){
@@ -4928,7 +5114,15 @@ body.cover-open{overflow:hidden}
     },
     morning: function(){
       var got = !!(state.morning && state.morning.rewardedDay === todayKey());
-      return got ? ['✓ 오늘 +10 씨앗 받음', true] : ['🌱 첫 기록 +10 씨앗', false];
+      return got ? ['✓ 오늘 +10 씨앗 받음', true] : ['🌱 첫 장 +10 씨앗', false];
+    },
+    line: function(){
+      var got = !!(state.line && state.line.rewardedDay === todayKey());
+      return got ? ['✓ 오늘 +10 씨앗 받음', true] : ['🌱 한 줄 +10 씨앗', false];
+    },
+    breath: function(){
+      var got = !!(state.breath && state.breath.day === todayKey() && state.breath.done);
+      return got ? ['✓ 오늘 +5 씨앗 받음', true] : ['🌱 호흡 3회 +5 씨앗', false];
     },
     meal: function(){
       if (mealDone() >= 3) { return ['✓ 오늘 +25 씨앗 받음', true]; }
@@ -4966,14 +5160,14 @@ body.cover-open{overflow:hidden}
       return hasGift('sharePumasi') ? ['✓ +10 씨앗 받음', true] : ['🌱 첫 품앗이 +10 씨앗', false];
     },
     guild: function(){
-      return hasGift('shareGuild') ? ['✓ +10 씨앗 받음', true] : ['🌱 첫 신청 +10 씨앗', false];
+      return hasGift('shareGuild') ? ['✓ +10 씨앗 받음', true] : ['🌱 ‘나도 길드장 신청’ +10 씨앗', false];
     },
     guildVote: function(){
       var r = (state.guild && state.guild.rewarded) || {};
       for (var k in r) {
         if (Object.prototype.hasOwnProperty.call(r, k) && r[k]) { return ['✓ +5 씨앗 받음', true]; }
       }
-      return ['🌱 5명 채우면 +5 씨앗', false];
+      return ['🌱 ‘배우고 싶어요’ 5명 차면 +5 씨앗', false];
     }
   };
   function paintSeedHints(){
@@ -4987,6 +5181,31 @@ body.cover-open{overflow:hidden}
       els[i].setAttribute('data-seed-text', r[0]);
       els[i].textContent = r[0];
       els[i].classList.toggle('done', !!r[1]);
+    }
+  }
+  /* 보상을 이미 받은 자리는 안내 문구도 '받았다'로 바꿔요 (표시 = 지급) */
+  function paintTips(){
+    var tips = [
+      { id: 'tipSalon', got: !!(state.salon && state.salon.rewarded),
+        body: '내 경험을 팁으로 나누면 선물함에 <b>‘온기 나눔 선물’</b>이 쌓입니다. 처음 글을 올리면 씨앗 15개(글 +5 · 나눔 선물 +10)가 함께 들어와요.',
+        gotBody: '<b>‘온기 나눔 선물’과 씨앗 15개는 이미 받았어요.</b> 다음 글부터는 씨앗 대신 온기만 남겨요.' },
+      { id: 'tipCrew', got: hasGift('shareCard'),
+        body: '경험 카드에 남긴 팁은 누군가의 오늘을 돕습니다. 처음 올리면 선물함에 <b>‘경험 나눔 배지’</b>와 씨앗 10개가 들어와요.',
+        gotBody: '<b>‘경험 나눔 배지’와 씨앗 10개는 이미 받았어요.</b> 새 카드를 올려도 씨앗은 더 쌓이지 않아요.' },
+      { id: 'tipPumasi', got: hasGift('sharePumasi'),
+        body: '내 시간과 손길을 적어 올리면 선물함에 <b>‘품앗이 나눔 배지’</b>와 씨앗 10개가 들어옵니다. 이웃과 이어지는 첫 매듭이에요.',
+        gotBody: '<b>‘품앗이 나눔 배지’와 씨앗 10개는 이미 받았어요.</b> 다음 품앗이부터는 씨앗이 더 쌓이지 않아요.' }
+    ];
+    for (var i = 0; i < tips.length; i++) {
+      var el = $(tips[i].id);
+      if (!el) { continue; }
+      var box = el.querySelector('p');
+      if (!box) { continue; }
+      var html = '<span class="share-tip-kicker">' + (tips[i].got ? '이미 받은 선물이에요' : '한 번 받으면 선물함에 남아요') + '</span>' + (tips[i].got ? tips[i].gotBody : tips[i].body);
+      if (box.getAttribute('data-tip-text') !== html) {
+        box.setAttribute('data-tip-text', html);
+        box.innerHTML = html;
+      }
     }
   }
 
@@ -5091,6 +5310,19 @@ body.cover-open{overflow:hidden}
       var k = steps[i].getAttribute('data-step');
       steps[i].setAttribute('aria-pressed', state.steps[k] ? 'true' : 'false');
     }
+    var lv = FOREST_LEVELS[forestMode()], done = 0, si;
+    for (si = 0; si < lv.keys.length; si++) { if (state.steps[lv.keys[si]]) { done++; } }
+    var sn = $('forestStepNote');
+    if (sn) {
+      sn.textContent = done === 0
+        ? '세 걸음 중 0개 · 하나만 해도 오늘은 충분해요'
+        : (done < 3
+          ? '세 걸음 중 ' + done + '개 · ' + (3 - done) + '개 남았어요'
+          : '세 걸음 모두 채웠어요 · 아래 미션 완료를 누르면 스탬프가 찍혀요');
+      sn.classList.toggle('all', done >= 3);
+    }
+    var fb = $('forestComplete');
+    if (fb && !state.islands.forest) { fb.classList.toggle('ready-glow', done >= 3); }
     $('forestDone').hidden = !state.islands.forest;
     paintIslandButton('forest');
     paintMeal();
@@ -5192,12 +5424,28 @@ body.cover-open{overflow:hidden}
     var c = $('breathCircle');
     if (c) {
       c.classList.remove('inhale', 'exhale');
+      c.classList.remove('win');
       c.innerHTML = '숨을 고르러<br>와 보세요';
     }
     var b = $('breathBtn');
     if (b) { b.textContent = '호흡 시작'; }
     var cap = $('breathCap');
     if (cap && !breathCount) { cap.textContent = '4초 들이쉬고 6초 내쉬기 · 3회면 충분해요'; }
+  }
+  function breathRewardedToday(){
+    return !!(state.breath && state.breath.day === todayKey() && state.breath.done);
+  }
+  /* 3회 완주 — 보상은 시작 전에 뱃지로 미리 보여 준 그대로 +5 */
+  function finishBreath(){
+    var first = !breathRewardedToday();
+    if (!state.breath || typeof state.breath !== 'object') { state.breath = { day: '', done: false }; }
+    if (first) { state.breath = { day: todayKey(), done: true }; }
+    save();
+    if (first) { addSeeds(5); }
+    paintSeedHints();
+    paintNote();
+    toriFace('cheer');
+    toriSay('세 번의 숨을 같이 골랐어요. <b>어깨가 조금 내려간 것 같아요.</b>' + (first ? ' 호흡도 노트에 한 조각으로 남겨 뒀습니다.' : ' 오늘은 이미 한 번 채웠으니, 세는 대신 쉬어 가세요.'), 60000);
   }
   function breathCycle(){
     breathPhase = 'in';
@@ -5215,8 +5463,13 @@ body.cover-open{overflow:hidden}
         $('breathCap').textContent = breathCount + '회 했어요 · 3회면 충분해요';
         if (breathCount >= 3) {
           stopBreath();
-          $('breathCap').textContent = '3회를 마쳤어요. 어깨가 조금 내려갔나요?';
-          $('breathCircle').innerHTML = '수고했어요';
+          $('breathCap').textContent = breathRewardedToday()
+            ? '3회를 마쳤어요. 어깨가 조금 내려갔나요?'
+            : '3회를 마쳤어요 · +5 씨앗, 토리도 같이 숨을 골랐어요';
+          var circle = $('breathCircle');
+          if (circle) { circle.classList.add('win'); }
+          $('breathCircle').innerHTML = '3회<br>완주';
+          finishBreath();
         } else {
           breathCycle();
         }
@@ -5337,9 +5590,9 @@ body.cover-open{overflow:hidden}
     { t: '해와 달이 된 오누이', s: '민담 · 질문 카드', q: '오누이가 문을 열지 않은 것은, 겁이 많아서였을까요?' },
     { t: '바리데기', s: '민담 · 질문 카드', q: '버려진 아이가 약이 되기까지, 무엇이 그를 움직였을까요?' },
     { t: '우렁각시', s: '민담 · 질문 카드', q: '보이지 않게 도와준 사람에게 우리는 무엇을 해 줄 수 있을까요?' },
-    { t: '인생 질문 ①', s: '삶의 질문 카드', q: '내가 남에게 가장 자주 하던 말은 무엇이었나요?' },
-    { t: '인생 질문 ②', s: '삶의 질문 카드', q: '지금의 나를 만든 고마운 사람 한 명은 누구인가요?' },
-    { t: '인생 질문 ③', s: '삶의 질문 카드', q: '내가 처음으로 어른이 되었다고 느낀 날은 언제였나요?' },
+    { t: '삶의 질문 · 첫째', s: '삶의 질문 카드', q: '내가 남에게 가장 자주 하던 말은 무엇이었나요?' },
+    { t: '삶의 질문 · 둘째', s: '삶의 질문 카드', q: '지금의 나를 만든 고마운 사람 한 명은 누구인가요?' },
+    { t: '삶의 질문 · 셋째', s: '삶의 질문 카드', q: '내가 처음으로 어른이 되었다고 느낀 날은 언제였나요?' },
     { t: '전환기 삶 디자인', s: '책과 함께 · 질문 카드', q: '지금 쓰던 문장을 하나 바꾼다면, 어떤 문장으로 시작하고 싶나요?' },
     { t: '공부 말고 삶의 도구', s: '책과 함께 · 질문 카드', q: '내가 다음 세대에 물려주고 싶은 삶의 도구 하나는 무엇인가요?' },
     { t: '시민숙의학교', s: '함께 사는 법 · 질문 카드', q: '내가 사는 동네에서, 혼자서는 바꿀 수 없지만 함께라면 바꿀 수 있는 것은 무엇일까요?' },
@@ -5368,9 +5621,9 @@ body.cover-open{overflow:hidden}
       var html = '';
       for (var i = 0; i < 3; i++) {
         var d = DECK[state.hand[i]];
-        html += '<button class="flip-card" type="button" data-flip="' + i + '" aria-label="' + (i + 1) + '번째 인생 질문 카드 뒤집기" aria-pressed="false">' +
+        html += '<button class="flip-card" type="button" data-flip="' + i + '" aria-label="' + (i + 1) + '번째 질문 카드 뒤집기" aria-pressed="false">' +
           '<span class="flip-inner">' +
-          '<span class="flip-face flip-back"><i class="cb-mark">?</i><b>인생 질문</b><em>' + (i + 1) + '</em></span>' +
+          '<span class="flip-face flip-back"><i class="cb-mark">?</i><b>질문 카드</b><em>' + (i + 1) + '</em></span>' +
           '<span class="flip-face flip-front"><em class="fq">' + esc(d.q) + '</em><b class="fs">' + esc(d.t) + '</b></span>' +
           '</span></button>';
       }
@@ -5458,6 +5711,16 @@ body.cover-open{overflow:hidden}
   }
   function paintLibrary(){
     paintSeedHints();
+    var kq = $('keptQuote');
+    if (kq) {
+      var qq = state.quote || {};
+      var hasQuote = !!(qq.text && String(qq.text).trim());
+      kq.hidden = !hasQuote;
+      if (hasQuote) {
+        $('keptQuoteText').textContent = '‘' + qq.text + '’';
+        $('keptQuoteWhen').textContent = (qq.day === todayKey() ? '오늘' : '전에') + ' 두고 간 문장이에요 · 나의 숲 노트에도 담겨 있어요';
+      }
+    }
     paintDeck();
     paintLetter();
     var a = state.answers;
@@ -5578,6 +5841,7 @@ body.cover-open{overflow:hidden}
         '<p class="gh-line">길잡이가 확인하면 10분 맛보기 날짜가 잡혀요. 그때부터 ‘궁금해요’가 모입니다.</p>' +
         '<div class="gh-bar"><i style="width:0%"></i></div>' +
         '<div class="gh-foot"><span class="gh-count" data-guild-count="mine">궁금해요 0/5명</span><span class="gh-vote" style="opacity:.5">개설 준비 중</span></div>' +
+        '<p class="gh-first">🌰 토리: 카드를 읽고 왔어요. 아직 첫 반응 전인 게 당연해요 — 첫 ‘궁금해요’는 보통 하루 안에 붙습니다.</p>' +
         '</article>';
     }
     for (var i = 0; i < GUILDS.length; i++) {
@@ -5772,12 +6036,14 @@ body.cover-open{overflow:hidden}
 
   function toriState(){
     if (!state.tori || typeof state.tori !== 'object') {
-      state.tori = { door: '', doorAt: 0, storyIdx: 0, seen: [], moodTag: '', line: '', holdUntil: 0 };
+      state.tori = { door: '', doorAt: 0, doorFrom: '', doorDay: '', storyIdx: 0, seen: [], moodTag: '', line: '', holdUntil: 0 };
     }
     var k = state.tori;
     if (!Array.isArray(k.seen)) { k.seen = []; }
     if (typeof k.storyIdx !== 'number') { k.storyIdx = 0; }
     if (typeof k.doorAt !== 'number') { k.doorAt = 0; }
+    if (typeof k.doorFrom !== 'string') { k.doorFrom = ''; }
+    if (typeof k.doorDay !== 'string') { k.doorDay = ''; }
     if (typeof k.holdUntil !== 'number') { k.holdUntil = 0; }
     return k;
   }
@@ -5843,6 +6109,18 @@ body.cover-open{overflow:hidden}
     return n;
   }
   function toriObservation(){
+    var ks = toriState();
+    /* 1) 방금 들어간 문·섬 — 기분을 눌러도 이 기억은 그대로 남아요 */
+    var doorFresh = ks.door && (ks.doorDay === todayKey() || (Date.now() - ks.doorAt) < 15 * 60000);
+    if (doorFresh && TORI_DOOR[ks.door]) {
+      return TORI_DOOR[ks.door].observe;
+    }
+    /* 2) 서재에 두고 간 문장 — '다음에 다시 꺼내 드릴게요' 약속 */
+    var q = state.quote || {};
+    if (q.text && String(q.text).trim() && q.day && q.day !== todayKey()) {
+      return '서재에 두고 가신 문장 <span class="kq">‘' + esc(toriSnippet(q.text, 18)) + '’</span>, 오늘 다시 꺼내 왔어요.';
+    }
+    /* 3) 오늘 남긴 기록 중 가장 최근 것 */
     var note = toriLatestNote();
     if (note && note.text) {
       var kw = toriKeyword(note.text);
@@ -5851,9 +6129,9 @@ body.cover-open{overflow:hidden}
       }
       return '방금 남기신 <span class="kq">‘' + esc(toriSnippet(note.text, 18)) + '’</span>, 그 장면이 눈앞에 그려져요.';
     }
-    var ks = toriState();
-    if (ks.door && (Date.now() - ks.doorAt) < 15 * 60000 && TORI_DOOR[ks.door]) {
-      return TORI_DOOR[ks.door].observe;
+    var piece = toriLatestPiece();
+    if (piece) {
+      return '‘<span class="kq">' + esc(toriSnippet(piece.text, 18)) + '</span>’ — ' + esc(piece.label) + '도 제가 읽어 두었어요.';
     }
     var sel = toneList();
     if (sel.length) {
@@ -5862,6 +6140,10 @@ body.cover-open{overflow:hidden}
     }
     if (state.mood) {
       return '‘<b>' + esc(state.mood) + '</b>’' + josaRo(state.mood) + ' 오늘의 날씨를 정하셨네요. 저도 그쯤이 좋아요.';
+    }
+    var prog = toriProgress();
+    if (prog.count >= 4) {
+      return '네 섬을 모두 돌았어요. 오늘 안개는 다 걷혔어요. 남은 건 노트에 다 있습니다.';
     }
     var g = toriGoal();
     if (g && g.left <= 40) {
@@ -5874,8 +6156,7 @@ body.cover-open{overflow:hidden}
       }
       return '씨앗 ' + state.seeds + '개, ‘<b>' + g.name + '</b>’까지 ' + g.left + '개 남았어요.';
     }
-    var prog = toriProgress();
-    if (prog.count > 0 && prog.count < 4) {
+    if (prog.count > 0) {
       return '네 섬 중 <b>' + prog.count + '곳</b>을 다녀오셨어요. ' + prog.next + '이 기다리고 있어요.';
     }
     return '오늘은 아직 아무것도 적지 않으셨네요. 그런 날도 있어요.';
@@ -5904,6 +6185,19 @@ body.cover-open{overflow:hidden}
     p.classList.add('nod');
     if (toriNodTimer) { window.clearTimeout(toriNodTimer); }
     toriNodTimer = window.setTimeout(function(){ p.classList.remove('nod'); }, 900);
+  }
+  /* 토리가 잠깐 직접 말을 걸 때 쓰는 자리 (내 방 카드 한 줄) */
+  function toriSay(html, ms){
+    var line = $('toriLine');
+    if (!line) { return; }
+    var ks = toriState();
+    ks.holdUntil = Date.now() + (ms || 60000);
+    save();
+    groundLine = html;
+    line.innerHTML = html;
+    line.classList.remove('is-new');
+    void line.offsetWidth;
+    line.classList.add('is-new');
   }
   function paintToriState(){
     var el = $('toriState');
@@ -5984,40 +6278,108 @@ body.cover-open{overflow:hidden}
   function toriSlotMood(){ return TORI_SLOT[toriSlot()].mood; }
   function toriRecommend(){
     var order = [
-      { key: 'forest', name: '활력의 숲', favors: ['morning', 'day'], reason: '아침엔 몸부터. 물 한 잔과 5분이면 오늘의 온도가 달라져요.' },
-      { key: 'onsen', name: '마음의 온천', favors: ['evening', 'night'], reason: '저녁엔 마음의 온도부터 재보세요. 3분이면 충분해요.' },
-      { key: 'library', name: '지혜의 서재', favors: ['day'], reason: '카드 세 장 중 하나만 뒤집어도 오늘의 질문이 생겨요.' },
-      { key: 'atelier', name: '재능의 공방', favors: ['day'], reason: '30년 해온 일 말고, 요즘 손이 가는 것 하나만요.' }
+      { key: 'forest', name: '활력의 숲', reward: 15, favors: ['morning', 'day'], reason: '아침엔 몸부터. 물 한 잔과 5분이면 오늘의 온도가 달라져요.' },
+      { key: 'onsen', name: '마음의 온천', reward: 15, favors: ['evening', 'night'], reason: '저녁엔 마음의 온도부터 재보세요. 3분이면 충분해요.' },
+      { key: 'library', name: '지혜의 서재', reward: 20, favors: ['day'], reason: '카드 세 장 중 하나만 뒤집어도 오늘의 질문이 생겨요.' },
+      { key: 'atelier', name: '재능의 공방', reward: 20, favors: ['day'], reason: '30년 해온 일 말고, 요즘 손이 가는 것 하나만요.' }
     ];
-    var slot = toriSlot(), i, cand;
+    var slot = toriSlot(), i;
     var fresh = [];
     for (i = 0; i < order.length; i++) {
       if (!(state.islands && state.islands[order[i].key])) { fresh.push(order[i]); }
     }
-    if (fresh.length) {
-      for (i = 0; i < fresh.length; i++) {
-        if (fresh[i].favors.indexOf(slot) !== -1) { return fresh[i]; }
-      }
-      return fresh[0];
+    if (!fresh.length) { return null; }
+    for (i = 0; i < fresh.length; i++) {
+      if (fresh[i].favors.indexOf(slot) !== -1) { return fresh[i]; }
     }
-    for (i = 0; i < order.length; i++) {
-      if (order[i].favors.indexOf(slot) !== -1) { return order[i]; }
+    return fresh[0];
+  }
+  /* 네 섬을 다 돌았을 때는 아직 안 해 본 자리를 권해요 */
+  function toriNextThing(){
+    var todo = [
+      { key: 'salon', name: '온기 살롱', reason: '오늘 마음에 남은 한 줄을 광장에 놓아 볼까요. 긴 글 아니어도 돼요.', done: function(){ return !!(state.salon && state.salon.posts && state.salon.posts.length); } },
+      { key: 'lecture', name: '오늘의 10분 미니 강의', reason: '듣고 한 단어만 남기면 노트에 조각이 하나 더 붙어요.', done: function(){ return !!(state.lesson && state.lesson.done); } },
+      { key: 'chest', name: '오늘의 보물상자', reason: '오늘 한 번 열 수 있어요. 작은 깜짝이 들어 있어요.', done: function(){ return chestOpenedToday(); } },
+      { key: 'card', name: '경험 카드', reason: '남에게 10분 가르칠 수 있는 것, 한 줄이면 충분해요.', done: function(){ return !!(state.myCards && state.myCards.length); } },
+      { key: 'pumasi', name: '품앗이 교환소', reason: '김장김치와 병원 동행 3시간처럼, 시간과 손길을 바꿔 보세요.', done: function(){ return !!(state.pumasi && state.pumasi.mine && state.pumasi.mine.length); } },
+      { key: 'poster', name: '나만의 숲 한 장', reason: '좋아하는 글귀와 사진으로 오늘의 포스터 한 장을 만들어요.', done: function(){ return !!(state.poster && state.poster.saved); } },
+      { key: 'guild', name: '재능의 공방 · 길드장 신청', reason: '내 경험이 10분 수업이 되는 첫 칸이에요.', done: function(){ return !!(state.guild && state.guild.apply && state.guild.apply.saved); } }
+    ];
+    for (var i = 0; i < todo.length; i++) { if (!todo[i].done()) { return todo[i]; } }
+    return null;
+  }
+  function toriGo(key){
+    toriCloseReply();
+    if (key === 'salon') {
+      switchTab('plaza');
+      setPlazaTab('salon');
+      $('screens').scrollTop = 0;
+      toast('온기 살롱을 열었어요');
+      return;
     }
-    cand = order[(new Date().getDate()) % order.length];
-    return cand;
+    if (key === 'card') {
+      switchTab('plaza');
+      setPlazaTab('crew');
+      window.setTimeout(function(){
+        var el = $('cardList');
+        if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }, 200);
+      return;
+    }
+    if (key === 'pumasi') {
+      switchTab('plaza');
+      setPlazaTab('pumasi');
+      $('screens').scrollTop = 0;
+      return;
+    }
+    if (key === 'chest') { openChestSheet(); return; }
+    if (key === 'lecture') { paintLessonSheet(true); return; }
+    if (key === 'poster') { openPoster(); return; }
+    if (key === 'note') { paintNote(); openSheet('sheetNote'); return; }
+    if (key === 'guild') {
+      openSheet('sheetAtelier');
+      guildFormOpen = true;
+      paintAtelier();
+      paintGuild();
+      window.setTimeout(function(){
+        var body = $('sheetAtelier').querySelector('.sheet-body');
+        var box = $('guildApplyToggle');
+        if (body && box) { body.scrollTop = Math.max(0, box.offsetTop - body.offsetTop - 8); }
+      }, 240);
+      return;
+    }
   }
   function toriWhere(){
+    var slot = TORI_SLOT[toriSlot()].label;
     var rec = toriRecommend();
     toriSetMood('안내자');
     toriFace('note');
-    var reward = (rec.key === 'library' || rec.key === 'atelier') ? 20 : 15;
-    var visited = !!(state.islands && state.islands[rec.key]);
-    var html = '<p class="treply-head">지금 토리의 추천 · ' + TORI_SLOT[toriSlot()].label + '</p>'
-      + '<div class="treply-stats"><span class="treply-stat">이 섬에서 <b>+' + reward + '</b> 씨앗</span>'
-      + '<span class="treply-stat">' + (visited ? '✓ 다녀옴' : '아직 안 가 봄') + '</span></div>'
-      + '<p><b>' + rec.name + '</b>이 좋겠어요. ' + rec.reason + '</p>'
-      + '<div class="treply-actions"><button type="button" class="treply-go" data-tori-island="' + rec.key + '">' + rec.name + ' 바로 가기 →</button>'
-      + '<button type="button" class="treply-alt" data-tori-map="1">지도에서 보기</button></div>';
+    var html;
+    if (rec) {
+      html = '<p class="treply-head">지금 토리의 추천 · ' + slot + ' · 아직 안 가 본 섬</p>'
+        + '<div class="treply-stats"><span class="treply-stat">이 섬에서 <b>+' + rec.reward + '</b> 씨앗</span>'
+        + '<span class="treply-stat">네 섬 중 <b>' + toriProgress().count + '/4</b> 다녀옴</span></div>'
+        + '<p><b>' + rec.name + '</b>이 좋겠어요. ' + rec.reason + '</p>'
+        + '<div class="treply-actions"><button type="button" class="treply-go" data-tori-island="' + rec.key + '">' + rec.name + ' 바로 가기 →</button>'
+        + '<button type="button" class="treply-alt" data-tori-map="1">지도에서 보기</button></div>';
+      toriReplyRender(html);
+      return;
+    }
+    var nxt = toriNextThing();
+    if (nxt) {
+      html = '<p class="treply-head">아직 안 해 본 것 · ' + slot + '</p>'
+        + '<div class="treply-stats"><span class="treply-stat">네 섬 <b>4/4</b> 완주</span>'
+        + '<span class="treply-stat">이제 다른 자리로</span></div>'
+        + '<p><b>' + nxt.name + '</b> — ' + nxt.reason + '</p>'
+        + '<div class="treply-actions"><button type="button" class="treply-go" data-tori-do="' + nxt.key + '">' + nxt.name + ' 열기 →</button>'
+        + '<button type="button" class="treply-alt" data-tori-note="1">숲 노트 보기</button></div>';
+      toriReplyRender(html);
+      return;
+    }
+    html = '<p class="treply-head">오늘은 다 열어 봤어요 · ' + slot + '</p>'
+      + '<p>네 섬도, 광장의 자리도 오늘 다 해 보셨어요. 이런 날은 노트를 한 번 더 펼쳐 두는 걸 저는 좋아합니다.</p>'
+      + '<div class="treply-actions"><button type="button" class="treply-go" data-tori-note="1">나의 숲 노트 열기 →</button>'
+      + '<button type="button" class="treply-alt" data-tori-map="1">지도 보기</button></div>';
     toriReplyRender(html);
   }
   function toriMore(){
@@ -6042,13 +6404,14 @@ body.cover-open{overflow:hidden}
   }
   function toriReview(){
     var prog = toriProgress();
-    var hasAny = prog.count > 0 || ((state.morning && state.morning.entries) ? state.morning.entries.length : 0) > 0 || state.seeds > 0;
+    var pcs = recordPieces();
+    var hasAny = pcs.length > 0 || prog.count > 0 || state.seeds > 0;
     toriSetMood(hasAny ? '너그러움' : '안내자');
     toriFace(hasAny ? 'cheer' : 'note');
-    var notes = (state.morning && state.morning.entries) ? state.morning.entries.length : 0;
+    var notes = recordPieceCount();
     var badges = toriBadgeCount();
     var g = toriGoal();
-    var latest = toriLatestNote();
+    var latest = toriLatestPiece();
     var html = '<p class="treply-head">내 기록 · 토리가 본 오늘</p>'
       + '<div class="treply-stats">'
       + '<span class="treply-stat">씨앗 <b>' + state.seeds + '</b></span>'
@@ -6060,14 +6423,22 @@ body.cover-open{overflow:hidden}
     if (notes === 0) {
       said.push('기록은 아직 비어 있어요. 오늘 한 줄이면 충분해요.');
     } else if (latest && latest.text) {
-      said.push('가장 최근 기록은 <span class="kq">‘' + esc(toriSnippet(latest.text, 20)) + '’</span>. 그 문장, 나중에 한 페이지가 될지도 몰라요.');
-    } else {
-      said.push('기록 ' + notes + '조각, 하나하나 남아 있어요.');
+      said.push('가장 최근 기록은 <span class="kq">‘' + esc(toriSnippet(latest.text, 18)) + '’</span>(' + esc(latest.label) + '). 그 문장, 나중에 한 페이지가 될지도 몰라요.');
+    }
+    if (notes > 0) {
+      var kinds = [];
+      for (var pi = 0; pi < pcs.length; pi++) {
+        if (kinds.indexOf(pcs[pi].label) === -1) { kinds.push(pcs[pi].label); }
+      }
+      var show = kinds.slice(0, 4);
+      said.push('토리가 읽은 것 — ' + show.join(' · ') + (kinds.length > 4 ? ' 외 ' + (kinds.length - 4) + '가지' : '') + '.');
     }
     if (prog.count === 0) {
       said.push('섬은 아직 한 곳도 다녀오지 않았어요. 오늘 하나만 골라 보죠.');
     } else if (prog.count < 4) {
       said.push('아직 ' + prog.next + '이 기다리고 있어요.');
+    } else {
+      said.push('네 섬을 모두 다녀왔어요. 오늘의 산책은 여기서 완성됐어요.');
     }
     if (g && g.left <= 30) {
       said.push('다음 선물 ‘' + g.name + '’까지 ' + g.left + '개, 조금만 더예요.');
@@ -6077,11 +6448,13 @@ body.cover-open{overflow:hidden}
       + '<button type="button" class="treply-alt" data-tori-map="1">지도 열기</button></div>';
     toriReplyRender(html);
   }
-  function toriRecordDoor(key){
+  function toriRecordDoor(key, from){
     if (!TORI_DOOR[key]) { return; }
     var ks = toriState();
     ks.door = key;
     ks.doorAt = Date.now();
+    ks.doorFrom = from || 'island';
+    ks.doorDay = todayKey();
     ks.holdUntil = 0;
     save();
   }
@@ -6116,6 +6489,11 @@ body.cover-open{overflow:hidden}
         }
         if (t.closest && t.closest('[data-tori-more]')) {
           toriMore();
+          return;
+        }
+        var go = t.closest ? t.closest('[data-tori-do]') : null;
+        if (go) {
+          toriGo(go.getAttribute('data-tori-do'));
           return;
         }
       });
@@ -6210,6 +6588,8 @@ body.cover-open{overflow:hidden}
       openSheet('sheetNote');
     });
     $('noteCloseBtn').addEventListener('click', function(){ closeSheet($('sheetNote')); });
+    var jwn = $('journeyWinNote');
+    if (jwn) { jwn.addEventListener('click', function(){ paintNote(); openSheet('sheetNote'); }); }
     $('noteKeepBtn').addEventListener('click', keepNote);
     $('noteLessonBtn').addEventListener('click', noteToLesson);
     bindPoster();
@@ -6329,6 +6709,13 @@ body.cover-open{overflow:hidden}
         state.steps[k] = !state.steps[k];
         save();
         paintForest();
+        if (state.steps[k]) {
+          var lv = FOREST_LEVELS[forestMode()], c = 0, i;
+          for (i = 0; i < lv.keys.length; i++) { if (state.steps[lv.keys[i]]) { c++; } }
+          toast(c === 1 ? '첫 걸음이에요 · 하나만 해도 오늘은 충분해요'
+            : (c === 2 ? '두 걸음째 · 절반 넘었어요'
+            : '세 걸음 다 채웠어요 · 미션 완료를 누르면 스탬프가 찍혀요'));
+        }
       });
     }
     $('forestTimerBtn').addEventListener('click', startTimer);
