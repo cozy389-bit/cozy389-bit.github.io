@@ -1353,56 +1353,59 @@ body.cover-open{overflow:hidden}
 .tori-name span{display:inline-block;margin-left:6px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans CJK KR",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:#6E7B72;vertical-align:2px}
 .tori-mood{
   display:inline-flex;align-items:center;gap:5px;margin:8px 0 0;padding:4px 9px 4px 7px;border-radius:999px;
-  font-size:11px;font-weight:800;letter-spacing:.01em;
+  font-size:11.5px;font-weight:800;letter-spacing:.01em;
   color:var(--mood-ink,#2E5E4E);background:var(--mood-bg,#E9F1EC);border:1px solid var(--mood-line,#CFE3D6);
   transition:background .3s ease,color .3s ease,border-color .3s ease;
 }
 .tori-mood i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:toriFlicker 3.8s ease-in-out infinite}
 @keyframes toriFlicker{0%,100%{opacity:1}45%{opacity:.42}70%{opacity:.9}}
-.tori-state{margin:7px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.005em;color:#8B9179;line-height:1.4}
+.tori-state{margin:7px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.005em;color:#8B9179;line-height:1.4}
 .tori-state b{color:#2E5E4E;font-weight:800}
 .tori-state i{font-style:normal;color:#C6C1AE;margin:0 5px}
 .tori-line{
-  position:relative;z-index:1;margin:12px 0 0;font-size:14.5px;line-height:1.66;letter-spacing:-.012em;
-  color:#2B3A32;min-height:48px;
+  position:relative;z-index:1;margin:12px 0 0;font-size:15px;line-height:1.66;letter-spacing:-.012em;
+  color:#2B3A32;min-height:50px;
 }
 .tori-line em{font-style:normal;font-weight:800;color:#2E5E4E}
 .tori-line .kq{font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Batang",serif;font-weight:700;color:#23362D}
 .tori-line.is-new{animation:toriIn .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes toriIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.tori-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.tori-chips .tchip{flex:1 1 auto;justify-content:center}
+.tori-chips{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
+.tori-chips .tchip:first-child{grid-column:1 / -1}
 .tchip{
-  display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:8px 12px;border-radius:999px;
-  border:1px solid #C7D7CC;background:#fff;color:#2E5E4E;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:8px 10px;border-radius:12px;
+  border:1px solid #C7D7CC;background:#fff;color:#2E5E4E;font-size:12.8px;font-weight:800;letter-spacing:-.015em;
+  white-space:nowrap;
   transition:transform .15s ease,background .15s ease,border-color .15s ease,color .15s ease;
 }
-.tchip:hover{background:#F4FAF6}
-.tchip:active{transform:scale(.965)}
-.tchip[aria-expanded="true"]{background:#2E5E4E;border-color:#2E5E4E;color:#fff}
-.tchip .tc-ico{font-size:13px;line-height:1}
+.tori-chips .tchip:first-child{background:#F3F8F4;border-color:#BBD3C4}
+.tchip:hover{background:#EAF4EE}
+.tchip:active{transform:scale(.97)}
+.tchip[aria-expanded="true"],.tori-chips .tchip:first-child[aria-expanded="true"]{background:#2E5E4E;border-color:#2E5E4E;color:#fff}
+.tori-chips .tchip:first-child:hover{background:#E7F1EB}
+.tchip .tc-ico{font-size:13.5px;line-height:1}
 .tori-reply{position:relative;z-index:1;margin-top:10px;padding:11px 12px;border-radius:14px;background:#FFFDF8;border:1px solid #E1DAC6;animation:toriIn .3s ease both}
-.tori-reply .treply-head{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#9C977E;text-transform:uppercase}
-.tori-reply p{margin:0;font-size:13px;line-height:1.62;color:#3A4A41}
+.tori-reply .treply-head{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#8E8A72}
+.tori-reply p{margin:0;font-size:13.5px;line-height:1.64;color:#3A4A41}
 .tori-reply p b{color:#2E5E4E}
 .treply-stats{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
-.treply-stat{display:inline-flex;align-items:baseline;gap:4px;padding:5px 9px;border-radius:9px;background:#F6F3E8;border:1px solid #E7E1D1;font-size:10.5px;font-weight:700;color:#7A8272}
+.treply-stat{display:inline-flex;align-items:baseline;gap:4px;padding:5px 9px;border-radius:9px;background:#F6F3E8;border:1px solid #E7E1D1;font-size:11.5px;font-weight:700;color:#7A8272}
 .treply-stat b{font-size:13px;font-weight:800;color:#2E5E4E}
 .treply-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.treply-go,.treply-alt{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 14px;border-radius:11px;font-size:13px;font-weight:800}
+.treply-go,.treply-alt{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 14px;border-radius:11px;font-size:13.5px;font-weight:800}
 .treply-go{background:#2E5E4E;color:#fff;box-shadow:0 6px 14px rgba(46,94,78,.18)}
 .treply-alt{background:#fff;border:1px solid #D5DCCF;color:#4A5A52}
 
 /* 첫 화면 · 토리 한 줄 */
 .cover .tori-note{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:9px 0 0;border-top:1px solid var(--mg-line)}
 .cover .tori-note .kn-face{flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden;background:#F6F3EA;border:1px solid #DED5BF;box-shadow:0 2px 6px rgba(90,75,40,.14)}
-.cover .tori-note .kn-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.cover .tori-note .kn-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.85);transform-origin:50% 30%}
 .cover .tori-note .kn-txt{min-width:0;font-size:11.5px;line-height:1.5;letter-spacing:.004em;color:var(--mg-ink2)}
 .cover .tori-note .kn-txt b{display:block;margin-bottom:1px;font-size:8.5px;font-weight:700;letter-spacing:.19em;color:var(--mg-muted);text-transform:uppercase}
 
 /* 5초 체험 결과 · 토리 */
 .cq-tori{display:flex;align-items:center;gap:9px;margin:14px 2px 0;padding:11px 0 0;border-top:1px solid #EFE9DF;text-align:left}
-.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 6%;border:1px solid #E0D8C4;background:#F6F3EA}
+.cq-tori img{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 12%;transform:scale(1.85);border:1px solid #E0D8C4;background:#F6F3EA}
 .cq-tori span{font-size:12.5px;line-height:1.5;color:#4A5A52}
 .cq-tori b{color:#2E5E4E}
 
@@ -5661,7 +5664,7 @@ body.cover-open{overflow:hidden}
   };
   var TORI_COVER = {
     morning: '아침이에요. 문 하나만 열어도 오늘은 시작된 거예요.',
-    day: '낮이에요. 네 섬 중 한 곳만 다녀와도 충분해요.',
+    day: '낮이에요. 어느 문이든, 고르시는 동안 저는 여기 있을게요.',
     evening: '저녁이에요. 오늘은 잘한 일만 세고 가요.',
     night: '밤이에요. 불 끄기 전에 여기 잠깐 앉아 가요.'
   };
@@ -5864,7 +5867,7 @@ body.cover-open{overflow:hidden}
     if (g && g.left <= 40) {
       var seedIdx = new Date().getHours() % 3;
       if (seedIdx === 1) {
-        return '오늘 ' + state.seeds + '개째 모았어요. 다음 선물은 ‘<b>' + g.name + '</b>’, ' + g.left + '개 남았습니다.';
+        return '씨앗 <b>' + state.seeds + '개</b>를 모았어요. 다음 선물 ‘<b>' + g.name + '</b>’까지 ' + g.left + '개 남았습니다.';
       }
       if (seedIdx === 2) {
         return '‘<b>' + g.name + '</b>’까지 ' + g.left + '개. 서두르지 않아도 닿는 거리예요.';
@@ -5912,7 +5915,13 @@ body.cover-open{overflow:hidden}
     var line = $('toriLine');
     if (!line) { return; }
     var ks = toriState();
-    if (!force && toriOpen) { paintCoverTori(); return; }
+    paintToriState();
+    if (!force && toriOpen) {
+      if (toriOpen === 'review') { toriReview(); }
+      if (toriOpen === 'where') { toriWhere(); }
+      paintCoverTori();
+      return;
+    }
     if (!force && ks.holdUntil && Date.now() < ks.holdUntil) { paintCoverTori(); return; }
     var built = toriLineHTML();
     if (built.html === groundLine && !force) { paintCoverTori(); return; }
@@ -5924,7 +5933,6 @@ body.cover-open{overflow:hidden}
     ks.moodTag = built.mood;
     toriSetMood(built.mood);
     toriFace(toriIdleFace(), true);
-    paintToriState();
     paintCoverTori();
   }
   function paintCoverTori(){
@@ -6114,6 +6122,7 @@ body.cover-open{overflow:hidden}
   function openIslandSheet(key){
     var meta = ISLANDS[key];
     if (!meta) { return; }
+    toriRecordDoor(key);
     switchTab('map');
     openSheet(meta.sheet);
     if (key === 'forest') { paintForest(); paintTimer(); }
@@ -6301,6 +6310,7 @@ body.cover-open{overflow:hidden}
         var k = this.getAttribute('data-island');
         var meta = ISLANDS[k];
         if (!meta) { return; }
+        toriRecordDoor(k);
         openSheet(meta.sheet);
         if (k === 'forest') { paintForest(); paintTimer(); }
         if (k === 'onsen') { paintOnsen(); }
