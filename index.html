@@ -1382,7 +1382,7 @@ body.cover-open{overflow:hidden}
 .tchip:hover{background:#EAF4EE}
 .tchip:active{transform:scale(.97)}
 .tchip[aria-expanded="true"],.tori-chips .tchip:first-child[aria-expanded="true"]{background:#2E5E4E;border-color:#2E5E4E;color:#fff}
-.tori-chips .tchip:first-child:hover{background:#E7F1EB}
+.tori-chips .tchip:first-child:not([aria-expanded="true"]):hover{background:#E7F1EB}
 .tchip .tc-ico{font-size:13.5px;line-height:1}
 .tori-reply{position:relative;z-index:1;margin-top:10px;padding:11px 12px;border-radius:14px;background:#FFFDF8;border:1px solid #E1DAC6;animation:toriIn .3s ease both}
 .tori-reply .treply-head{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#8E8A72}
