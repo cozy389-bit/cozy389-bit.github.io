@@ -12,13 +12,14 @@
 </head>
 <body>
 <div id="tag"></div>
-<div id="wrap"><iframe id="f" src="index.html" width="390" height="844" title="preview"></iframe></div>
+<div id="wrap"><iframe id="f" src="index.html?b=1" width="390" height="844" title="preview"></iframe></div>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '390', 10), h = parseInt(q.get('h') || '844', 10);
   var f = document.getElementById('f');
   f.width = w; f.height = h;
+  f.src = 'index.html?b=' + Date.now();   // 캐시 우회
   document.getElementById('tag').textContent = w + '×' + h;
   window.__errs = [];
   f.addEventListener('load', function(){
