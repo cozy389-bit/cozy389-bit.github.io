@@ -6582,6 +6582,11 @@ body.cover-open{overflow:hidden}
     cheer: { src: 'assets/tori-min-cheer.jpg', alt: '반달 눈웃음으로 응원하는 초미니멀 도토리 토리' },
     note: { src: 'assets/tori-min-note.jpg', alt: '나뭇잎 곁에서 궁금한 얼굴을 하는 초미니멀 도토리 토리' }
   };
+  /* 첫 화면은 가방 멘 토리 — 방 안 초미니멀 도토리와 분리 */
+  var TORI_COVER_FACES = {
+    wave: { src: 'assets/tori-wave.jpg', alt: '가방을 메고 손을 흔들며 인사하는 도토리 숲지기 토리' },
+    tea: { src: 'assets/tori-tea.jpg', alt: '따뜻한 찻잔을 두 손에 들고 미소 짓는 도토리 숲지기 토리' }
+  };
   var TORI_MOOD_FACE = {
     '다정함': 'tea', '너그러움': 'wave', '관찰자': 'note', '솔직함': 'wave',
     '안내자': 'wave', '질문': 'note', '현실주의': 'tea', '문장 수집가': 'note',
@@ -6592,6 +6597,10 @@ body.cover-open{overflow:hidden}
     for (var k in TORI_FACES) {
       if (!Object.prototype.hasOwnProperty.call(TORI_FACES, k)) { continue; }
       var im = new Image(); im.src = TORI_FACES[k].src;
+    }
+    for (var c in TORI_COVER_FACES) {
+      if (!Object.prototype.hasOwnProperty.call(TORI_COVER_FACES, c)) { continue; }
+      var ci = new Image(); ci.src = TORI_COVER_FACES[c].src;
     }
   }
   function toriFace(kind, quiet){
@@ -6832,10 +6841,11 @@ body.cover-open{overflow:hidden}
     var hi = $('coverHello');
     if (hi) { hi.textContent = '어서 오세요, ' + displayName() + '님.'; }
     var kind = (slot === 'evening' || slot === 'night') ? 'tea' : 'wave';
+    var coverFace = TORI_COVER_FACES[kind] || TORI_COVER_FACES.wave;
     var faces = [$('coverToriFace'), $('coverToriFace2')];
     for (var i = 0; i < faces.length; i++) {
       var face = faces[i];
-      if (face && face.getAttribute('src') !== TORI_FACES[kind].src) { face.setAttribute('src', TORI_FACES[kind].src); }
+      if (face && face.getAttribute('src') !== coverFace.src) { face.setAttribute('src', coverFace.src); }
     }
   }
   function toriReplyRender(html){
