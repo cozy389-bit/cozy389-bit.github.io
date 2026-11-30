@@ -616,6 +616,47 @@ textarea:focus,input:focus,select:focus{border-color:#9CC4AE;background:#fff;out
 .post-art{margin:0 0 12px;border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#F6F1E7;max-width:200px}
 .post-art img{display:block;width:100%;height:auto}
 
+/* ── 12월 한 해 정리 카드뉴스 ─────────────── */
+.cn-open-card{background:linear-gradient(150deg,#FFFCF3,#F4F1E3);border:1px solid #E5E3D1;box-shadow:0 8px 20px rgba(92,102,66,.09)}
+.cn-open-card .note-open-ico{background:#fff;border-color:#E3E6D2}
+.cn-open-card .note-open-go{color:#8E9670}
+.cn-shelf{margin:-3px 0 12px;padding:12px 13px 10px;border-radius:16px;background:#FFFDF6;border:1px solid #ECE4D2}
+.cn-shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+.cn-shelf-head b{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#4A4436}
+.cn-shelf-head span{font-size:11.5px;font-weight:700;color:#A2977E}
+.cn-shelf-row{display:flex;gap:9px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.cn-thumb{flex:0 0 92px;display:flex;flex-direction:column;gap:5px;text-align:left;background:none;border:0;padding:0}
+.cn-thumb img,.cn-thumb-ph{display:block;width:92px;height:115px;object-fit:cover;border-radius:10px;border:1px solid #E7DCC6;background:#F4EEE1}
+.cn-thumb-ph{display:grid;place-items:center;font-size:22px}
+.cn-thumb span{font-size:11px;line-height:1.35;font-weight:700;color:#6E6450}
+.cn-library-entry{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:12px 13px;border-radius:15px;background:linear-gradient(140deg,#FFFCF2,#F5F1E2);border:1px solid #E9DFC6}
+.cn-library-entry .cn-le-txt{flex:1 1 auto;min-width:0}
+.cn-library-entry b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#3F4A3D}
+.cn-library-entry span{display:block;margin-top:2px;font-size:11.5px;line-height:1.45;font-weight:700;color:#8B866E}
+.cn-library-entry .btn{flex:none;width:auto;white-space:nowrap;padding:0 13px}
+.cn-wrap{background:#EFE6D3}
+.cn-canvas{position:absolute;left:-99999px;top:0;width:1080px;height:1350px}
+.cn-preview{display:block;width:100%;max-height:min(46vh,380px);object-fit:contain;background:#EFE6D3}
+.cn-preview[hidden]{display:none}
+.cn-save-tip{margin:0 2px 12px;font-size:12px;line-height:1.55;font-weight:700;color:#8A7B60;text-align:center}
+.cn-qhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 4px}
+.cn-qhead .k{font-size:12.5px;font-weight:800;color:#6E7B72}
+.cn-qhead .hint{font-size:11px;font-weight:700;color:#A9B2AC}
+.cn-lead{margin:0 0 8px;font-size:12px;line-height:1.5;font-weight:700;color:#8B9179}
+.cn-chips{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.cn-chip{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);min-height:44px}
+.cn-chip .n{flex:none;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#A08A62;font-variant-numeric:tabular-nums}
+.cn-chip .t{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:#3E463F}
+.cn-chip[aria-checked="true"]{background:#F1F7F2;border-color:#B4D2C1}
+.cn-chip[aria-checked="true"] .n{color:#2E5E4E}
+.cn-chip[aria-checked="true"] .t{color:#24463B}
+.cn-tools{display:flex;gap:7px;margin-top:8px}
+.cn-tools .poster-load-btn{flex:1 1 auto;margin:0}
+.cn-clear{flex:0 0 auto;min-height:46px;padding:0 14px;border-radius:13px;background:#FFFDF8;border:1.5px solid #E7DFCE;font-size:12.5px;font-weight:800;color:#8A7B60}
+.poster-photo-clear[disabled]{opacity:.45}
+.cn-go-room{width:100%;margin-top:9px;min-height:48px;border-radius:13px;background:#F3F7F1;border:1.5px solid #CFE2D3;font-size:13.5px;font-weight:800;color:#2E5E4E}
+.proof-photo.cn-photo{object-fit:contain;max-height:430px;background:#F3EEE3}
+
 /* ── overlays / sheets ───────────────────── */
 .overlay{
   position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;
@@ -1296,6 +1337,35 @@ body.cover-open{overflow:hidden}
   .cover .mg-foot{padding-top:4px}
 }
 
+/* ── 대문 · 12월 카드뉴스 권유 배너 ── */
+.cover .cover-news{
+  display:flex;align-items:center;gap:9px;width:calc(100% - 44px);margin:11px 22px 0;padding:7px 10px 7px 7px;
+  border-radius:14px;background:#FFF8E8;border:1px solid #E7D6AE;text-align:left;
+  box-shadow:0 5px 14px rgba(130,105,55,.10);transition:background .18s ease;
+}
+.cover .cover-news:active{background:#FDF1D8}
+.cover .cover-news:focus-visible{outline:2px solid var(--mg-green);outline-offset:2px}
+.cover .cover-news .cn-face{flex:none;width:36px;height:36px;border-radius:10px;overflow:hidden;background:#F5ECDA;border:1px solid #EADFCA}
+.cover .cover-news .cn-face img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.cover .cover-news .cn-txt{flex:1 1 auto;min-width:0}
+.cover .cover-news .cn-txt b{display:block;font-size:9px;font-weight:800;letter-spacing:.14em;color:#A2803F;text-transform:uppercase}
+.cover .cover-news .cn-txt span{display:block;margin-top:1px;font-size:11.5px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:#3D4438}
+.cover .cover-news .cn-go{flex:none;font-size:13px;line-height:1;color:#7A6A45}
+.cover .headline .cover-news{width:auto;margin:12px 0 0}
+@media (max-height:790px){
+  .cover .cover-news{margin-top:8px;padding:6px 9px 6px 6px}
+  .cover .cover-news .cn-face{width:32px;height:32px}
+  .cover .cover-news .cn-txt span{font-size:11px}
+}
+@media (min-width:760px){
+  .cover .cover-news{width:auto;margin:16px 0 0;padding:9px 13px 9px 9px;gap:11px}
+  .cover .headline .cover-news{margin-top:18px}
+  .cover .headline .cover-news .cn-txt b{display:none}
+  .cover .cover-news .cn-face{width:42px;height:42px;border-radius:12px}
+  .cover .cover-news .cn-txt b{font-size:10px}
+  .cover .cover-news .cn-txt span{font-size:13px;line-height:1.5}
+}
+
 /* ── 첫 5초 체험 카드 · 체험 안내 (기존 동작 유지) ── */
 .cq{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(26,38,32,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
 .cq-card{
@@ -1844,9 +1914,10 @@ body.cover-open{overflow:hidden}
   .cover .tori-hero .th-bubble .b-sub{font-size:12px;margin-top:10px;padding-top:9px}
   .cover .tori-hero .th-badge{left:0;bottom:14px;font-size:10px;padding:5px 11px}
   .cover[data-layout="v2"] .mg-body.v2{
-    grid-template-areas:"head tori" "doors tori" "skip tori";
+    grid-template-areas:"head tori" "news tori" "doors tori" "skip tori";
   }
   .cover[data-layout="v2"] .mg-body.v2 .tori-hero{grid-area:tori}
+  .cover[data-layout="v2"] .mg-body.v2 .cover-news{grid-area:news}
 }
 @media (max-width:759px) and (max-height:790px){
   /* 짧은 화면: 1안 토리 카드와 오브제 사진을 더 줄여 스크롤을 최소화 */
@@ -1878,6 +1949,30 @@ body.cover-open{overflow:hidden}
   .cover[data-layout="v1"] .headline{padding-top:12px}
   .cover[data-layout="v1"] .standfirst{font-size:11px;line-height:1.55}
   .cover[data-layout="v2"] .standfirst{font-size:11px}
+}
+
+/* 2안 모바일: 카드뉴스 권유 배너가 들어간 만큼 토리 그림과 문 사이를 조금 줄여
+   기존 문 세 개와 ‘둘러보기’ 줄이 한 화면에 남게 합니다 */
+@media (max-width:759px){
+  .cover[data-layout="v2"] .tori-hero .th-fig img{max-height:206px}
+  .cover[data-layout="v2"] .mg-body.v2 .doors{padding-top:8px}
+  .cover[data-layout="v2"] .door{padding:7px 0}
+  .cover[data-layout="v2"] .tori-hero{margin-top:6px}
+}
+
+/* 1안: 배너가 들어간 만큼 오브제 사진 높이를 줄여 스크롤을 그대로 유지 */
+@media (max-width:759px){
+  .cover[data-layout="v1"] .plate{height:clamp(120px,calc(100dvh - 740px),282px)}
+  .cover[data-layout="v1"] .cover-news{margin-top:8px;padding:6px 9px 6px 6px}
+}
+/* 짧은 폰: 2안의 토리·배너·문 간격을 한 단계 더 조여 첫 화면을 지킨다 */
+@media (max-width:759px) and (max-height:720px){
+  .cover[data-layout="v2"] .tori-hero .th-fig img{max-height:150px}
+  .cover[data-layout="v2"] .cover-news{margin-top:7px;padding:5px 8px 5px 5px;gap:7px}
+  .cover[data-layout="v2"] .cover-news .cn-face{width:28px;height:28px;border-radius:8px}
+  .cover[data-layout="v2"] .cover-news .cn-txt b{display:none}
+  .cover[data-layout="v2"] .cover-news .cn-txt span{font-size:11px}
+  .cover[data-layout="v2"] .door{padding:4px 0}
 }
 
 </style>
@@ -2071,6 +2166,18 @@ body.cover-open{overflow:hidden}
         </span>
         <span class="note-open-go" aria-hidden="true">›</span>
       </button>
+
+      <button class="note-open-card cn-open-card" id="cnOpenBtn" type="button" aria-label="12월 한 해 정리 카드뉴스 만들기">
+        <span class="note-open-ico" aria-hidden="true">🎴</span>
+        <span class="note-open-text">
+          <b>12월, 한 해 정리 카드뉴스</b>
+          <span>사진 한 장과 다섯 질문으로 나만의 카드 한 장</span>
+          <span class="seed-pill" data-seed="cardnews">🌱 모임방에 함께 남기면 +10 씨앗</span>
+        </span>
+        <span class="note-open-go" aria-hidden="true">›</span>
+      </button>
+
+      <div class="cn-shelf" id="cnShelf" hidden></div>
 
       <div class="card">
         <div class="section-head">
@@ -2613,6 +2720,13 @@ body.cover-open{overflow:hidden}
           <p id="keptQuoteText"></p>
           <span class="when" id="keptQuoteWhen">첫 화면 03번 문에서 두고 간 문장이에요 · 나의 숲 노트에도 담겨 있어요</span>
         </div>
+        <div class="cn-library-entry">
+          <div class="cn-le-txt">
+            <b>12월, 한 해 정리 카드뉴스</b>
+            <span>올해의 다섯 질문 중 하나를 골라, 사진과 내 문장으로 카드 한 장을 남겨요.</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="cnOpenFromLibrary">카드뉴스 만들기</button>
+        </div>
         <div class="flip-row" id="flipRow"></div>
         <span class="flip-hint" id="flipHint">뒷면이 보이는 세 장 중 한 장을 골라 뒤집어 보세요.</span>
         <div class="deck" id="deckCard" hidden></div>
@@ -3041,6 +3155,71 @@ body.cover-open{overflow:hidden}
     </div>
   </div>
 
+    <!-- ═══ 12월 한 해 정리 카드뉴스 ═══ -->
+  <div class="overlay" id="sheetCardNews" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cnTitle">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="cnTitle">🎴 12월, 한 해 정리 카드뉴스</h2>
+        <p>올해의 질문 하나를 고르고, 사진 한 장과 내 문장으로 카드 한 장을 만들어요.</p>
+        <button class="sheet-close" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="poster-wrap cn-wrap">
+          <canvas id="cnCanvas" class="cn-canvas" width="1080" height="1350" role="img" aria-label="만든 카드뉴스 미리보기(화면 밖)"></canvas>
+          <img class="cn-preview" id="cnPreview" alt="내가 만든 12월 한 해 정리 카드뉴스 미리보기">
+          <span class="poster-badge" id="cnBadge">예시 · 아직 비어 있어요</span>
+        </div>
+        <p class="cn-save-tip">이미지를 길게 눌러 저장하거나, 아래 <b>PNG 저장하기</b> 버튼으로 내려받으세요.</p>
+
+        <div class="cn-qhead">
+          <span class="k">올해의 질문 다섯</span>
+          <span class="hint">하나만 골라도 충분해요</span>
+        </div>
+        <p class="cn-lead" id="cnLead">남들이 모르는 일이어도 좋아요.</p>
+        <div class="cn-chips" id="cnChips" role="radiogroup" aria-label="카드뉴스 질문 고르기"></div>
+
+        <div class="field">
+          <label for="cnText">내 답 <span class="opt">(두세 줄이면 충분해요)</span></label>
+          <textarea id="cnText" rows="5" maxlength="320" placeholder="여기에 올해의 이야기를 적어 보세요."></textarea>
+          <div class="cn-tools">
+            <button class="poster-load-btn" id="cnExample" type="button">✍️ 예시 문장 채워보기</button>
+            <button class="cn-clear" id="cnClearText" type="button">지우기</button>
+          </div>
+          <p class="form-hint">줄을 바꾸면 카드에서도 그대로 나눠 써요. 줄 앞에 <b>*</b>를 붙이면 동그란 점이 됩니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="cnPhoto">배경 사진 <span class="opt">(선택)</span></label>
+          <label class="proof-pick">
+            <span class="proof-pick-label" id="cnPickLabel">📷 폰 사진첩에서 사진 고르기</span>
+            <input class="proof-file" id="cnPhoto" type="file" accept="image/*" aria-label="카드뉴스 배경으로 쓸 사진 고르기">
+          </label>
+          <div class="poster-photo-row">
+            <span class="poster-photo-state" id="cnPhotoState">지금은 숲 종이 배경이에요</span>
+            <button class="poster-photo-clear" id="cnPhotoClear" type="button">사진 빼기</button>
+          </div>
+          <p class="form-hint">사진은 이 화면 안에서만 쓰고, 서버로 보내지 않아요. 세로 사진이 가장 잘 어울려요.</p>
+        </div>
+
+        <div class="field">
+          <label for="cnRoom">함께 남길 모임방</label>
+          <select id="cnRoom"></select>
+          <p class="form-hint">‘내 방’과 이 모임방의 인증 피드에 카드와 글이 함께 남아요.</p>
+        </div>
+        <p class="poster-msg" id="cnMsg" hidden></p>
+      </div>
+      <div class="sheet-foot">
+        <p class="seed-note" style="text-align:center;margin:0 0 9px"><span class="seed-pill" data-seed="cardnews">🌱 모임방에 함께 남기면 +10 씨앗</span></p>
+        <button class="btn btn-primary" type="button" id="cnSave">📥 PNG로 저장하기</button>
+        <button class="btn btn-soft" type="button" id="cnShare" style="margin-top:9px">🌿 내 방·모임방에 함께 남기기</button>
+        <button class="cn-go-room" type="button" id="cnGoRoom" hidden>남긴 모임방에서 보기 →</button>
+      </div>
+    </div>
+  </div>
+
     <!-- ═══ 나만의 숲 한 장 만들기 ═══ -->
   <div class="overlay" id="sheetPoster" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
@@ -3225,6 +3404,11 @@ body.cover-open{overflow:hidden}
           </span>
           <span class="tv-tail" aria-hidden="true">✦</span>
         </figure>
+        <button class="cover-news" type="button" id="coverNewsBtn">
+          <span class="cn-face" aria-hidden="true"><img src="assets/tori-min-note.jpg" alt="" width="36" height="36"></span>
+          <span class="cn-txt"><b>12월 · 한 해 정리</b><span>12월 한 해 정리, 나만의 카드뉴스로 한번 만들어 보실래요?</span></span>
+          <span class="cn-go" aria-hidden="true">→</span>
+        </button>
       </section>
 
       <figure class="plate">
@@ -3291,6 +3475,12 @@ body.cover-open{overflow:hidden}
         </div>
         <span class="th-badge">가방 메고 기다리는 중</span>
       </div>
+
+      <button class="cover-news" type="button" id="coverNewsBtn2">
+        <span class="cn-face" aria-hidden="true"><img src="assets/tori-min-note.jpg" alt="" width="36" height="36"></span>
+        <span class="cn-txt"><b>12월 · 한 해 정리</b><span>12월 한 해 정리, 나만의 카드뉴스로 한번 만들어 보실래요?</span></span>
+        <span class="cn-go" aria-hidden="true">→</span>
+      </button>
 
       <nav class="doors" aria-label="오늘 마음에 맞는 문 하나를 골라 주세요">
         <p class="lbl"><span>Choose a door</span><span class="mg-seed">문 하나 지나면 씨앗 +10</span></p>
@@ -3465,7 +3655,8 @@ body.cover-open{overflow:hidden}
       bag: { days: {}, items: [] },
       letter: { pending: null, delivered: null },
       rooms: { custom: [], posts: {}, stamps: {}, meet: {}, myStamps: {}, extraComments: {}, demo: {}, artway: { weeks: {}, done: {}, paid: {}, noteSaved: false } },
-      poster: { name: '', quote: '', source: '', reason: '', caption: '', nameEdited: false, ready: false, saved: false, shared: false, rewarded: false }
+      poster: { name: '', quote: '', source: '', reason: '', caption: '', nameEdited: false, ready: false, saved: false, shared: false, rewarded: false },
+      cardnews: { q: 0, texts: {}, room: 'artway', cards: [], rewarded: false }
     };
   }
   var state = defaults();
@@ -4018,6 +4209,7 @@ body.cover-open{overflow:hidden}
     paintMorning();
     paintTones();
     paintNote();
+    paintCardNewsShelf();
     if (!animating) { displayed = state.seeds; setSeedText(state.seeds); }
     paintChest();
     paintLessonTags();
@@ -5652,6 +5844,694 @@ body.cover-open{overflow:hidden}
     });
   }
 
+  /* ── 12월 한 해 정리 카드뉴스 ─────────────── */
+  var CN_W = 1080, CN_H = 1350;
+  var CN_QUESTIONS = [
+    {
+      id: 'courage', no: '01',
+      title: '올해 내가 가장 잘한 작은 용기',
+      lead: '남들이 모르는 일이어도 좋아요. ‘작은’이 중요해요.',
+      placeholder: '예) 오래 미뤄 둔 건강검진을 예약했다. 결과보다 예약 버튼을 누른 일이 용기였다.',
+      examples: [
+        '오래 미뤄 둔 건강검진을 예약했다.\n결과보다, 예약 버튼을 누른 일이 올해의 용기였다.',
+        '30년 해 온 일을 내려놓고\n처음 배우는 교실 맨 앞자리에 앉았다.',
+        '“이번엔 내가 좋아서 하는 거예요”라고\n처음으로 말해 봤다. 작지만 오래 미룬 한마디였다.'
+      ]
+    },
+    {
+      id: 'laugh', no: '02',
+      title: '올해 나를 웃게 한 사람과 순간',
+      lead: '큰 웃음이 아니어도 괜찮아요. 피식, 하는 순간이면 충분해요.',
+      placeholder: '예) 손주가 내 손을 잡고 “할머니가 제일 웃겨요”라고 했다.',
+      examples: [
+        '손주가 내 손을 잡고 “할머니가 제일 웃겨요”라고 했다.\n그날은 하루 종일 입꼬리가 내려오지 않았다.',
+        '친구와 시장에서 국수 한 그릇을 나눠 먹으며\n40년 전 이야기로 한참 웃었다.',
+        '물을 주던 화분에서 새 잎이 하나 더 올라와 있었다.\n아무도 모르는, 나만의 웃음이었다.'
+      ]
+    },
+    {
+      id: 'letgo', no: '03',
+      title: '올해를 끝으로 이제 내려놓고 싶은 것',
+      lead: '내려놓는 건 포기가 아니라, 두 손을 비우는 일이에요.',
+      placeholder: '예) 남과 비교하는 습관. 내 속도로 걸어도 괜찮다는 걸 조금 배웠다.',
+      examples: [
+        '남과 비교하는 습관.\n올해는 내 속도로 걸어도 괜찮다는 걸 조금은 배웠다.',
+        '“내가 없으면 안 돼”라는 마음.\n자식 일도, 모임 일도 조금씩 비워 두려고 한다.',
+        '밤에 자꾸 다시 재는 하루.\n오늘 못 한 일은 내일의 내가 하면 된다.'
+      ]
+    },
+    {
+      id: 'nextyear', no: '04',
+      title: '내년 두 번째 숲에서 꼭 해보고 싶은 일',
+      lead: '크게 잡지 않아도 돼요. 봄에 할 일 하나면 충분해요.',
+      placeholder: '예) 내가 해 온 일을 10분 수업으로 나눠 보기. 3월에 첫 강의실을 예약해 보려고 한다.',
+      examples: [
+        '내가 해 온 일을 10분 수업으로 나눠 보기.\n3월, 첫 번째 강의실을 예약해 보려고 한다.',
+        '한 달에 한 번, 낯선 동네를 걸어 보기.\n사진은 잘 안 나와도 괜찮다.',
+        '함께 배우는 사람 다섯을 만나\n이야기를 듣고 적어 두는 모임을 열어 보기.'
+      ]
+    },
+    {
+      id: 'oneword', no: '05',
+      title: '지금의 나에게 건네는 한 문장',
+      lead: '올해를 살아낸 나에게, 딱 한 줄이면 됩니다.',
+      placeholder: '예) 늦은 게 아니라, 다른 계절에 심는 중이다.',
+      examples: [
+        '늦은 게 아니라, 다른 계절에 심는 중이다.',
+        '예순은 끝이 아니라, 두 번째 숲의 첫 봄이다.',
+        '잘 버텼다. 다음은 조금 더 가볍게 가자.'
+      ]
+    }
+  ];
+  var cardPhoto = null;
+  var cnPreviewTimer = null;
+  var cnMsgTimer = null;
+  var cnExampleIdx = {};
+
+  function cardnewsState(){
+    if (!state.cardnews || typeof state.cardnews !== 'object' || Array.isArray(state.cardnews)) {
+      state.cardnews = { q: 0, texts: {}, room: 'artway', cards: [], rewarded: false };
+    }
+    var c = state.cardnews;
+    if (typeof c.q !== 'number' || c.q < 0 || c.q >= CN_QUESTIONS.length) { c.q = 0; }
+    if (!c.texts || typeof c.texts !== 'object' || Array.isArray(c.texts)) { c.texts = {}; }
+    if (!Array.isArray(c.cards)) { c.cards = []; }
+    if (typeof c.room !== 'string' || !c.room) { c.room = 'artway'; }
+    if (typeof c.rewarded !== 'boolean') { c.rewarded = false; }
+    return c;
+  }
+  function cnFont(weight, size, serif){
+    return weight + ' ' + size + 'px ' + (serif ? POSTER_SERIF : POSTER_SANS);
+  }
+  /* 줄바꾸기·불릿(*)을 살려 문장을 감아요. 넘치면 잘린 곳에 …를 붙이고 truncated를 알려요. */
+  function cnLines(ctx, text, maxW, maxLines){
+    var out = [];
+    var paras = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+    for (var i = 0; i < paras.length; i++) {
+      var raw = paras[i].replace(/\s+$/, '');
+      if (!raw) { out.push({ t: '', p: false }); continue; }
+      var m = raw.match(/^\s*([*·•\-])\s*(.+)$/);
+      var bullet = !!m;
+      var body = bullet ? m[2] : raw.replace(/^\s+/, '');
+      var avail = maxW - (bullet ? 38 : 0);
+      var cur = '';
+      for (var c = 0; c < body.length; c++) {
+        var ch = body.charAt(c);
+        var next = cur + ch;
+        if (cur && ctx.measureText(next).width > avail) {
+          var sp = cur.lastIndexOf(' ');
+          if (sp > 0 && ch !== ' ') {
+            out.push({ t: cur.slice(0, sp), p: bullet });
+            cur = cur.slice(sp + 1) + ch;
+          } else {
+            out.push({ t: cur, p: bullet });
+            cur = ch;
+          }
+        } else {
+          cur = next;
+        }
+      }
+      out.push({ t: cur, p: bullet });
+    }
+    while (out.length && !out[out.length - 1].t) { out.pop(); }
+    var truncated = false;
+    if (maxLines && out.length > maxLines) {
+      truncated = true;
+      out = out.slice(0, maxLines);
+      var last = out[maxLines - 1];
+      while (last.t.length > 1 && ctx.measureText(last.t + '…').width > (maxW - (last.p ? 38 : 0))) { last.t = last.t.slice(0, -1); }
+      last.t = last.t.replace(/\s+$/, '') + '…';
+    }
+    return { lines: out, truncated: truncated };
+  }
+  function cnDrawCover(ctx, img, x, y, w, h){
+    if (!img || !img.width || !img.height) { return; }
+    var ir = img.width / img.height, br = w / h;
+    var sx, sy, sw, sh;
+    if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+    else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+  /* 사진이 없을 때: 아침 볕이 드는 숲 종이 배경 */
+  function cnDrawFallback(ctx, W, H){
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#FDF9EE');
+    g.addColorStop(0.42, '#F8F0DD');
+    g.addColorStop(0.72, '#EFE3C8');
+    g.addColorStop(1, '#E4D7B9');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    var sg = ctx.createRadialGradient(W * 0.74, H * 0.16, 10, W * 0.74, H * 0.16, W * 0.52);
+    sg.addColorStop(0, 'rgba(250,226,178,.72)');
+    sg.addColorStop(0.55, 'rgba(250,226,178,.28)');
+    sg.addColorStop(1, 'rgba(250,226,178,0)');
+    ctx.fillStyle = sg;
+    ctx.beginPath(); ctx.arc(W * 0.74, H * 0.16, W * 0.52, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(163,180,150,.32)';
+    ctx.beginPath(); ctx.ellipse(W * 0.2, H * 0.66, W * 0.75, H * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(140,162,128,.34)';
+    ctx.beginPath(); ctx.ellipse(W * 0.88, H * 0.69, W * 0.62, H * 0.12, 0, 0, Math.PI * 2); ctx.fill();
+
+    var tree = function(x, base, s, a){
+      ctx.fillStyle = 'rgba(86,110,84,' + a + ')';
+      ctx.fillRect(x - 3 * s, base - 120 * s, 6 * s, 120 * s);
+      ctx.beginPath(); ctx.ellipse(x, base - 140 * s, 34 * s, 46 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x - 24 * s, base - 112 * s, 24 * s, 30 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 24 * s, base - 118 * s, 26 * s, 32 * s, 0, 0, Math.PI * 2); ctx.fill();
+    };
+    tree(W * 0.08, H * 0.7, 1.15, 0.44);
+    tree(W * 0.19, H * 0.72, 0.8, 0.36);
+    tree(W * 0.3, H * 0.705, 0.95, 0.32);
+    tree(W * 0.7, H * 0.715, 0.85, 0.34);
+    tree(W * 0.82, H * 0.7, 1.05, 0.4);
+    tree(W * 0.93, H * 0.725, 0.75, 0.3);
+
+    ctx.fillStyle = 'rgba(206,194,163,.62)';
+    ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.88, W * 0.85, H * 0.1, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,252,238,.42)';
+    for (var d = 0; d < 22; d++) {
+      var dx = (d * 233) % W;
+      var dy = H * 0.18 + ((d * 127) % Math.round(H * 0.55));
+      ctx.beginPath(); ctx.arc(dx, dy, 2.2 + (d % 3), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function drawCardNews(){
+    var cv = $('cnCanvas');
+    if (!cv || !cv.getContext) { return; }
+    var ctx = cv.getContext('2d');
+    var W = CN_W, H = CN_H;
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q] || CN_QUESTIONS[0];
+    var text = String(c.texts[q.id] || '').replace(/^\s+/, '').replace(/\s+$/, '');
+    var hasPhoto = !!(cardPhoto && cardPhoto.width);
+    var ink = hasPhoto ? '#FBF7EC' : '#2C3A30';
+    var lineCol = hasPhoto ? 'rgba(255,255,255,.26)' : 'rgba(96,84,56,.26)';
+    var footCol = hasPhoto ? 'rgba(255,252,244,.84)' : 'rgba(58,68,52,.8)';
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    if (hasPhoto) {
+      cnDrawCover(ctx, cardPhoto, 0, 0, W, H);
+      var g = ctx.createLinearGradient(0, Math.round(H * 0.2), 0, H);
+      g.addColorStop(0, 'rgba(14,22,18,0)');
+      g.addColorStop(0.42, 'rgba(14,22,18,.30)');
+      g.addColorStop(0.72, 'rgba(12,19,16,.62)');
+      g.addColorStop(1, 'rgba(9,15,12,.88)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      cnDrawFallback(ctx, W, H);
+    }
+
+    /* 위쪽 작은 브랜드 */
+    var nm = displayName();
+    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.88)' : 'rgba(44,58,46,.86)';
+    ctx.font = cnFont(700, 25, true);
+    ctx.fillText('두 번째 숲', 72, 104);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.6)' : 'rgba(56,70,54,.6)';
+    ctx.font = cnFont(600, 21, false);
+    ctx.fillText(nm && nm !== '탐험가' ? nm + '의 2026' : '2026 한 해 정리', W - 72, 104);
+    ctx.textAlign = 'left';
+
+    var padL = 76, maxW = W - padL * 2;
+    var bottom = H - 138;
+
+    /* 종이 배경일 때 위쪽에 한 줄 — 빈 허전함을 덜고 카드에 결을 준다 */
+    if (!hasPhoto) {
+      ctx.strokeStyle = 'rgba(122,104,68,.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(padL, H * 0.315); ctx.lineTo(padL + 64, H * 0.315); ctx.stroke();
+      ctx.fillStyle = 'rgba(64,78,60,.62)';
+      ctx.font = cnFont(500, 33, true);
+      ctx.fillText('올해의 마지막 달에', padL, H * 0.315 + 62);
+      ctx.fillText('천천히 나를 돌아보는 시간', padL, H * 0.315 + 110);
+    }
+    var sizes = [
+      { body: 40, lh: 60, max: 9 },
+      { body: 36, lh: 54, max: 10 },
+      { body: 32, lh: 48, max: 11 }
+    ];
+    var plan = null;
+    for (var s = 0; s < sizes.length; s++) {
+      var sz = sizes[s];
+      ctx.font = cnFont(400, sz.body, false);
+      var got = text ? cnLines(ctx, text, maxW, sz.max) : { lines: [], truncated: false };
+      if (!got.truncated || s === sizes.length - 1) { plan = { body: sz.body, lh: sz.lh, lines: got.lines }; break; }
+    }
+    if (!plan) { plan = { body: 32, lh: 48, lines: [] }; }
+
+    var titleText = q.no + '. ' + q.title;
+    var boxPadX = 26, boxPadY = 20, titleSize = 42, titleLh = 56;
+    ctx.font = cnFont(700, titleSize, false);
+    var tObj = cnLines(ctx, titleText, maxW - 80, 2);
+    var tw = 0;
+    for (var tl = 0; tl < tObj.lines.length; tl++) { tw = Math.max(tw, ctx.measureText(tObj.lines[tl].t).width); }
+    var boxW = Math.min(maxW, Math.round(tw) + boxPadX * 2 + 4);
+    var boxH = boxPadY * 2 + tObj.lines.length * titleLh - (titleLh - titleSize);
+
+    var bodyH = plan.lines.length * plan.lh;
+    var gap = text ? 30 : 0;
+    var boxTop = bottom - bodyH - gap - boxH;
+    var bodyTop = boxTop + boxH + gap;
+
+    /* 본문 */
+    ctx.textBaseline = 'top';
+    if (text) {
+      ctx.save();
+      if (hasPhoto) {
+        ctx.shadowColor = 'rgba(0,0,0,.45)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 2;
+      }
+      ctx.fillStyle = ink;
+      ctx.font = cnFont(400, plan.body, false);
+      for (var ln = 0; ln < plan.lines.length; ln++) {
+        var line = plan.lines[ln];
+        var ly = bodyTop + ln * plan.lh;
+        if (line.p) {
+          ctx.fillText('•', padL + 2, ly);
+          ctx.fillText(line.t, padL + 38, ly);
+        } else {
+          ctx.fillText(line.t, padL, ly);
+        }
+      }
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.fillStyle = hasPhoto ? 'rgba(251,247,236,.66)' : 'rgba(62,78,60,.55)';
+      ctx.font = cnFont(400, 36, false);
+      ctx.fillText('여기에 내 문장이 놓여요', padL, bottom - 48);
+      ctx.strokeStyle = hasPhoto ? 'rgba(251,247,236,.3)' : 'rgba(90,104,82,.28)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([10, 12]);
+      ctx.beginPath(); ctx.moveTo(padL, bottom - 96); ctx.lineTo(W - padL, bottom - 96); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    /* 흰 제목 박스 */
+    if (!hasPhoto) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(120,100,64,.18)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 4;
+      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fill();
+      ctx.restore();
+      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
+      ctx.strokeStyle = 'rgba(120,100,60,.16)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    } else {
+      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fill();
+    }
+    ctx.fillStyle = '#1F241F';
+    ctx.font = cnFont(700, titleSize, false);
+    for (var ti = 0; ti < tObj.lines.length; ti++) {
+      ctx.fillText(tObj.lines[ti].t, padL + boxPadX, boxTop + boxPadY + ti * titleLh);
+    }
+    ctx.textBaseline = 'alphabetic';
+
+    /* 아래 작은 출처 */
+    ctx.strokeStyle = lineCol;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(padL, H - 112); ctx.lineTo(W - padL, H - 112); ctx.stroke();
+    ctx.fillStyle = footCol;
+    ctx.font = cnFont(600, 24, false);
+    ctx.fillText('두 번째 숲 · 2026 한 해 정리', padL, H - 66);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.46)' : 'rgba(58,68,52,.42)';
+    ctx.font = cnFont(600, 18, false);
+    ctx.fillText('SECOND FOREST', W - padL, H - 66);
+    ctx.textAlign = 'left';
+    ctx.restore();
+  }
+  function updateCardNewsPreview(){
+    var cv = $('cnCanvas'), img = $('cnPreview');
+    if (!cv || !img) { return; }
+    var url = '';
+    try { url = cv.toDataURL('image/jpeg', 0.9); } catch (e) { url = ''; }
+    if (url) { img.src = url; img.hidden = false; }
+  }
+  function cnMsg(text){
+    var el = $('cnMsg');
+    if (!el) { return; }
+    if (cnMsgTimer) { window.clearTimeout(cnMsgTimer); cnMsgTimer = null; }
+    if (!text) { el.hidden = true; return; }
+    el.textContent = text;
+    el.hidden = false;
+    cnMsgTimer = window.setTimeout(function(){ el.hidden = true; }, 6000);
+  }
+  function paintCardNewsBadge(){
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q];
+    var t = String(c.texts[q.id] || '').trim();
+    var badge = $('cnBadge');
+    if (badge) { badge.textContent = t ? '작성 중 · 마음에 들면 남겨 보세요' : '예시 · 아직 비어 있어요'; }
+    var st = $('cnPhotoState');
+    if (st) { st.textContent = cardPhoto ? '내 사진이 배경에 놓여 있어요' : '지금은 숲 종이 배경이에요'; }
+    var clear = $('cnPhotoClear');
+    if (clear) { clear.disabled = !cardPhoto; }
+    paintSeedHints();
+  }
+  function paintCardNewsChips(){
+    var box = $('cnChips');
+    if (!box) { return; }
+    var c = cardnewsState();
+    var html = '';
+    for (var i = 0; i < CN_QUESTIONS.length; i++) {
+      var q = CN_QUESTIONS[i];
+      html += '<button class="cn-chip" type="button" role="radio" aria-checked="' + (i === c.q ? 'true' : 'false') + '" data-cn-q="' + i + '">' +
+        '<span class="n">' + q.no + '</span><span class="t">' + esc(q.title) + '</span></button>';
+    }
+    box.innerHTML = html;
+    var lead = $('cnLead');
+    if (lead) { lead.textContent = CN_QUESTIONS[c.q].lead; }
+    var ta = $('cnText');
+    if (ta) { ta.placeholder = CN_QUESTIONS[c.q].placeholder; }
+  }
+  function paintCardNewsRooms(){
+    var sel = $('cnRoom');
+    if (!sel) { return; }
+    var c = cardnewsState();
+    var list = allRooms();
+    var html = '', ok = false;
+    for (var i = 0; i < list.length; i++) {
+      html += '<option value="' + esc(list[i].id) + '">' + esc(list[i].name) + '</option>';
+      if (list[i].id === c.room) { ok = true; }
+    }
+    if (!ok) { c.room = list.length ? list[0].id : ''; }
+    sel.innerHTML = html;
+    sel.value = c.room;
+  }
+  function paintCardNewsShelf(){
+    var box = $('cnShelf');
+    if (!box) { return; }
+    var c = cardnewsState();
+    if (!c.cards.length) { box.hidden = true; box.innerHTML = ''; return; }
+    var h = '<div class="cn-shelf-head"><b>내가 남긴 카드뉴스</b><span>' + c.cards.length + '장</span></div><div class="cn-shelf-row">';
+    for (var i = 0; i < c.cards.length; i++) {
+      var it = c.cards[i];
+      h += '<button type="button" class="cn-thumb" data-cn-card="' + esc(it.id) + '" aria-label="' + esc(it.no + '. ' + it.title) + ' 카드뉴스 열기">' +
+        (it.thumb ? '<img src="' + it.thumb + '" alt="">' : '<span class="cn-thumb-ph">🎴</span>') +
+        '<span>' + esc(it.no) + '. ' + esc(shorten(it.title, 12)) + '</span></button>';
+    }
+    box.innerHTML = h + '</div>';
+    box.hidden = false;
+  }
+  function cnSaveDraft(){
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q];
+    var ta = $('cnText');
+    c.texts[q.id] = ta ? ta.value : '';
+    save();
+  }
+  function cnRefresh(){
+    cnSaveDraft();
+    if (cnPreviewTimer) { window.clearTimeout(cnPreviewTimer); }
+    cnPreviewTimer = window.setTimeout(function(){
+      cnPreviewTimer = null;
+      drawCardNews();
+      updateCardNewsPreview();
+      paintCardNewsBadge();
+    }, 220);
+  }
+  function selectCardNewsQ(i){
+    var c = cardnewsState();
+    if (i < 0 || i >= CN_QUESTIONS.length || i === c.q) { return; }
+    cnSaveDraft();
+    c.q = i;
+    save();
+    var ta = $('cnText');
+    if (ta) { ta.value = c.texts[CN_QUESTIONS[i].id] || ''; }
+    paintCardNewsChips();
+    drawCardNews();
+    updateCardNewsPreview();
+    paintCardNewsBadge();
+  }
+  function cnFillExample(){
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q];
+    var idx = cnExampleIdx[q.id] || 0;
+    var ex = q.examples[idx % q.examples.length];
+    cnExampleIdx[q.id] = idx + 1;
+    var ta = $('cnText');
+    if (ta) { ta.value = ex; }
+    cnRefresh();
+    cnMsg('예시를 담았어요. 내 이야기로 고쳐 쓰면 그게 진짜 카드가 돼요.');
+  }
+  function cnPickPhoto(){
+    var input = $('cnPhoto');
+    var f = input && input.files && input.files[0];
+    if (!f) { return; }
+    if (!/^image\//.test(f.type || '')) { cnMsg('사진 파일(jpg·png 등)만 넣을 수 있어요.'); return; }
+    if (f.size > 16 * 1024 * 1024) { cnMsg('16MB 이하 사진을 골라 주세요.'); return; }
+    cnMsg('사진을 배경으로 놓는 중…');
+    var reader = new FileReader();
+    reader.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        cardPhoto = im;
+        paintCardNewsBadge();
+        drawCardNews();
+        updateCardNewsPreview();
+        var lab = $('cnPickLabel');
+        if (lab) { lab.textContent = '✓ 사진을 골랐어요 · 눌러서 바꾸기'; }
+        cnMsg('사진을 배경으로 놓았어요. 위아래는 잘려도 가운데가 가장 잘 보여요.');
+      };
+      im.onerror = function(){ cnMsg('이 사진은 열 수 없어요. 다른 사진으로 해 보세요.'); };
+      im.src = reader.result;
+    };
+    reader.onerror = function(){ cnMsg('사진을 읽지 못했어요. 다시 골라 주세요.'); };
+    reader.readAsDataURL(f);
+  }
+  function cnFileName(){
+    var d = new Date();
+    var mm = d.getMonth() + 1, dd = d.getDate();
+    return '두-번째-숲-한해정리-' + d.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd) + '.png';
+  }
+  function saveCardNewsImage(){
+    var cv = $('cnCanvas');
+    if (!cv) { return; }
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q];
+    var ta = $('cnText');
+    if (!String((ta && ta.value) || (c.texts[q.id] || '')).trim()) {
+      cnMsg('먼저 오늘의 답을 한두 줄 적어 주세요. 그 문장이 카드의 얼굴이 돼요.');
+      if (ta) { ta.focus(); }
+      return;
+    }
+    cnSaveDraft();
+    drawCardNews();
+    var url = '';
+    try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+    if (!url) { cnMsg('이 브라우저에서는 이미지로 담을 수 없어요. 화면을 캡처해 주세요.'); return; }
+    posterTriggerDownload(url, cnFileName(), false);
+    cnMsg('PNG로 저장했어요 · 사진첩이나 다운로드 폴더를 확인해 보세요. 아이폰은 미리보기 이미지를 길게 눌러 ‘사진에 저장’을 골라도 돼요.');
+  }
+  function cnMakeThumb(cv){
+    try {
+      var t = document.createElement('canvas');
+      t.width = 300;
+      t.height = Math.round(300 * CN_H / CN_W);
+      var c = t.getContext('2d');
+      c.fillStyle = '#1E2A22';
+      c.fillRect(0, 0, t.width, t.height);
+      c.drawImage(cv, 0, 0, t.width, t.height);
+      return t.toDataURL('image/jpeg', 0.72);
+    } catch (e) { return ''; }
+  }
+  function cnStorePhoto(key, cv){
+    try {
+      var t = document.createElement('canvas');
+      t.width = 720;
+      t.height = Math.round(720 * CN_H / CN_W);
+      t.getContext('2d').drawImage(cv, 0, 0, t.width, t.height);
+      if (t.toBlob) { t.toBlob(function(blob){ if (blob) { idbPut(key, blob); } }, 'image/jpeg', 0.86); }
+    } catch (e) { /* 사진을 못 담아도 글 기록은 남아요 */ }
+  }
+  function cnGoRoom(){
+    var c = cardnewsState();
+    /* 서재 등 다른 시트 위에 열렸을 수 있어 함께 닫고 모임방으로 가요 */
+    var ovs = document.querySelectorAll('.overlay');
+    for (var i = 0; i < ovs.length; i++) {
+      if (ovs[i].hidden) { continue; }
+      if (ovs[i].id === 'sheetCardNews') { closeSheet(ovs[i]); }
+      else { ovs[i].hidden = true; }
+    }
+    openSheetEl = null;
+    switchTab('plaza');
+    setPlazaTab('rooms');
+    openRoom(c.room);
+    $('screens').scrollTop = 0;
+  }
+  function shareCardNews(ev){
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q];
+    var ta = $('cnText');
+    var text = String(ta ? ta.value : '').trim();
+    if (!text) {
+      cnMsg('한두 줄만 적어 주세요. 그 문장이 카드가 돼요.');
+      if (ta) { ta.focus(); }
+      return;
+    }
+    c.texts[q.id] = text;
+    drawCardNews();
+    var cv = $('cnCanvas');
+    var id = 'cn' + Date.now();
+    var photoKey = '';
+    if (cardPhoto && cv) { photoKey = 'cn:' + id; cnStorePhoto(photoKey, cv); }
+    var item = { id: id, q: c.q, no: q.no, title: q.title, text: text, at: stampNow(), thumb: cv ? cnMakeThumb(cv) : '', photoKey: photoKey, room: c.room };
+    c.cards.unshift(item);
+    while (c.cards.length > 8) { c.cards.pop(); }
+
+    var room = roomById(c.room) || allRooms()[0];
+    var first = !c.rewarded;
+    if (room) {
+      var post = {
+        id: 'p' + Date.now(), mine: true, who: displayName(), at: stampNow(),
+        text: q.no + '. ' + q.title + '\n' + shorten(text.replace(/\s*\n+\s*/g, ' '), 92),
+        stamps: { cheer: 0, warm: 0, coffee: 0 }, comments: [], emo: '🎴', cardnews: true
+      };
+      if (photoKey) { post.photo = photoKey; }
+      roomPosts(room.id).unshift(post);
+    }
+    if (first) { c.rewarded = true; }
+    save();
+    paintCardNewsShelf();
+    paintCardNewsBadge();
+    paintRooms();
+    var go = $('cnGoRoom');
+    if (go && room) {
+      go.hidden = false;
+      go.textContent = '남긴 ‘' + room.name + '’ 방에서 보기 →';
+    }
+    if (first) { addSeeds(10, ev); }
+    cnMsg('내 방과 ‘' + (room ? room.name : '모임방') + '’ 인증 피드에 카드와 글을 남겼어요' + (first ? ' · +10 씨앗' : '') + '. 아래 버튼으로 바로 볼 수 있어요.');
+    toriFaceAndMood('cheer');
+  }
+  function openCardNews(opts){
+    var c = cardnewsState();
+    cardPhoto = null;
+    if (opts && typeof opts.q === 'number' && opts.q >= 0 && opts.q < CN_QUESTIONS.length) { c.q = opts.q; }
+    if (opts && opts.card) {
+      c.q = (typeof opts.card.q === 'number' && opts.card.q >= 0 && opts.card.q < CN_QUESTIONS.length) ? opts.card.q : 0;
+      c.texts[CN_QUESTIONS[c.q].id] = opts.card.text || '';
+      if (opts.card.room) { c.room = opts.card.room; }
+    }
+    paintCardNewsChips();
+    paintCardNewsRooms();
+    var ta = $('cnText');
+    if (ta) { ta.value = c.texts[CN_QUESTIONS[c.q].id] || ''; }
+    var ph = $('cnPhoto');
+    if (ph) { ph.value = ''; }
+    var pick = $('cnPickLabel');
+    if (pick) { pick.textContent = '📷 폰 사진첩에서 사진 고르기'; }
+    cnMsg('');
+    var go = $('cnGoRoom');
+    if (go) { go.hidden = true; }
+    paintCardNewsBadge();
+    drawCardNews();
+    updateCardNewsPreview();
+    openSheet('sheetCardNews');
+    if (opts && opts.card && opts.card.photoKey) {
+      idbGet(opts.card.photoKey, function(blob){
+        if (!blob) { return; }
+        var url = '';
+        try { url = URL.createObjectURL(blob); } catch (e) { return; }
+        var im = new Image();
+        im.onload = function(){
+          cardPhoto = im;
+          paintCardNewsBadge();
+          drawCardNews();
+          updateCardNewsPreview();
+        };
+        im.src = url;
+      });
+    }
+  }
+  function cnFromCover(){
+    hideCover(true);
+    switchTab('home');
+    $('screens').scrollTop = 0;
+    openCardNews();
+    toast('12월 한 해 정리, 카드뉴스 만들기를 열었어요');
+  }
+  function bindCardNews(){
+    var ids = ['cnOpenBtn', 'cnOpenFromLibrary'];
+    for (var i = 0; i < ids.length; i++) {
+      (function(id){
+        var el = $(id);
+        if (el) { el.addEventListener('click', function(){ openCardNews(); }); }
+      })(ids[i]);
+    }
+    var cids = ['coverNewsBtn', 'coverNewsBtn2'];
+    for (var j = 0; j < cids.length; j++) {
+      (function(id){
+        var el = $(id);
+        if (el) { el.addEventListener('click', cnFromCover); }
+      })(cids[j]);
+    }
+    var ta = $('cnText');
+    if (ta) { ta.addEventListener('input', cnRefresh); }
+    var ex = $('cnExample');
+    if (ex) { ex.addEventListener('click', cnFillExample); }
+    var cl = $('cnClearText');
+    if (cl) { cl.addEventListener('click', function(){
+      var t = $('cnText');
+      if (t) { t.value = ''; t.focus(); }
+      cnRefresh();
+    }); }
+    var ph = $('cnPhoto');
+    if (ph) { ph.addEventListener('change', cnPickPhoto); }
+    var pc = $('cnPhotoClear');
+    if (pc) { pc.addEventListener('click', function(){
+      cardPhoto = null;
+      var p = $('cnPhoto');
+      if (p) { p.value = ''; }
+      var lab = $('cnPickLabel');
+      if (lab) { lab.textContent = '📷 폰 사진첩에서 사진 고르기'; }
+      paintCardNewsBadge();
+      drawCardNews();
+      updateCardNewsPreview();
+      cnMsg('사진을 빼고 숲 종이 배경으로 돌아왔어요.');
+    }); }
+    var rs = $('cnRoom');
+    if (rs) { rs.addEventListener('change', function(){
+      cardnewsState().room = this.value;
+      save();
+    }); }
+    var sv = $('cnSave');
+    if (sv) { sv.addEventListener('click', saveCardNewsImage); }
+    var sh = $('cnShare');
+    if (sh) { sh.addEventListener('click', shareCardNews); }
+    var gr = $('cnGoRoom');
+    if (gr) { gr.addEventListener('click', cnGoRoom); }
+    document.addEventListener('click', function(e){
+      if (!e.target || !e.target.closest) { return; }
+      var chip = e.target.closest('[data-cn-q]');
+      if (chip) { selectCardNewsQ(parseInt(chip.getAttribute('data-cn-q'), 10) || 0); return; }
+      var th = e.target.closest('[data-cn-card]');
+      if (th) {
+        var c = cardnewsState();
+        var cid = th.getAttribute('data-cn-card');
+        for (var k = 0; k < c.cards.length; k++) {
+          if (c.cards[k].id === cid) { openCardNews({ card: c.cards[k] }); return; }
+        }
+      }
+    });
+  }
+
   /* ── 시트 열고 닫기 ─────────────────── */
   var openSheetEl = null;
   var lastFocus = null;
@@ -5669,6 +6549,7 @@ body.cover-open{overflow:hidden}
     else if (id === 'sheetBag') { toriFaceAndMood('cheer'); }
     else if (id === 'sheetLetter') { toriFaceAndMood('write'); }
     else if (id === 'sheetSalon') { toriFaceAndMood('hug'); }
+    else if (id === 'sheetCardNews') { toriFaceAndMood('note'); }
     var o = $(id);
     o.hidden = false;
     openSheetEl = o;
@@ -5777,6 +6658,9 @@ body.cover-open{overflow:hidden}
     },
     poster: function(){
       return (state.poster && state.poster.rewarded) ? ['✓ +10 씨앗 받음', true] : ['🌱 첫 저장·나눔 +10 씨앗', false];
+    },
+    cardnews: function(){
+      return (state.cardnews && state.cardnews.rewarded) ? ['✓ +10 씨앗 받음', true] : ['🌱 모임방에 함께 남기면 +10 씨앗', false];
     },
     forest: function(){ return islandSeedHint('forest', 15); },
     onsen: function(){ return islandSeedHint('onsen', 15); },
@@ -7024,6 +7908,7 @@ body.cover-open{overflow:hidden}
       { key: 'card', name: '경험 카드', reason: '남에게 10분 가르칠 수 있는 것, 한 줄이면 충분해요.', done: function(){ return !!(state.myCards && state.myCards.length); } },
       { key: 'pumasi', name: '품앗이 교환소', reason: '김장김치와 병원 동행 3시간처럼, 시간과 손길을 바꿔 보세요.', done: function(){ return !!(state.pumasi && state.pumasi.mine && state.pumasi.mine.length); } },
       { key: 'poster', name: '나만의 숲 한 장', reason: '좋아하는 글귀와 사진으로 오늘의 포스터 한 장을 만들어요.', done: function(){ return !!(state.poster && state.poster.saved); } },
+      { key: 'cardnews', name: '12월 한 해 정리 카드뉴스', reason: '다섯 질문 중 하나만 골라 올해를 카드 한 장으로 남겨 볼까요.', done: function(){ return !!(state.cardnews && state.cardnews.cards && state.cardnews.cards.length); } },
       { key: 'guild', name: '재능의 공방 · 길드장 신청', reason: '내 경험이 10분 수업이 되는 첫 칸이에요.', done: function(){ return !!(state.guild && state.guild.apply && state.guild.apply.saved); } }
     ];
     for (var i = 0; i < todo.length; i++) { if (!todo[i].done()) { return todo[i]; } }
@@ -7056,6 +7941,7 @@ body.cover-open{overflow:hidden}
     if (key === 'chest') { openChestSheet(); return; }
     if (key === 'lecture') { paintLessonSheet(true); return; }
     if (key === 'poster') { openPoster(); return; }
+    if (key === 'cardnews') { openCardNews(); return; }
     if (key === 'note') { paintNote(); openSheet('sheetNote'); return; }
     if (key === 'guild') {
       openSheet('sheetAtelier');
@@ -7313,6 +8199,7 @@ body.cover-open{overflow:hidden}
     $('noteKeepBtn').addEventListener('click', keepNote);
     $('noteLessonBtn').addEventListener('click', noteToLesson);
     bindPoster();
+    bindCardNews();
     $('drawerToggle').addEventListener('click', function(){
       var list = $('drawerList');
       var willOpen = list.hidden;
@@ -8569,7 +9456,7 @@ body.cover-open{overflow:hidden}
       '<div class="proof-head"><span class="proof-ava' + (post.mine ? '' : ' sample') + '">' + esc(String(post.mine ? '나' : (post.who || '이웃')).charAt(0)) + '</span>' +
       '<b>' + esc(post.mine ? displayName() + ' 님' : (post.who || '이웃') + ' 님') + '</b><time>' + esc(post.at || '') + '</time></div>';
     if (post.photo) {
-      h += '<img class="proof-photo" data-photo="' + esc(post.photo) + '" alt="인증 사진">';
+      h += '<img class="proof-photo' + (post.cardnews ? ' cn-photo' : '') + '" data-photo="' + esc(post.photo) + '" alt="인증 사진">';
     } else {
       h += '<div class="proof-fallback" aria-hidden="true"><span>' + (post.emo || '🌿') + '</span><em>사진 없이 남긴 인증</em></div>';
     }
