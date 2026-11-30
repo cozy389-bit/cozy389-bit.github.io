@@ -642,7 +642,12 @@ textarea:focus,input:focus,select:focus{border-color:#9CC4AE;background:#fff;out
 .cn-qhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 0 4px}
 .cn-qhead .k{font-size:12.5px;font-weight:800;color:#6E7B72}
 .cn-qhead .hint{font-size:11px;font-weight:700;color:#A9B2AC}
-.cn-lead{margin:0 0 8px;font-size:12px;line-height:1.5;font-weight:700;color:#8B9179}
+.cn-brief{margin:0 0 14px;padding:13px 15px 12px;border-radius:15px;background:#FFFDF7;border:1.5px solid #E7DFCE}
+.cn-brief-sub{margin:0 0 10px;font-size:12.5px;line-height:1.5;font-weight:800;letter-spacing:-.01em;color:#4F6352}
+.cn-brief-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.cn-brief-list li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.45;font-weight:700;letter-spacing:-.01em;color:#3A423C}
+.cn-brief-list li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#9CBE9B}
+.cn-brief-note{margin:11px 0 0;font-size:11.5px;line-height:1.5;font-weight:700;color:#A2977E}
 .cn-chips{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
 .cn-chip{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);min-height:44px}
 .cn-chip .n{flex:none;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#A08A62;font-variant-numeric:tabular-nums}
@@ -652,6 +657,10 @@ textarea:focus,input:focus,select:focus{border-color:#9CC4AE;background:#fff;out
 .cn-chip[aria-checked="true"] .t{color:#24463B}
 .cn-tools{display:flex;gap:7px;margin-top:8px}
 .cn-tools .poster-load-btn{flex:1 1 auto;margin:0}
+.cn-tools.cn-tools-tpl{margin-top:10px}
+.cn-tools + .cn-tools{margin-top:7px}
+.cn-tpl-btn{background:#F2F7F1;border:1.5px dashed #BFD8C4;color:#2E5E4E;font-size:13px}
+.cn-tpl-btn:active{background:#E8F2E8}
 .cn-clear{flex:0 0 auto;min-height:46px;padding:0 14px;border-radius:13px;background:#FFFDF8;border:1.5px solid #E7DFCE;font-size:12.5px;font-weight:800;color:#8A7B60}
 .poster-photo-clear[disabled]{opacity:.45}
 .cn-go-room{width:100%;margin-top:9px;min-height:48px;border-radius:13px;background:#F3F7F1;border:1.5px solid #CFE2D3;font-size:13.5px;font-weight:800;color:#2E5E4E}
@@ -2171,7 +2180,7 @@ body.cover-open{overflow:hidden}
         <span class="note-open-ico" aria-hidden="true">🎴</span>
         <span class="note-open-text">
           <b>12월, 한 해 정리 카드뉴스</b>
-          <span>사진 한 장과 다섯 질문으로 나만의 카드 한 장</span>
+          <span>다섯 주제의 세부 질문에 답하고, 사진 한 장으로</span>
           <span class="seed-pill" data-seed="cardnews">🌱 모임방에 함께 남기면 +10 씨앗</span>
         </span>
         <span class="note-open-go" aria-hidden="true">›</span>
@@ -2723,7 +2732,7 @@ body.cover-open{overflow:hidden}
         <div class="cn-library-entry">
           <div class="cn-le-txt">
             <b>12월, 한 해 정리 카드뉴스</b>
-            <span>올해의 다섯 질문 중 하나를 골라, 사진과 내 문장으로 카드 한 장을 남겨요.</span>
+            <span>다섯 주제 중 하나를 골라 세부 질문에 답하고, 사진과 함께 카드 한 장을 남겨요.</span>
           </div>
           <button class="btn btn-ghost btn-sm" type="button" id="cnOpenFromLibrary">카드뉴스 만들기</button>
         </div>
@@ -3161,7 +3170,7 @@ body.cover-open{overflow:hidden}
       <div class="sheet-grab" aria-hidden="true"></div>
       <div class="sheet-head">
         <h2 id="cnTitle">🎴 12월, 한 해 정리 카드뉴스</h2>
-        <p>올해의 질문 하나를 고르고, 사진 한 장과 내 문장으로 카드 한 장을 만들어요.</p>
+        <p>올해의 질문 하나를 고르면 세부 항목이 놓여요. 빈 칸에 답을 적고 사진 한 장을 얹으면 카드가 돼요.</p>
         <button class="sheet-close" type="button" data-close aria-label="닫기">
           <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </button>
@@ -3178,17 +3187,20 @@ body.cover-open{overflow:hidden}
           <span class="k">올해의 질문 다섯</span>
           <span class="hint">하나만 골라도 충분해요</span>
         </div>
-        <p class="cn-lead" id="cnLead">남들이 모르는 일이어도 좋아요.</p>
         <div class="cn-chips" id="cnChips" role="radiogroup" aria-label="카드뉴스 질문 고르기"></div>
+        <div class="cn-brief" id="cnBrief" aria-live="polite"></div>
 
         <div class="field">
-          <label for="cnText">내 답 <span class="opt">(두세 줄이면 충분해요)</span></label>
-          <textarea id="cnText" rows="5" maxlength="320" placeholder="여기에 올해의 이야기를 적어 보세요."></textarea>
+          <label for="cnText">내 답 <span class="opt">(빈 칸만 채워도 좋아요)</span></label>
+          <textarea id="cnText" rows="8" maxlength="800" placeholder="‘질문 틀 불러오기’를 누르면 세부 항목이 한 줄씩 놓여요."></textarea>
+          <div class="cn-tools cn-tools-tpl">
+            <button class="poster-load-btn cn-tpl-btn" id="cnTemplate" type="button">🧩 질문 틀 불러오기</button>
+          </div>
           <div class="cn-tools">
-            <button class="poster-load-btn" id="cnExample" type="button">✍️ 예시 문장 채워보기</button>
+            <button class="poster-load-btn" id="cnExample" type="button">✍️ 예시 채워보기</button>
             <button class="cn-clear" id="cnClearText" type="button">지우기</button>
           </div>
-          <p class="form-hint">줄을 바꾸면 카드에서도 그대로 나눠 써요. 줄 앞에 <b>*</b>를 붙이면 동그란 점이 됩니다.</p>
+          <p class="form-hint">줄을 바꾸면 카드에서도 그대로 나눠 써요. 줄 앞에 <b>*</b>를 붙이면 항목 점이 됩니다.</p>
         </div>
 
         <div class="field">
@@ -5848,61 +5860,62 @@ body.cover-open{overflow:hidden}
   var CN_W = 1080, CN_H = 1350;
   var CN_QUESTIONS = [
     {
-      id: 'courage', no: '01',
-      title: '올해 내가 가장 잘한 작은 용기',
-      lead: '남들이 모르는 일이어도 좋아요. ‘작은’이 중요해요.',
-      placeholder: '예) 오래 미뤄 둔 건강검진을 예약했다. 결과보다 예약 버튼을 누른 일이 용기였다.',
+      id: 'awards', no: '01',
+      title: '나만의 2026년 어워즈',
+      subtitle: '올해를 빛내준 것들에 나만의 상을 주며 돌아보기',
+      items: ['올해의 책', '올해의 공간', '올해의 인연', '올해 잘한 소비', '잊고 싶지 않은 하루'],
       examples: [
-        '오래 미뤄 둔 건강검진을 예약했다.\n결과보다, 예약 버튼을 누른 일이 올해의 용기였다.',
-        '30년 해 온 일을 내려놓고\n처음 배우는 교실 맨 앞자리에 앉았다.',
-        '“이번엔 내가 좋아서 하는 거예요”라고\n처음으로 말해 봤다. 작지만 오래 미룬 한마디였다.'
+        '* 올해의 책: 『아티스트 웨이』. 아침마다 한 장씩, 12주 동안 읽었다.\n* 올해의 공간: 집에서 걸어서 8분, 동네 도서관 2층 창가 자리.\n* 올해의 인연: 매주 화요일 같이 걷는 후배. 말없이 걸어도 좋은 사람.\n* 올해 잘한 소비: 3만 원짜리 독서대. 목이 편해져서 하루가 달라졌다.\n* 잊고 싶지 않은 하루: 10월, 첫 강의를 마치고 혼자 국수를 먹던 저녁.',
+        '* 올해의 책: 『칼의 노래』. 세 번째 읽었는데도 처음 보는 문장이 있었다.\n* 올해의 공간: 아파트 옥상. 해 질 무렵 10분씩 서 있던 곳.\n* 올해의 인연: 30년 만에 다시 만난 대학 동기.\n* 올해 잘한 소비: 좋은 운동화 한 켤레. 하루 만 보가 가능해졌다.\n* 잊고 싶지 않은 하루: 손주가 처음 걸음마를 뗀 오후.'
       ]
     },
     {
-      id: 'laugh', no: '02',
-      title: '올해 나를 웃게 한 사람과 순간',
-      lead: '큰 웃음이 아니어도 괜찮아요. 피식, 하는 순간이면 충분해요.',
-      placeholder: '예) 손주가 내 손을 잡고 “할머니가 제일 웃겨요”라고 했다.',
+      id: 'timemark', no: '02',
+      title: '올해 내 시간과 마음이 머문 곳',
+      subtitle: '내가 무엇에 마음을 쓰고 무엇을 지나왔는지 짚어보기',
+      items: ['올해 가장 많은 시간을 쓴 일', '돈보다 가치 있다고 느낀 경험', '생각보다 별일 아니었던 걱정', '이제 그만 내려놓아도 될 짐'],
       examples: [
-        '손주가 내 손을 잡고 “할머니가 제일 웃겨요”라고 했다.\n그날은 하루 종일 입꼬리가 내려오지 않았다.',
-        '친구와 시장에서 국수 한 그릇을 나눠 먹으며\n40년 전 이야기로 한참 웃었다.',
-        '물을 주던 화분에서 새 잎이 하나 더 올라와 있었다.\n아무도 모르는, 나만의 웃음이었다.'
+        '* 올해 가장 많은 시간을 쓴 일: 《예순, 가장 어린 나이》 원고를 고쳐 쓴 시간.\n* 돈보다 가치 있다고 느낀 경험: 200명의 자기돌봄 이야기를 읽고 정리한 일.\n* 생각보다 별일 아니었던 걱정: 첫 강의에서 말이 꼬일까 봐 걱정했는데, 다들 웃으며 기다려 주었다.\n* 이제 그만 내려놓아도 될 짐: “내가 없으면 안 된다”는 마음.',
+        '* 올해 가장 많은 시간을 쓴 일: 수강 과제와 성찰일지를 쓰던 밤들.\n* 돈보다 가치 있다고 느낀 경험: 팀 동료와 둘이서 시제품을 처음 공개한 날.\n* 생각보다 별일 아니었던 걱정: 늦게 시작한 공부를 따라갈 수 있을까. 지금은 내 속도가 생겼다.\n* 이제 그만 내려놓아도 될 짐: 남의 일정에 내 하루를 맞추던 습관.'
       ]
     },
     {
-      id: 'letgo', no: '03',
-      title: '올해를 끝으로 이제 내려놓고 싶은 것',
-      lead: '내려놓는 건 포기가 아니라, 두 손을 비우는 일이에요.',
-      placeholder: '예) 남과 비교하는 습관. 내 속도로 걸어도 괜찮다는 걸 조금 배웠다.',
+      id: 'standard', no: '03',
+      title: '나를 단단하게 해 준 선택과 기준',
+      subtitle: '올해 내가 지킨 것과 새로 세운 나만의 기준',
+      items: ['다시 1월로 돌아가도 똑같이 할 선택', '올해 새로 생긴 나만의 기준', '가장 고마웠던 사람과 이유', '내 몸을 살린 작은 습관'],
       examples: [
-        '남과 비교하는 습관.\n올해는 내 속도로 걸어도 괜찮다는 걸 조금은 배웠다.',
-        '“내가 없으면 안 돼”라는 마음.\n자식 일도, 모임 일도 조금씩 비워 두려고 한다.',
-        '밤에 자꾸 다시 재는 하루.\n오늘 못 한 일은 내일의 내가 하면 된다.'
+        '* 다시 1월로 돌아가도 똑같이 할 선택: 책을 쓰기로 한 일. 잘 팔릴지는 몰라도 먼저 쓰기로.\n* 올해 새로 생긴 나만의 기준: 하루 한 번은 바깥 공기를 마시고, 밤 10시엔 책상을 덮는다.\n* 가장 고마웠던 사람과 이유: 말없이 내 원고를 끝까지 읽어 준 친구. 이유를 묻지 않아서.\n* 내 몸을 살린 작은 습관: 자기 전 10분 스트레칭. 아침에 허리가 덜 아프다.',
+        '* 다시 1월로 돌아가도 똑같이 할 선택: 자기돌봄 설문을 시작한 일. 200명의 이야기가 남았다.\n* 올해 새로 생긴 나만의 기준: ‘좋아서 하는 일’과 ‘해야 하는 일’을 한 칸에 섞지 않기.\n* 가장 고마웠던 사람과 이유: 매일 “하고 있어?”라고 물어 준 동료. 그 한마디가 나를 계속 움직였다.\n* 내 몸을 살린 작은 습관: 아침 물 한 컵, 그리고 17시의 30분 걷기.'
       ]
     },
     {
-      id: 'nextyear', no: '04',
-      title: '내년 두 번째 숲에서 꼭 해보고 싶은 일',
-      lead: '크게 잡지 않아도 돼요. 봄에 할 일 하나면 충분해요.',
-      placeholder: '예) 내가 해 온 일을 10분 수업으로 나눠 보기. 3월에 첫 강의실을 예약해 보려고 한다.',
+      id: 'nextspring', no: '04',
+      title: '내년, 두 번째 숲에서 해보고 싶은 일',
+      subtitle: '거창한 목표 대신 내년에 꼭 누리고 싶은 네 가지',
+      items: ['새로 배우거나 도전하고 싶은 것', '내년에도 변치 않았으면 하는 내 모습', '자주 가고 싶은 공간이나 여행', '함께 어울리고 싶은 사람이나 모임'],
       examples: [
-        '내가 해 온 일을 10분 수업으로 나눠 보기.\n3월, 첫 번째 강의실을 예약해 보려고 한다.',
-        '한 달에 한 번, 낯선 동네를 걸어 보기.\n사진은 잘 안 나와도 괜찮다.',
-        '함께 배우는 사람 다섯을 만나\n이야기를 듣고 적어 두는 모임을 열어 보기.'
+        '* 새로 배우거나 도전하고 싶은 것: 내가 해 온 일을 10분 수업으로 나눠 보기.\n* 내년에도 변치 않았으면 하는 내 모습: 아침에 먼저 앉아 글을 쓰는 사람.\n* 자주 가고 싶은 공간이나 여행: 한 달에 한 번은 낯선 동네를 걷고, 봄에는 강릉으로.\n* 함께 어울리고 싶은 사람이나 모임: 함께 배우는 다섯 사람의 작은 모임.',
+        '* 새로 배우거나 도전하고 싶은 것: 평생교육원 강사 과정을 끝내고 첫 프로그램 열기.\n* 내년에도 변치 않았으면 하는 내 모습: 남의 속도에 내 걸음을 맞추지 않는 사람.\n* 자주 가고 싶은 공간이나 여행: 동네 도서관 창가, 그리고 가을엔 제주에서 한 달.\n* 함께 어울리고 싶은 사람이나 모임: 예순의 이야기를 나누는 저녁 모임.'
       ]
     },
     {
-      id: 'oneword', no: '05',
-      title: '지금의 나에게 건네는 한 문장',
-      lead: '올해를 살아낸 나에게, 딱 한 줄이면 됩니다.',
-      placeholder: '예) 늦은 게 아니라, 다른 계절에 심는 중이다.',
+      id: 'letter', no: '05',
+      title: '2026년의 나에게 남기는 마지막 인사',
+      subtitle: '한 해를 건너온 나에게 조용히 건네는 문장',
+      items: ['2026년을 한 문장으로 표현한다면', '가장 수고했다고 말해주고 싶은 날', '내년의 나에게 남기는 약속 한 줄'],
       examples: [
-        '늦은 게 아니라, 다른 계절에 심는 중이다.',
-        '예순은 끝이 아니라, 두 번째 숲의 첫 봄이다.',
-        '잘 버텼다. 다음은 조금 더 가볍게 가자.'
+        '* 2026년을 한 문장으로 표현한다면: 늦은 게 아니라, 다른 계절에 심는 중이었다.\n* 가장 수고했다고 말해주고 싶은 날: 3월, 아무도 모르게 첫 원고를 저장한 밤.\n* 내년의 나에게 남기는 약속 한 줄: 잘 버텼으니, 다음은 조금 더 가볍게 가자.',
+        '* 2026년을 한 문장으로 표현한다면: 예순은 끝이 아니라 두 번째 숲의 첫 봄이었다.\n* 가장 수고했다고 말해주고 싶은 날: 200번째 설문을 마감하고 혼자 웃던 새벽.\n* 내년의 나에게 남기는 약속 한 줄: 혼자 다 하지 않기. 손을 내밀면 사람이 있다.'
       ]
     }
   ];
+  var CN_PLACEHOLDER = '‘질문 틀 불러오기’를 누르면 세부 항목이 한 줄씩 놓여요. 그냥 자유롭게 써도 좋아요.';
+  function cnSkeletonText(q){
+    var out = [];
+    for (var i = 0; i < q.items.length; i++) { out.push('* ' + q.items[i] + ': '); }
+    return out.join('\n');
+  }
   var cardPhoto = null;
   var cnPreviewTimer = null;
   var cnMsgTimer = null;
@@ -5924,34 +5937,36 @@ body.cover-open{overflow:hidden}
     return weight + ' ' + size + 'px ' + (serif ? POSTER_SERIF : POSTER_SANS);
   }
   /* 줄바꾸기·불릿(*)을 살려 문장을 감아요. 넘치면 잘린 곳에 …를 붙이고 truncated를 알려요. */
-  function cnLines(ctx, text, maxW, maxLines){
+  function cnLines(ctx, text, maxW, maxLines, indent){
     var out = [];
+    var ind = indent || 0;
     var paras = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
     for (var i = 0; i < paras.length; i++) {
       var raw = paras[i].replace(/\s+$/, '');
-      if (!raw) { out.push({ t: '', p: false }); continue; }
+      if (!raw.replace(/^\s+/, '')) { out.push({ t: '', p: false, c: false }); continue; }
       var m = raw.match(/^\s*([*·•\-])\s*(.+)$/);
       var bullet = !!m;
       var body = bullet ? m[2] : raw.replace(/^\s+/, '');
-      var avail = maxW - (bullet ? 38 : 0);
-      var cur = '';
-      for (var c = 0; c < body.length; c++) {
-        var ch = body.charAt(c);
+      var avail = maxW - (bullet ? ind : 0);
+      var cur = '', cnt = 0;
+      for (var c2 = 0; c2 < body.length; c2++) {
+        var ch = body.charAt(c2);
         var next = cur + ch;
         if (cur && ctx.measureText(next).width > avail) {
           var sp = cur.lastIndexOf(' ');
           if (sp > 0 && ch !== ' ') {
-            out.push({ t: cur.slice(0, sp), p: bullet });
+            out.push({ t: cur.slice(0, sp), p: bullet && cnt === 0, c: bullet && cnt > 0 });
             cur = cur.slice(sp + 1) + ch;
           } else {
-            out.push({ t: cur, p: bullet });
+            out.push({ t: cur, p: bullet && cnt === 0, c: bullet && cnt > 0 });
             cur = ch;
           }
+          cnt++;
         } else {
           cur = next;
         }
       }
-      out.push({ t: cur, p: bullet });
+      out.push({ t: cur, p: bullet && cnt === 0, c: bullet && cnt > 0 });
     }
     while (out.length && !out[out.length - 1].t) { out.pop(); }
     var truncated = false;
@@ -5959,7 +5974,8 @@ body.cover-open{overflow:hidden}
       truncated = true;
       out = out.slice(0, maxLines);
       var last = out[maxLines - 1];
-      while (last.t.length > 1 && ctx.measureText(last.t + '…').width > (maxW - (last.p ? 38 : 0))) { last.t = last.t.slice(0, -1); }
+      var w = maxW - ((last.p || last.c) ? ind : 0);
+      while (last.t.length > 1 && ctx.measureText(last.t + '…').width > w) { last.t = last.t.slice(0, -1); }
       last.t = last.t.replace(/\s+$/, '') + '…';
     }
     return { lines: out, truncated: truncated };
@@ -5975,63 +5991,104 @@ body.cover-open{overflow:hidden}
   /* 사진이 없을 때: 아침 볕이 드는 숲 종이 배경 */
   function cnDrawFallback(ctx, W, H){
     var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#FDF9EE');
-    g.addColorStop(0.42, '#F8F0DD');
-    g.addColorStop(0.72, '#EFE3C8');
-    g.addColorStop(1, '#E4D7B9');
+    g.addColorStop(0, '#FEFBF3');
+    g.addColorStop(0.40, '#FAF3E3');
+    g.addColorStop(0.76, '#F4EAD3');
+    g.addColorStop(1, '#EADCC0');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
 
-    var sg = ctx.createRadialGradient(W * 0.74, H * 0.16, 10, W * 0.74, H * 0.16, W * 0.52);
-    sg.addColorStop(0, 'rgba(250,226,178,.72)');
-    sg.addColorStop(0.55, 'rgba(250,226,178,.28)');
-    sg.addColorStop(1, 'rgba(250,226,178,0)');
+    /* 오른쪽 위 아침 볕 */
+    var sg = ctx.createRadialGradient(W * 0.8, H * 0.1, 10, W * 0.8, H * 0.1, W * 0.55);
+    sg.addColorStop(0, 'rgba(250,229,184,.5)');
+    sg.addColorStop(1, 'rgba(250,229,184,0)');
     ctx.fillStyle = sg;
-    ctx.beginPath(); ctx.arc(W * 0.74, H * 0.16, W * 0.52, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.8, H * 0.1, W * 0.55, 0, Math.PI * 2); ctx.fill();
 
-    ctx.fillStyle = 'rgba(163,180,150,.32)';
-    ctx.beginPath(); ctx.ellipse(W * 0.2, H * 0.66, W * 0.75, H * 0.13, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(140,162,128,.34)';
-    ctx.beginPath(); ctx.ellipse(W * 0.88, H * 0.69, W * 0.62, H * 0.12, 0, 0, Math.PI * 2); ctx.fill();
-
+    /* 맨 아래 숲선 — 글자가 놓이는 가운데는 비워 둬요 */
     var tree = function(x, base, s, a){
-      var h = 112 * s;
-      ctx.fillStyle = 'rgba(96,116,92,' + Math.min(1, a * 0.85) + ')';
-      ctx.fillRect(x - 2.4 * s, base - h, 4.8 * s, h);
-      ctx.fillStyle = 'rgba(86,110,84,' + a + ')';
-      var cy = base - h - 22 * s;
-      ctx.beginPath(); ctx.ellipse(x, cy - 12 * s, 30 * s, 34 * s, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x - 25 * s, cy + 4 * s, 22 * s, 24 * s, -0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x + 25 * s, cy + 2 * s, 23 * s, 25 * s, 0.25, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x - 11 * s, cy + 21 * s, 21 * s, 19 * s, 0.1, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x + 13 * s, cy + 19 * s, 19 * s, 17 * s, -0.2, 0, Math.PI * 2); ctx.fill();
+      var h = 74 * s;
+      ctx.fillStyle = 'rgba(120,140,110,' + Math.min(1, a * 0.6) + ')';
+      ctx.fillRect(x - 1.6 * s, base - h, 3.2 * s, h);
+      ctx.fillStyle = 'rgba(112,134,104,' + a + ')';
+      var cy = base - h - 14 * s;
+      ctx.beginPath(); ctx.ellipse(x, cy - 8 * s, 20 * s, 23 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x - 17 * s, cy + 3 * s, 15 * s, 16 * s, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 17 * s, cy + 1 * s, 15 * s, 17 * s, 0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 8 * s, cy + 14 * s, 13 * s, 12 * s, -0.2, 0, Math.PI * 2); ctx.fill();
     };
-    /* 뒤쪽 숲선 — 나무 한 그루씩보다 자연스러운 경계 */
-    ctx.fillStyle = 'rgba(140,162,128,.22)';
+    ctx.fillStyle = 'rgba(150,170,136,.14)';
     ctx.beginPath();
-    ctx.moveTo(0, H * 0.735);
+    ctx.moveTo(0, H * 0.905);
     for (var wx = 0; wx <= W; wx += 30) {
-      ctx.lineTo(wx, H * 0.71 + Math.sin(wx * 0.009) * 16 + Math.sin(wx * 0.027) * 7);
+      ctx.lineTo(wx, H * 0.888 + Math.sin(wx * 0.011) * 12 + Math.sin(wx * 0.031) * 5);
     }
-    ctx.lineTo(W, H * 0.84); ctx.lineTo(0, H * 0.84); ctx.closePath(); ctx.fill();
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
 
-    tree(W * 0.07, H * 0.705, 1.1, 0.42);
-    tree(W * 0.17, H * 0.727, 0.74, 0.34);
-    tree(W * 0.28, H * 0.7, 0.92, 0.3);
-    tree(W * 0.36, H * 0.735, 0.64, 0.26);
-    tree(W * 0.69, H * 0.722, 0.78, 0.3);
-    tree(W * 0.81, H * 0.7, 1.0, 0.38);
-    tree(W * 0.92, H * 0.73, 0.7, 0.28);
+    tree(W * 0.05, H * 0.945, 0.9, 0.13);
+    tree(W * 0.15, H * 0.955, 0.62, 0.1);
+    tree(W * 0.24, H * 0.94, 0.78, 0.11);
+    tree(W * 0.33, H * 0.958, 0.55, 0.09);
+    tree(W * 0.66, H * 0.95, 0.6, 0.1);
+    tree(W * 0.76, H * 0.938, 0.85, 0.12);
+    tree(W * 0.87, H * 0.952, 0.66, 0.1);
+    tree(W * 0.96, H * 0.944, 0.75, 0.11);
 
-    ctx.fillStyle = 'rgba(206,194,163,.62)';
-    ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.88, W * 0.85, H * 0.1, 0, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = 'rgba(255,252,238,.42)';
-    for (var d = 0; d < 22; d++) {
-      var dx = (d * 233) % W;
-      var dy = H * 0.18 + ((d * 127) % Math.round(H * 0.55));
-      ctx.beginPath(); ctx.arc(dx, dy, 2.2 + (d % 3), 0, Math.PI * 2); ctx.fill();
+    /* 종이 결 — 아주 옅은 점 */
+    ctx.fillStyle = 'rgba(255,253,244,.5)';
+    for (var d = 0; d < 20; d++) {
+      var dx = (d * 251) % W;
+      var dy = H * 0.14 + ((d * 137) % Math.round(H * 0.5));
+      ctx.beginPath(); ctx.arc(dx, dy, 2 + (d % 3), 0, Math.PI * 2); ctx.fill();
     }
+  }
+
+  /* 제목 박스 → 부제 → 항목 불릿을 한 덩어리로 재고, 카드에 들어가는 가장 큰 글자 조합을 골라요 */
+  function cnPlan(ctx, q, text, maxW, avail){
+    var variants = [
+      { t: 48, tLh: 63, s: 28, sLh: 42, b: 38, bLh: 58, gap: 20, padX: 30, padY: 22, afterBox: 26, afterSub: 30, maxBody: 15 },
+      { t: 44, tLh: 58, s: 26, sLh: 39, b: 35, bLh: 52, gap: 17, padX: 28, padY: 20, afterBox: 23, afterSub: 27, maxBody: 17 },
+      { t: 40, tLh: 53, s: 24, sLh: 36, b: 32, bLh: 47, gap: 14, padX: 26, padY: 18, afterBox: 20, afterSub: 24, maxBody: 19 },
+      { t: 36, tLh: 48, s: 22, sLh: 33, b: 29, bLh: 42, gap: 12, padX: 24, padY: 16, afterBox: 17, afterSub: 21, maxBody: 21 }
+    ];
+    var last = null;
+    for (var v = 0; v < variants.length; v++) {
+      var p = variants[v];
+      p.ind = Math.round(p.b * 1.18);
+      ctx.font = cnFont(800, p.t, false);
+      var tObj = cnLines(ctx, q.no + '. ' + q.title, maxW - p.padX * 2 - 8, 2);
+      var titleW = 0;
+      for (var k = 0; k < tObj.lines.length; k++) { titleW = Math.max(titleW, ctx.measureText(tObj.lines[k].t).width); }
+      ctx.font = cnFont(600, p.s, false);
+      var sObj = cnLines(ctx, q.subtitle, maxW, 2);
+      ctx.font = cnFont(400, p.b, false);
+      var bObj, guide = false;
+      if (text) {
+        bObj = cnLines(ctx, text, maxW, p.maxBody, p.ind);
+      } else {
+        guide = true;
+        var gl = [];
+        for (var g = 0; g < q.items.length; g++) { gl.push({ t: q.items[g], p: true, c: false }); }
+        bObj = { lines: gl, truncated: false };
+      }
+      var ys = [], h = 0, itemGap = guide ? Math.round(p.gap * 0.6) : p.gap;
+      for (var i = 0; i < bObj.lines.length; i++) {
+        if (i && bObj.lines[i].p) { h += itemGap; }
+        ys.push(h); h += p.bLh;
+      }
+      var boxW = Math.min(maxW, Math.round(titleW) + p.padX * 2 + 8);
+      var boxH = p.padY * 2 + tObj.lines.length * p.tLh - (p.tLh - p.t);
+      var subH = sObj.lines.length * p.sLh;
+      var plan = {
+        p: p, tObj: tObj, sObj: sObj, bObj: bObj, guide: guide, ys: ys,
+        bodyH: h, boxW: boxW, boxH: boxH, subH: subH,
+        total: boxH + p.afterBox + subH + p.afterSub + h,
+        truncated: !!(bObj.truncated || tObj.truncated || sObj.truncated)
+      };
+      last = plan;
+      if (plan.total <= avail && !plan.truncated) { return plan; }
+    }
+    return last;
   }
   function drawCardNews(){
     var cv = $('cnCanvas');
@@ -6042,7 +6099,8 @@ body.cover-open{overflow:hidden}
     var q = CN_QUESTIONS[c.q] || CN_QUESTIONS[0];
     var text = String(c.texts[q.id] || '').replace(/^\s+/, '').replace(/\s+$/, '');
     var hasPhoto = !!(cardPhoto && cardPhoto.width);
-    var ink = hasPhoto ? '#FBF7EC' : '#2C3A30';
+    var ink = hasPhoto ? '#FBF7EC' : '#26332B';
+    var subInk = hasPhoto ? 'rgba(255,252,244,.92)' : 'rgba(62,78,58,.88)';
     var lineCol = hasPhoto ? 'rgba(255,255,255,.26)' : 'rgba(96,84,56,.26)';
     var footCol = hasPhoto ? 'rgba(255,252,244,.84)' : 'rgba(58,68,52,.8)';
 
@@ -6051,14 +6109,32 @@ body.cover-open{overflow:hidden}
     ctx.textBaseline = 'alphabetic';
     ctx.textAlign = 'left';
 
+    /* 글자가 놓일 자리를 먼저 재고, 그 자리에 맞춰 배경을 어둡게 깔아요 */
+    var padL = 76, maxW = W - padL * 2;
+    var top0 = 198, bottomLimit = H - 158;
+    var plan = cnPlan(ctx, q, text, maxW, bottomLimit - top0);
+    var P = plan.p;
+    var boxTop = Math.round(top0 + Math.max(0, (bottomLimit - top0 - plan.total) * (hasPhoto ? 0.34 : 0.44)));
+    var blockBottom = boxTop + plan.total;
+
     if (hasPhoto) {
       cnDrawCover(ctx, cardPhoto, 0, 0, W, H);
-      var g = ctx.createLinearGradient(0, Math.round(H * 0.2), 0, H);
-      g.addColorStop(0, 'rgba(14,22,18,0)');
-      g.addColorStop(0.42, 'rgba(14,22,18,.30)');
-      g.addColorStop(0.72, 'rgba(12,19,16,.62)');
-      g.addColorStop(1, 'rgba(9,15,12,.88)');
+      var g = ctx.createLinearGradient(0, Math.round(H * 0.1), 0, H);
+      g.addColorStop(0, 'rgba(12,20,16,.10)');
+      g.addColorStop(0.24, 'rgba(12,20,16,.20)');
+      g.addColorStop(0.48, 'rgba(11,18,15,.38)');
+      g.addColorStop(0.74, 'rgba(9,15,12,.58)');
+      g.addColorStop(1, 'rgba(8,13,10,.84)');
       ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      /* 글자 뒤만 부드럽게 한 겹 더 */
+      var cy = (boxTop + blockBottom) / 2;
+      var rr = Math.max(plan.total * 0.62, 380);
+      var sg = ctx.createRadialGradient(W * 0.5, cy, 0, W * 0.5, cy, rr);
+      sg.addColorStop(0, 'rgba(8,14,11,.34)');
+      sg.addColorStop(0.62, 'rgba(8,14,11,.24)');
+      sg.addColorStop(1, 'rgba(8,14,11,0)');
+      ctx.fillStyle = sg;
       ctx.fillRect(0, 0, W, H);
     } else {
       cnDrawFallback(ctx, W, H);
@@ -6066,118 +6142,97 @@ body.cover-open{overflow:hidden}
 
     /* 위쪽 작은 브랜드 */
     var nm = displayName();
-    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.88)' : 'rgba(44,58,46,.86)';
+    ctx.save();
+    if (hasPhoto) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 10; }
+    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.92)' : 'rgba(44,58,46,.86)';
     ctx.font = cnFont(700, 25, true);
     ctx.fillText('두 번째 숲', 72, 104);
     ctx.textAlign = 'right';
-    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.6)' : 'rgba(56,70,54,.6)';
+    ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.7)' : 'rgba(56,70,54,.6)';
     ctx.font = cnFont(600, 21, false);
     ctx.fillText(nm && nm !== '탐험가' ? nm + '의 2026' : '2026 한 해 정리', W - 72, 104);
     ctx.textAlign = 'left';
-
-    var padL = 76, maxW = W - padL * 2;
-    var bottom = H - 138;
-
-    /* 종이 배경일 때 위쪽에 한 줄 — 빈 허전함을 덜고 카드에 결을 준다 */
-    if (!hasPhoto) {
-      ctx.strokeStyle = 'rgba(122,104,68,.35)';
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(padL, H * 0.315); ctx.lineTo(padL + 64, H * 0.315); ctx.stroke();
-      ctx.fillStyle = 'rgba(64,78,60,.62)';
-      ctx.font = cnFont(500, 33, true);
-      ctx.fillText('올해의 마지막 달에', padL, H * 0.315 + 62);
-      ctx.fillText('천천히 나를 돌아보는 시간', padL, H * 0.315 + 110);
-    }
-    var sizes = [
-      { body: 40, lh: 60, max: 9 },
-      { body: 36, lh: 54, max: 10 },
-      { body: 32, lh: 48, max: 11 }
-    ];
-    var plan = null;
-    for (var s = 0; s < sizes.length; s++) {
-      var sz = sizes[s];
-      ctx.font = cnFont(400, sz.body, false);
-      var got = text ? cnLines(ctx, text, maxW, sz.max) : { lines: [], truncated: false };
-      if (!got.truncated || s === sizes.length - 1) { plan = { body: sz.body, lh: sz.lh, lines: got.lines }; break; }
-    }
-    if (!plan) { plan = { body: 32, lh: 48, lines: [] }; }
-
-    var titleText = q.no + '. ' + q.title;
-    var boxPadX = 26, boxPadY = 20, titleSize = 42, titleLh = 56;
-    ctx.font = cnFont(700, titleSize, false);
-    var tObj = cnLines(ctx, titleText, maxW - 80, 2);
-    var tw = 0;
-    for (var tl = 0; tl < tObj.lines.length; tl++) { tw = Math.max(tw, ctx.measureText(tObj.lines[tl].t).width); }
-    var boxW = Math.min(maxW, Math.round(tw) + boxPadX * 2 + 4);
-    var boxH = boxPadY * 2 + tObj.lines.length * titleLh - (titleLh - titleSize);
-
-    var bodyH = plan.lines.length * plan.lh;
-    var gap = text ? 30 : 0;
-    var boxTop = bottom - bodyH - gap - boxH;
-    var bodyTop = boxTop + boxH + gap;
-
-    /* 본문 */
-    ctx.textBaseline = 'top';
-    if (text) {
-      ctx.save();
-      if (hasPhoto) {
-        ctx.shadowColor = 'rgba(0,0,0,.45)';
-        ctx.shadowBlur = 12;
-        ctx.shadowOffsetY = 2;
-      }
-      ctx.fillStyle = ink;
-      ctx.font = cnFont(400, plan.body, false);
-      for (var ln = 0; ln < plan.lines.length; ln++) {
-        var line = plan.lines[ln];
-        var ly = bodyTop + ln * plan.lh;
-        if (line.p) {
-          ctx.fillText('•', padL + 2, ly);
-          ctx.fillText(line.t, padL + 38, ly);
-        } else {
-          ctx.fillText(line.t, padL, ly);
-        }
-      }
-      ctx.restore();
-    } else {
-      ctx.save();
-      ctx.fillStyle = hasPhoto ? 'rgba(251,247,236,.66)' : 'rgba(62,78,60,.55)';
-      ctx.font = cnFont(400, 36, false);
-      ctx.fillText('여기에 내 문장이 놓여요', padL, bottom - 48);
-      ctx.strokeStyle = hasPhoto ? 'rgba(251,247,236,.3)' : 'rgba(90,104,82,.28)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([10, 12]);
-      ctx.beginPath(); ctx.moveTo(padL, bottom - 96); ctx.lineTo(W - padL, bottom - 96); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
+    ctx.restore();
 
     /* 흰 제목 박스 */
-    if (!hasPhoto) {
+    if (hasPhoto) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.34)';
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetY = 3;
+      posterRoundRect(ctx, padL, boxTop, plan.boxW, plan.boxH, 7);
+      ctx.fillStyle = '#FFFDF7';
+      ctx.fill();
+      ctx.restore();
+    } else {
       ctx.save();
       ctx.shadowColor = 'rgba(120,100,64,.18)';
       ctx.shadowBlur = 18;
       ctx.shadowOffsetY = 4;
-      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
+      posterRoundRect(ctx, padL, boxTop, plan.boxW, plan.boxH, 7);
       ctx.fillStyle = '#FFFDF7';
       ctx.fill();
       ctx.restore();
-      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
+      posterRoundRect(ctx, padL, boxTop, plan.boxW, plan.boxH, 7);
       ctx.strokeStyle = 'rgba(120,100,60,.16)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
-    } else {
-      posterRoundRect(ctx, padL, boxTop, boxW, boxH, 6);
-      ctx.fillStyle = '#FFFDF7';
-      ctx.fill();
     }
-    ctx.fillStyle = '#1F241F';
-    ctx.font = cnFont(700, titleSize, false);
-    for (var ti = 0; ti < tObj.lines.length; ti++) {
-      ctx.fillText(tObj.lines[ti].t, padL + boxPadX, boxTop + boxPadY + ti * titleLh);
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#1E241F';
+    ctx.font = cnFont(800, P.t, false);
+    for (var ti = 0; ti < plan.tObj.lines.length; ti++) {
+      ctx.fillText(plan.tObj.lines[ti].t, padL + P.padX, boxTop + P.padY + ti * P.tLh);
     }
-    ctx.textBaseline = 'alphabetic';
+
+    /* 부제 — 흰 박스 바로 아래 */
+    var subTop = boxTop + plan.boxH + P.afterBox;
+    ctx.save();
+    if (hasPhoto) { ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 2; }
+    ctx.fillStyle = subInk;
+    ctx.font = cnFont(600, P.s, false);
+    for (var si = 0; si < plan.sObj.lines.length; si++) {
+      ctx.fillText(plan.sObj.lines[si].t, padL, subTop + si * P.sLh);
+    }
+    ctx.restore();
+
+    /* 항목 불릿 */
+    var bodyTop = subTop + plan.subH + P.afterSub;
+    var bodyCol = text ? ink : (hasPhoto ? 'rgba(255,252,244,.52)' : 'rgba(62,78,60,.5)');
+    var dotCol = text ? (hasPhoto ? 'rgba(250,236,196,.95)' : 'rgba(132,146,100,.95)') : bodyCol;
+    ctx.save();
+    if (hasPhoto) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2; }
+    ctx.font = cnFont(400, P.b, false);
+    for (var ln = 0; ln < plan.bObj.lines.length; ln++) {
+      var line = plan.bObj.lines[ln];
+      var ly = bodyTop + plan.ys[ln];
+      if (line.p) {
+        ctx.fillStyle = dotCol;
+        ctx.fillText('•', padL + 2, ly);
+        ctx.fillStyle = bodyCol;
+        ctx.fillText(line.t, padL + P.ind, ly);
+      } else if (line.c) {
+        ctx.fillStyle = bodyCol;
+        ctx.fillText(line.t, padL + P.ind, ly);
+      } else {
+        ctx.fillStyle = bodyCol;
+        ctx.fillText(line.t, padL, ly);
+      }
+    }
+    ctx.restore();
+
+    if (!text) {
+      ctx.save();
+      if (hasPhoto) { ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 10; }
+      ctx.fillStyle = hasPhoto ? 'rgba(255,252,244,.62)' : 'rgba(62,78,60,.58)';
+      ctx.font = cnFont(500, 26, false);
+      ctx.textBaseline = 'top';
+      ctx.fillText('여기에 내 답을 적으면 카드가 완성돼요', padL, bodyTop + plan.bodyH + 22);
+      ctx.restore();
+    }
 
     /* 아래 작은 출처 */
+    ctx.textBaseline = 'alphabetic';
     ctx.strokeStyle = lineCol;
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(padL, H - 112); ctx.lineTo(W - padL, H - 112); ctx.stroke();
@@ -6230,10 +6285,19 @@ body.cover-open{overflow:hidden}
         '<span class="n">' + q.no + '</span><span class="t">' + esc(q.title) + '</span></button>';
     }
     box.innerHTML = html;
-    var lead = $('cnLead');
-    if (lead) { lead.textContent = CN_QUESTIONS[c.q].lead; }
+    paintCardNewsBrief();
     var ta = $('cnText');
-    if (ta) { ta.placeholder = CN_QUESTIONS[c.q].placeholder; }
+    if (ta) { ta.placeholder = CN_PLACEHOLDER; }
+  }
+  /* 고른 주제의 부제와 세부 항목을 화면에 또렷하게 보여 줘요 */
+  function paintCardNewsBrief(){
+    var box = $('cnBrief');
+    if (!box) { return; }
+    var q = CN_QUESTIONS[cardnewsState().q] || CN_QUESTIONS[0];
+    var h = '<p class="cn-brief-sub">' + esc(q.subtitle) + '</p><ul class="cn-brief-list">';
+    for (var i = 0; i < q.items.length; i++) { h += '<li>' + esc(q.items[i]) + '</li>'; }
+    h += '</ul><p class="cn-brief-note">‘질문 틀 불러오기’를 누르면 이 항목들이 답 칸에 한 줄씩 놓여요.</p>';
+    box.innerHTML = h;
   }
   function paintCardNewsRooms(){
     var sel = $('cnRoom');
@@ -6290,9 +6354,48 @@ body.cover-open{overflow:hidden}
     var ta = $('cnText');
     if (ta) { ta.value = c.texts[CN_QUESTIONS[i].id] || ''; }
     paintCardNewsChips();
+    paintCardNewsBrief();
     drawCardNews();
     updateCardNewsPreview();
     paintCardNewsBadge();
+    cnMsg('');
+  }
+  /* 질문 틀 불러오기 — 이미 쓴 답은 그 줄째로 살리고, 빈 항목만 틀을 놓아요 */
+  function cnApplyTemplate(){
+    var c = cardnewsState();
+    var q = CN_QUESTIONS[c.q] || CN_QUESTIONS[0];
+    var ta = $('cnText');
+    if (!ta) { return; }
+    var lines = String(ta.value || '').replace(/\r/g, '').split('\n');
+    var used = [];
+    var out = [];
+    var strip = function(s){ return String(s).replace(/^\s*[*·•\-]?\s*/, '').replace(/\s+$/, ''); };
+    for (var i = 0; i < q.items.length; i++) {
+      var hit = -1;
+      for (var j = 0; j < lines.length; j++) {
+        if (used[j]) { continue; }
+        var t = strip(lines[j]);
+        if (t && t.indexOf(q.items[i]) === 0) { hit = j; break; }
+      }
+      if (hit >= 0) {
+        used[hit] = true;
+        out.push('* ' + strip(lines[hit]));
+      } else {
+        out.push('* ' + q.items[i] + ': ');
+      }
+    }
+    var extra = [];
+    for (var k = 0; k < lines.length; k++) {
+      if (used[k]) { continue; }
+      var raw = lines[k].replace(/\s+$/, '');
+      if (!raw.replace(/^\s+/, '')) { continue; }
+      extra.push(raw);
+    }
+    var next = out.join('\n');
+    if (extra.length) { next += '\n' + extra.join('\n'); }
+    ta.value = next;
+    cnRefresh();
+    cnMsg('세부 항목이 답 칸에 한 줄씩 놓였어요. 콜론(:) 뒤만 채워 보세요.');
   }
   function cnFillExample(){
     var c = cardnewsState();
@@ -6499,6 +6602,8 @@ body.cover-open{overflow:hidden}
     }
     var ta = $('cnText');
     if (ta) { ta.addEventListener('input', cnRefresh); }
+    var tpl = $('cnTemplate');
+    if (tpl) { tpl.addEventListener('click', cnApplyTemplate); }
     var ex = $('cnExample');
     if (ex) { ex.addEventListener('click', cnFillExample); }
     var cl = $('cnClearText');
