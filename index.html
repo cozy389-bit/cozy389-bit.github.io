@@ -24,6 +24,9 @@
 <meta name="twitter:image" content="https://cozy389-bit.github.io/assets/og-cover.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap">
 <style>
 :root{
   --cream:#FAF8F4;
@@ -665,6 +668,139 @@ textarea:focus,input:focus,select:focus{border-color:#9CC4AE;background:#fff;out
 .poster-photo-clear[disabled]{opacity:.45}
 .cn-go-room{width:100%;margin-top:9px;min-height:48px;border-radius:13px;background:#F3F7F1;border:1.5px solid #CFE2D3;font-size:13.5px;font-weight:800;color:#2E5E4E}
 .proof-photo.cn-photo{object-fit:contain;max-height:430px;background:#F3EEE3}
+
+/* ── 2026 나의 한 해 앨범책 ──────────────── */
+.album-open-card,.alb-overlay{
+  --alb-serif:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR","Noto Serif CJK KR","Batang","바탕",serif;
+  --alb-paper:#FAF6EE;--alb-paper2:#F6F3EA;--alb-amber:#B4802F;--alb-ink:#2B2E28;--alb-soft:#7C7566;
+}
+.album-open-card{
+  position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  margin:0 0 14px;padding:15px 15px 15px 22px;border-radius:19px;overflow:hidden;
+  background:linear-gradient(146deg,#FCF7EA 0%,#F5EFDD 58%,#EFE8D5 100%);
+  border:1px solid #E5DBC3;
+  box-shadow:0 10px 22px rgba(126,101,52,.10), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.album-open-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,#C9A05A,#A87C34 55%,#C9A05A);opacity:.8}
+.album-open-card::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:rgba(160,125,60,.3)}
+.album-open-card:active{box-shadow:0 4px 12px rgba(126,101,52,.14)}
+.aoc-ico{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#FFFDF8;border:1px solid #E7DCC4;font-size:20px}
+.aoc-txt{flex:1 1 auto;min-width:0}
+.aoc-txt b{display:block;font-family:var(--alb-serif);font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:#33301F}
+.aoc-txt span{display:block;margin-top:3px;font-size:11.5px;line-height:1.5;font-weight:700;color:#8A8064}
+.aoc-go{flex:0 0 auto;font-size:19px;color:#A98D5C}
+
+.overlay.alb-overlay{background:radial-gradient(circle at 50% 8%,#354033 0%,#232B22 52%,#1A201A 100%) !important;justify-content:center;align-items:stretch}
+.alb-book{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.alb-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:11px 13px}
+.alb-back{display:flex;align-items:center;gap:4px;flex:0 0 auto;font-size:12.5px;font-weight:800;color:#F2ECDD;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:0 12px 0 10px;min-height:38px}
+.alb-back svg{width:15px;height:15px}
+.alb-bar-k{flex:1 1 auto;min-width:0;text-align:center;font-family:var(--alb-serif);font-size:12px;font-weight:700;letter-spacing:.02em;color:#E4DCC6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-print{flex:0 0 auto;font-size:12px;font-weight:800;color:#2E3527;background:#F6F1E2;border-radius:999px;padding:0 12px;min-height:38px;white-space:nowrap}
+.alb-stage{flex:1 1 auto;min-height:0;overflow:hidden;padding:0 13px;touch-action:pan-y}
+.alb-track{display:flex;height:100%;transition:transform .42s cubic-bezier(.22,.72,.24,1)}
+.alb-page{
+  position:relative;flex:0 0 100%;height:100%;display:flex;flex-direction:column;overflow:hidden;
+  padding:24px 20px 20px 22px;border-radius:5px 13px 13px 5px;
+  background:
+    linear-gradient(90deg,rgba(140,116,70,.10),rgba(140,116,70,0) 26px),
+    radial-gradient(circle at 82% 6%,rgba(255,255,255,.55),transparent 55%),
+    var(--alb-paper);
+  box-shadow:0 18px 42px rgba(0,0,0,.30), inset 0 0 0 1px rgba(120,100,60,.10);
+  color:var(--alb-ink);
+}
+.alb-flow{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.alb-flow::-webkit-scrollbar{display:none}
+.alb-ph{position:relative;padding:0 0 14px}
+.alb-who{display:block;font-family:var(--alb-serif);font-weight:700;font-size:15px;letter-spacing:-.02em;color:#33372C}
+.alb-pnum{position:absolute;right:0;top:1px;font-family:var(--alb-serif);font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--alb-amber);font-variant-numeric:tabular-nums}
+.alb-run{display:block;margin-top:5px;font-size:10px;font-weight:800;letter-spacing:.02em;color:#A2967A}
+.alb-open{margin:2px 0 18px}
+.alb-mark{display:block;font-family:var(--alb-serif);font-size:24px;line-height:1;color:#C6903A;margin:0 0 4px}
+.alb-open h3{margin:0;font-family:var(--alb-serif);font-weight:700;font-size:18.5px;line-height:1.5;letter-spacing:-.03em;color:#24281F}
+.alb-sub{margin:6px 0 0;font-size:11px;line-height:1.6;font-weight:700;color:#8A8370}
+.alb-src{margin:9px 0 0;text-align:right;font-family:var(--alb-serif);font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#A2967A}
+.alb-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px;align-items:start;margin:0 0 15px}
+.alb-lab{font-family:var(--alb-serif);font-size:10.5px;line-height:1.55;font-weight:700;color:var(--alb-amber);letter-spacing:.01em;padding-top:4px;word-break:keep-all}
+.alb-val{margin:0;font-family:var(--alb-serif);font-size:14.5px;line-height:1.92;font-weight:400;letter-spacing:-.015em;color:#33372E}
+.alb-textual .alb-val{font-size:15px;line-height:2.02}
+.alb-fig{display:grid;grid-template-columns:76px minmax(0,1fr);gap:11px;align-items:start;margin:6px 0 4px}
+.alb-figbox{min-width:0}
+.alb-figbox img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;border:1px solid #E3DAC6;box-shadow:0 7px 18px rgba(96,78,42,.16);background:#EFE7D6}
+.alb-cap{margin:9px 0 0;font-size:11px;line-height:1.68;font-weight:700;color:#7C7566}
+.alb-end{margin:16px 0 2px;text-align:center;color:#C9B98F;font-size:15px;letter-spacing:.3em}
+.alb-sample{display:inline-block;margin:0 0 8px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#8A6A34;background:#FBF0DC;border:1px solid #EBDCBE;border-radius:999px;padding:3px 9px}
+.alb-cta{display:block;width:100%;margin:16px 0 4px;min-height:48px;border-radius:13px;background:#2E5E4E;color:#F7F3E8;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.alb-cta:active{background:#254B3F}
+
+.alb-page.alb-cover{padding:0;background:
+  radial-gradient(circle at 78% 12%,rgba(255,252,240,.85),transparent 58%),
+  linear-gradient(160deg,#FCF9F1 0%,#F6F3EA 55%,#EFEADB 100%);}
+.alb-cover-in{display:flex;flex-direction:column;height:100%;padding:40px 26px 26px;position:relative}
+.alb-cover-in::before{content:"";position:absolute;inset:13px;border:1px solid rgba(180,150,95,.28);border-radius:3px;pointer-events:none}
+.alb-cover-in::after{content:"";position:absolute;inset:16px;border:1px solid rgba(180,150,95,.14);border-radius:2px;pointer-events:none}
+.alb-cover-k{font-size:10.5px;font-weight:800;letter-spacing:.22em;color:#A5762B;text-transform:uppercase}
+.alb-cover-in h2{margin:18px 0 0;font-family:var(--alb-serif);font-size:29px;line-height:1.4;font-weight:700;letter-spacing:-.045em;color:#24281F}
+.alb-cover-name{margin:14px 0 0;font-family:var(--alb-serif);font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#4C5244}
+.alb-cover-line{display:block;width:32px;height:1px;background:#C7B78D;margin:20px 0}
+.alb-cover-meta{margin:0;font-size:11px;font-weight:800;letter-spacing:.01em;color:#8A8570}
+.alb-cover-note{margin:auto 0 0;font-family:var(--alb-serif);font-size:12.5px;line-height:1.95;color:#6E6A58}
+.alb-cover-badge{display:inline-block;align-self:flex-start;margin:16px 0 0;font-size:10.5px;font-weight:800;color:#8A6A34;background:#FBF0DC;border:1px solid #EBDCBE;border-radius:999px;padding:5px 11px}
+
+.alb-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.alb-arrow{display:flex;align-items:center;justify-content:center;gap:5px;min-width:84px;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800;color:#F4EFE2;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}
+.alb-arrow:disabled{opacity:.3}
+.alb-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.alb-dots{display:flex;align-items:center;justify-content:center;gap:1px;flex-wrap:wrap;min-height:18px}
+.alb-dot{width:18px;height:18px;padding:5px;border-radius:999px;background-color:rgba(246,241,226,.30);background-clip:content-box;transition:background-color .2s,width .2s}
+.alb-dot[aria-current="true"]{width:28px;background-color:#F1E4C4}
+.alb-prog{display:flex;align-items:center;gap:8px}
+.alb-prog i{display:block;width:104px;height:3px;border-radius:999px;background:rgba(246,241,226,.24);overflow:hidden}
+.alb-prog i b{display:block;height:100%;width:0;background:#F1E4C4;border-radius:999px;transition:width .3s}
+.alb-count{font-size:10.5px;font-weight:800;color:rgba(244,239,226,.82);font-variant-numeric:tabular-nums}
+.alb-hint{margin:0;font-size:10.5px;font-weight:700;color:rgba(244,239,226,.66);letter-spacing:.01em}
+body.album-open .screens{overflow:hidden}
+
+/* 앨범책 인쇄·PDF — 표지와 모든 쪽을 A4 한 장씩 */
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html,body{background:#fff !important;min-height:0 !important}
+  body{padding:0 !important;display:block !important;align-items:initial !important;justify-content:initial !important}
+  .phone{display:block !important;width:auto !important;max-width:none !important;height:auto !important;border-radius:0 !important;box-shadow:none !important;overflow:visible !important;background:#fff !important}
+  .topbar,.tabbar,.screens,.toast,#cover,.overlay:not(#sheetAlbum){display:none !important}
+  #sheetAlbum[hidden]{display:none !important}
+  #sheetAlbum{position:static !important;inset:auto !important;display:block !important;background:#fff !important;z-index:auto !important;backdrop-filter:none !important}
+  #sheetAlbum .alb-book{display:block !important;height:auto !important}
+  #sheetAlbum .alb-bar,#sheetAlbum .alb-foot{display:none !important}
+  #sheetAlbum .alb-stage{display:block !important;height:auto !important;padding:0 !important;overflow:visible !important}
+  #sheetAlbum .alb-track{display:block !important;height:auto !important;transform:none !important;transition:none !important}
+  #sheetAlbum .alb-page{
+    display:block !important;width:100% !important;height:auto !important;min-height:258mm !important;flex:none !important;
+    overflow:visible !important;border-radius:0 !important;box-shadow:none !important;padding:0 5mm 8mm !important;
+    background:#FAF6EE !important;page-break-after:always;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    border-bottom:1px solid #E6DDCA;
+  }
+  #sheetAlbum .alb-page:last-child{page-break-after:auto;break-after:auto;border-bottom:0}
+  #sheetAlbum .alb-flow{height:auto !important;max-height:none !important;overflow:visible !important}
+  #sheetAlbum .alb-page.alb-cover{padding:0 !important;page-break-after:always}
+  #sheetAlbum .alb-cover-in{height:auto !important;min-height:258mm !important;padding:24mm 16mm 14mm !important;display:flex !important;flex-direction:column !important}
+  #sheetAlbum .alb-cover-in h2{font-size:34px !important}
+  #sheetAlbum .alb-cover-note{margin-top:16mm !important}
+  #sheetAlbum .alb-ph{padding-bottom:18px !important}
+  #sheetAlbum .alb-who{font-size:18px !important}
+  #sheetAlbum .alb-pnum{font-size:13px !important}
+  #sheetAlbum .alb-open h3{font-size:24px !important;line-height:1.45 !important}
+  #sheetAlbum .alb-sub{font-size:13px !important}
+  #sheetAlbum .alb-row,#sheetAlbum .alb-fig{grid-template-columns:34mm minmax(0,1fr) !important;gap:7mm !important;margin-bottom:7mm !important}
+  #sheetAlbum .alb-lab{font-size:11.5px !important;line-height:1.55 !important;padding-top:6px !important}
+  #sheetAlbum .alb-val{font-size:16.5px !important;line-height:1.95 !important}
+  #sheetAlbum .alb-textual .alb-val{font-size:17px !important}
+  #sheetAlbum .alb-figbox img{max-width:62% !important;border-radius:4px !important;box-shadow:none !important}
+  #sheetAlbum .alb-cap{font-size:12px !important}
+  #sheetAlbum .alb-mark{font-size:26px !important}
+  #sheetAlbum .alb-sample{border:0 !important;background:none !important;padding:0 !important}
+}
 
 /* ── overlays / sheets ───────────────────── */
 .overlay{
@@ -2188,6 +2324,15 @@ body.cover-open{overflow:hidden}
 
       <div class="cn-shelf" id="cnShelf" hidden></div>
 
+      <button class="album-open-card" id="albumOpenBtn" type="button" aria-label="2026 나의 한 해 앨범책 펼쳐보기">
+        <span class="aoc-ico" aria-hidden="true">📖</span>
+        <span class="aoc-txt">
+          <b>나의 한 해 앨범책 펼쳐보기</b>
+          <span id="albumOpenSub">아직 빈 앨범이에요 · 눌러서 예시로 펼쳐 보기</span>
+        </span>
+        <span class="aoc-go" aria-hidden="true">›</span>
+      </button>
+
       <div class="card">
         <div class="section-head">
           <h2>오늘의 퀘스트</h2>
@@ -3217,6 +3362,12 @@ body.cover-open{overflow:hidden}
         </div>
 
         <div class="field">
+          <label for="cnCaption">사진 아래 한 줄 <span class="opt">(선택)</span></label>
+          <input id="cnCaption" type="text" maxlength="60" placeholder="예) 열두 해 만에 다시 앉아 본 도서관 창가" autocomplete="off">
+          <p class="form-hint">앨범책에서 사진 아래 작은 글씨로 놓여요. 비워 두면 남긴 날짜가 대신 놓여요.</p>
+        </div>
+
+        <div class="field">
           <label for="cnRoom">함께 남길 모임방</label>
           <select id="cnRoom"></select>
           <p class="form-hint">‘내 방’과 이 모임방의 인증 피드에 카드와 글이 함께 남아요.</p>
@@ -3228,6 +3379,31 @@ body.cover-open{overflow:hidden}
         <button class="btn btn-primary" type="button" id="cnSave">📥 PNG로 저장하기</button>
         <button class="btn btn-soft" type="button" id="cnShare" style="margin-top:9px">🌿 내 방·모임방에 함께 남기기</button>
         <button class="cn-go-room" type="button" id="cnGoRoom" hidden>남긴 모임방에서 보기 →</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- ═══ 2026 나의 한 해 앨범책 ═══ -->
+  <div class="overlay alb-overlay" id="sheetAlbum" hidden>
+    <div class="alb-book" role="dialog" aria-modal="true" aria-labelledby="albTitle">
+      <div class="alb-bar">
+        <button class="alb-back" type="button" data-close aria-label="앨범책 덮고 내 방으로">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          내 방
+        </button>
+        <span class="alb-bar-k" id="albTitle">2026 나의 한 해 앨범책</span>
+        <button class="alb-print" type="button" id="albPrint" aria-label="앨범책 인쇄·PDF 저장" title="앨범책 인쇄·PDF 저장">🖨️ 인쇄·PDF</button>
+      </div>
+      <div class="alb-stage" id="albStage">
+        <div class="alb-track" id="albTrack"></div>
+      </div>
+      <div class="alb-foot">
+        <button class="alb-arrow" type="button" id="albPrev" aria-label="이전 쪽">← 이전</button>
+        <div class="alb-mid">
+          <div class="alb-dots" id="albDots"></div>
+          <p class="alb-hint" id="albHint">좌우로 넘겨 보세요</p>
+        </div>
+        <button class="alb-arrow" type="button" id="albNext" aria-label="다음 쪽">다음 →</button>
       </div>
     </div>
   </div>
@@ -6314,6 +6490,7 @@ body.cover-open{overflow:hidden}
     sel.value = c.room;
   }
   function paintCardNewsShelf(){
+    paintAlbumEntry();
     var box = $('cnShelf');
     if (!box) { return; }
     var c = cardnewsState();
@@ -6478,6 +6655,19 @@ body.cover-open{overflow:hidden}
       if (t.toBlob) { t.toBlob(function(blob){ if (blob) { idbPut(key, blob); } }, 'image/jpeg', 0.86); }
     } catch (e) { /* 사진을 못 담아도 글 기록은 남아요 */ }
   }
+  function cnStoreSource(key, img){
+    /* 앨범책에 놓을 ‘사진 그 자체’를 따로 담아 둡니다 (글이 첨삭된 카드 그림 대신) */
+    try {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) { return; }
+      var sc = Math.min(1, 1000 / Math.max(w, h));
+      var t = document.createElement('canvas');
+      t.width = Math.max(1, Math.round(w * sc));
+      t.height = Math.max(1, Math.round(h * sc));
+      t.getContext('2d').drawImage(img, 0, 0, t.width, t.height);
+      if (t.toBlob) { t.toBlob(function(blob){ if (blob) { idbPut(key, blob); } }, 'image/jpeg', 0.88); }
+    } catch (e) { /* 원본 사진을 못 담아도 카드 그림과 글은 남아요 */ }
+  }
   function cnGoRoom(){
     var c = cardnewsState();
     /* 서재 등 다른 시트 위에 열렸을 수 있어 함께 닫고 모임방으로 가요 */
@@ -6507,9 +6697,14 @@ body.cover-open{overflow:hidden}
     drawCardNews();
     var cv = $('cnCanvas');
     var id = 'cn' + Date.now();
-    var photoKey = '';
-    if (cardPhoto && cv) { photoKey = 'cn:' + id; cnStorePhoto(photoKey, cv); }
-    var item = { id: id, q: c.q, no: q.no, title: q.title, text: text, at: stampNow(), thumb: cv ? cnMakeThumb(cv) : '', photoKey: photoKey, room: c.room };
+    var photoKey = '', srcKey = '';
+    if (cardPhoto && cv) {
+      photoKey = 'cn:' + id;
+      cnStorePhoto(photoKey, cv);
+      srcKey = 'cns:' + id;
+      cnStoreSource(srcKey, cardPhoto);
+    }
+    var item = { id: id, q: c.q, no: q.no, title: q.title, text: text, at: stampNow(), day: todayKey(), caption: (function(){ var el = $('cnCaption'); return el ? String(el.value || '').trim().slice(0, 60) : ''; })(), thumb: cv ? cnMakeThumb(cv) : '', photoKey: photoKey, srcKey: srcKey, room: c.room };
     c.cards.unshift(item);
     while (c.cards.length > 8) { c.cards.pop(); }
 
@@ -6553,6 +6748,8 @@ body.cover-open{overflow:hidden}
     if (ta) { ta.value = c.texts[CN_QUESTIONS[c.q].id] || ''; }
     var ph = $('cnPhoto');
     if (ph) { ph.value = ''; }
+    var capIn = $('cnCaption');
+    if (capIn) { capIn.value = (opts && opts.card && opts.card.caption) ? opts.card.caption : ''; }
     var pick = $('cnPickLabel');
     if (pick) { pick.textContent = '📷 폰 사진첩에서 사진 고르기'; }
     cnMsg('');
@@ -6652,6 +6849,454 @@ body.cover-open{overflow:hidden}
     });
   }
 
+  /* ── 2026 나의 한 해 앨범책 ──
+     카드뉴스 한 장을 문집 한 쪽으로 엮어, 좌우로 넘겨 읽고 인쇄·PDF로 소장해요. */
+  var ALB_YEAR = '2026';
+  var albPageEls = [];
+  var albIdx = 0;
+  var albPhotos = {};
+
+  function albumCards(){ return cardnewsState().cards.slice().reverse(); }
+  function albWho(){
+    var n = displayName();
+    return (n === '탐험가') ? '' : n;
+  }
+  function albWhoLabel(){ return albWho() || '나의 한 해'; }
+  function albTodayText(){
+    var d = new Date();
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function albPad(n){ return (n < 10 ? '0' : '') + n; }
+  function albDateLabel(it){
+    var m = String((it && it.day) || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) { return m[1] + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일'; }
+    return (it && it.at) ? String(it.at) : '';
+  }
+  /* 카드 본문을 항목(라벨)과 답(본문)으로 나눠요 — 앨범책의 왼쪽 라벨·오른쪽 본문이 돼요 */
+  function albBlocks(text){
+    var lines = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+    var out = [], buf = '';
+    function flush(){
+      var t = buf.replace(/\s+/g, ' ').trim();
+      if (t) { out.push({ lab: '', val: t }); }
+      buf = '';
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].replace(/\s+$/, '');
+      if (!raw.trim()) { flush(); continue; }
+      var m = raw.match(/^\s*[*·•\-]\s*(.+)$/);
+      if (!m) { buf = buf ? buf + ' ' + raw.trim() : raw.trim(); continue; }
+      flush();
+      var body = m[1].trim();
+      var ci = body.indexOf(':');
+      if (ci < 0) { ci = body.indexOf('：'); }
+      if (ci > 0) { out.push({ lab: body.slice(0, ci).trim(), val: body.slice(ci + 1).trim() }); }
+      else { out.push({ lab: '', val: body }); }
+    }
+    flush();
+    var kept = [];
+    for (var j = 0; j < out.length; j++) { if (out[j].val) { kept.push(out[j]); } }
+    return kept;
+  }
+  function albFits(flow){
+    if (!flow || flow.clientHeight < 100) { return true; }
+    return flow.scrollHeight <= flow.clientHeight + 2;
+  }
+  /* 줄바꿈 없이 긴 글은 문장 단위로 나눠 쪽에 담을 수 있게 해요 */
+  function albExpandBlocks(list){
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var b = list[i];
+      var v = String(b.val || '');
+      if (v.length <= 140) { out.push(b); continue; }
+      var parts = v.match(/[^.!?。？！]+[.!?。？！]?/g) || [v];
+      var buf = '', first = true;
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j].replace(/\s+/g, ' ').trim();
+        if (!p) { continue; }
+        if (buf && (buf + ' ' + p).length > 140) {
+          out.push({ lab: first ? b.lab : '', val: buf });
+          first = false;
+          buf = p;
+        } else {
+          buf = buf ? buf + ' ' + p : p;
+        }
+      }
+      if (buf) { out.push({ lab: first ? b.lab : '', val: buf }); }
+    }
+    return out;
+  }
+  function albNewPage(track, opts){
+    opts = opts || {};
+    var page = document.createElement('article');
+    page.className = 'alb-page' + (opts.textual ? ' alb-textual' : '');
+    var flow = document.createElement('div');
+    flow.className = 'alb-flow';
+    var head = document.createElement('div');
+    head.className = 'alb-ph';
+    var who = document.createElement('span');
+    who.className = 'alb-who';
+    who.textContent = albWhoLabel();
+    var num = document.createElement('span');
+    num.className = 'alb-pnum';
+    head.appendChild(who);
+    head.appendChild(num);
+    if (opts.running) {
+      var run = document.createElement('span');
+      run.className = 'alb-run';
+      run.textContent = opts.running;
+      head.appendChild(run);
+    }
+    flow.appendChild(head);
+    page.appendChild(flow);
+    track.appendChild(page);
+    return { page: page, flow: flow, num: num };
+  }
+  function albRowEl(block){
+    var row = document.createElement('div');
+    row.className = 'alb-row';
+    var lab = document.createElement('span');
+    lab.className = 'alb-lab';
+    lab.textContent = block.lab || '';
+    var val = document.createElement('p');
+    val.className = 'alb-val';
+    val.textContent = block.val || '';
+    row.appendChild(lab);
+    row.appendChild(val);
+    return row;
+  }
+  /* 카드 한 장 → 앨범책 한두 쪽 (넘칠 때만 다음 쪽으로 나눠요) */
+  function albCardPages(track, card, sample){
+    var made = [];
+    var q = (typeof card.q === 'number' && CN_QUESTIONS[card.q]) ? CN_QUESTIONS[card.q] : null;
+    var title = card.title || (q ? q.title : '나의 기록');
+    var sub = card.subtitle || (q ? q.subtitle : '');
+    var blocks = albBlocks(card.text);
+    if (!blocks.length) { blocks = [{ lab: '', val: String(card.text || '').trim() }]; }
+    blocks = albExpandBlocks(blocks);
+    var photo = (card.srcKey && albPhotos[card.srcKey]) ? albPhotos[card.srcKey]
+      : (card.photoKey && albPhotos[card.photoKey] ? albPhotos[card.photoKey] : '');
+    var caption = String(card.caption || '').trim() || albDateLabel(card);
+    var running = title + ' · 이어서';
+
+    var cur = albNewPage(track, { textual: !photo, running: '' });
+    made.push(cur.page);
+
+    var open = document.createElement('div');
+    open.className = 'alb-open';
+    if (sample) {
+      var badge = document.createElement('span');
+      badge.className = 'alb-sample';
+      badge.textContent = '예시로 놓은 한 장';
+      open.appendChild(badge);
+    }
+    var mark = document.createElement('span');
+    mark.className = 'alb-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = '“';
+    var h3 = document.createElement('h3');
+    h3.textContent = title;
+    open.appendChild(mark);
+    open.appendChild(h3);
+    if (sub) {
+      var ps = document.createElement('p');
+      ps.className = 'alb-sub';
+      ps.textContent = sub;
+      open.appendChild(ps);
+    }
+    var dateText = albDateLabel(card);
+    if (dateText) {
+      var pd = document.createElement('p');
+      pd.className = 'alb-src';
+      pd.textContent = dateText;
+      open.appendChild(pd);
+    }
+    cur.flow.appendChild(open);
+
+    for (var i = 0; i < blocks.length; i++) {
+      var row = albRowEl(blocks[i]);
+      cur.flow.appendChild(row);
+      if (!albFits(cur.flow) && cur.flow.childNodes.length > 2) {
+        cur.flow.removeChild(row);
+        cur = albNewPage(track, { textual: !photo, running: running });
+        made.push(cur.page);
+        cur.flow.appendChild(row);
+      }
+    }
+
+    if (photo) {
+      var fig = document.createElement('figure');
+      fig.className = 'alb-fig';
+      var flab = document.createElement('span');
+      flab.className = 'alb-lab';
+      flab.textContent = '함께 남긴 사진';
+      var box = document.createElement('div');
+      box.className = 'alb-figbox';
+      var img = document.createElement('img');
+      img.src = photo;
+      img.alt = title + ' 카드에 함께 남긴 사진';
+      var cap = document.createElement('figcaption');
+      cap.className = 'alb-cap';
+      cap.textContent = caption;
+      box.appendChild(img);
+      box.appendChild(cap);
+      fig.appendChild(flab);
+      fig.appendChild(box);
+      cur.flow.appendChild(fig);
+      if (!albFits(cur.flow) && cur.flow.childNodes.length > 2) {
+        cur.flow.removeChild(fig);
+        cur = albNewPage(track, { textual: false, running: running });
+        made.push(cur.page);
+        cur.flow.appendChild(fig);
+      }
+    } else {
+      var end = document.createElement('div');
+      end.className = 'alb-end';
+      end.setAttribute('aria-hidden', 'true');
+      end.textContent = '❧';
+      cur.flow.appendChild(end);
+    }
+    return made;
+  }
+  function albCoverEl(cards){
+    var el = document.createElement('article');
+    el.className = 'alb-page alb-cover';
+    var inner = document.createElement('div');
+    inner.className = 'alb-cover-in';
+    inner.innerHTML =
+      '<span class="alb-cover-k">' + esc(ALB_YEAR) + ' · 두 번째 숲</span>' +
+      '<h2>' + esc(ALB_YEAR) + '<br>나의 한 해<br>앨범책</h2>' +
+      '<p class="alb-cover-name">' + esc(albWhoLabel()) + (albWho() ? '의 한 해' : '') + '</p>' +
+      '<span class="alb-cover-line" aria-hidden="true"></span>' +
+      '<p class="alb-cover-meta">' + (cards.length ? '카드 ' + cards.length + '장 · ' : '') + esc(albTodayText()) + ' 엮음</p>' +
+      '<p class="alb-cover-note">한 장 한 장, 내가 남긴 문장과 사진.<br>넘길 때마다 올해의 하루가 돌아옵니다.</p>' +
+      (cards.length ? '' : '<span class="alb-cover-badge">예시로 먼저 펼쳐 보세요</span>');
+    el.appendChild(inner);
+    return el;
+  }
+  function albGuidePage(track){
+    var cur = albNewPage(track, { textual: true, running: '' });
+    var open = document.createElement('div');
+    open.className = 'alb-open';
+    open.innerHTML = '<span class="alb-mark" aria-hidden="true">“</span><h3>이렇게 엮여 볼 수 있어요</h3>' +
+      '<p class="alb-sub">내 방에서 남긴 카드뉴스 한 장이 앨범책의 한 쪽이 됩니다.</p>';
+    cur.flow.appendChild(open);
+    var rows = [
+      { lab: '① 카드 남기기', val: '‘12월 한 해 정리 카드뉴스’에서 질문 하나를 골라 답을 적어요.' },
+      { lab: '② 사진과 한 줄', val: '사진 한 장과 사진 아래 한 줄을 적으면 앨범책에 함께 놓여요.' },
+      { lab: '③ 다시 펼치기', val: '내 방의 앨범책 버튼을 누르면 언제든 한 장씩 넘겨 읽을 수 있어요.' },
+      { lab: '④ 소장하기', val: '위의 ‘인쇄·PDF’로 표지부터 모든 쪽까지 종이 책처럼 담아 둘 수 있어요.' }
+    ];
+    for (var i = 0; i < rows.length; i++) { cur.flow.appendChild(albRowEl(rows[i])); }
+    var cta = document.createElement('button');
+    cta.type = 'button';
+    cta.id = 'albGuideCta';
+    cta.className = 'alb-cta';
+    cta.textContent = '🎴 첫 카드 남기러 가기';
+    cta.addEventListener('click', function(){
+      closeSheet($('sheetAlbum'));
+      switchTab('home');
+      openCardNews();
+    });
+    cur.flow.appendChild(cta);
+    return [cur.page];
+  }
+  function albSampleCards(){
+    var picks = [0, 2], out = [];
+    for (var i = 0; i < picks.length; i++) {
+      var q = CN_QUESTIONS[picks[i]];
+      if (!q) { continue; }
+      out.push({
+        q: picks[i], no: q.no, title: q.title, subtitle: q.subtitle,
+        text: q.examples[0], at: '', day: '', photoKey: '',
+        caption: i === 0 ? '올해의 책과 공간을 떠올리며 적어 둔 한 장' : '내 기준이 된 선택들을 다시 읽어 본 한 장'
+      });
+    }
+    return out;
+  }
+  function renderAlbum(keepIdx){
+    var track = $('albTrack');
+    if (!track) { return; }
+    track.style.transition = 'none';
+    track.style.transform = 'translateX(0)';
+    track.innerHTML = '';
+    albPageEls = [];
+    var cards = albumCards();
+    track.appendChild(albCoverEl(cards));
+    albPageEls.push(track.lastChild);
+    if (!cards.length) {
+      albPageEls = albPageEls.concat(albGuidePage(track));
+      var samples = albSampleCards();
+      for (var s = 0; s < samples.length; s++) {
+        albPageEls = albPageEls.concat(albCardPages(track, samples[s], true));
+      }
+    } else {
+      for (var i = 0; i < cards.length; i++) {
+        albPageEls = albPageEls.concat(albCardPages(track, cards[i], false));
+      }
+    }
+    for (var p = 1; p < albPageEls.length; p++) {
+      var num = albPageEls[p].querySelector('.alb-pnum');
+      if (num) { num.textContent = albPad(p); }
+    }
+    paintAlbumNav();
+    albumGo(typeof keepIdx === 'number' ? keepIdx : 0, true);
+  }
+  function paintAlbumNav(){
+    var dots = $('albDots');
+    if (!dots) { return; }
+    dots.innerHTML = '';
+    var total = albPageEls.length;
+    if (total > 9) {
+      var prog = document.createElement('div');
+      prog.className = 'alb-prog';
+      var bar = document.createElement('i');
+      bar.appendChild(document.createElement('b'));
+      var cnt = document.createElement('span');
+      cnt.className = 'alb-count';
+      prog.appendChild(bar);
+      prog.appendChild(cnt);
+      dots.appendChild(prog);
+      return;
+    }
+    for (var i = 0; i < total; i++) {
+      (function(idx){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'alb-dot';
+        b.setAttribute('aria-label', (idx + 1) + '쪽 보기');
+        b.addEventListener('click', function(){ albumGo(idx); });
+        dots.appendChild(b);
+      })(i);
+    }
+  }
+  function albumGo(i, instant){
+    var total = albPageEls.length;
+    if (!total) { return; }
+    i = Math.max(0, Math.min(total - 1, i));
+    albIdx = i;
+    var track = $('albTrack');
+    if (!track) { return; }
+    track.style.transition = instant ? 'none' : '';
+    track.style.transform = 'translateX(' + (-i * 100) + '%)';
+    if (instant) {
+      window.setTimeout(function(){ if (track) { track.style.transition = ''; } }, 30);
+    }
+    var dots = $('albDots');
+    if (dots) {
+      var ds = dots.querySelectorAll('.alb-dot');
+      for (var d = 0; d < ds.length; d++) {
+        if (d === i) { ds[d].setAttribute('aria-current', 'true'); }
+        else { ds[d].removeAttribute('aria-current'); }
+      }
+      var fill = dots.querySelector('.alb-prog b');
+      if (fill) { fill.style.width = Math.round(((i + 1) / total) * 100) + '%'; }
+      var cnt = dots.querySelector('.alb-count');
+      if (cnt) { cnt.textContent = (i + 1) + ' / ' + total; }
+    }
+    var prev = $('albPrev'), next = $('albNext');
+    if (prev) { prev.disabled = i <= 0; }
+    if (next) { next.disabled = i >= total - 1; }
+    var hint = $('albHint');
+    if (hint) {
+      hint.textContent = i === 0 ? '좌우로 넘겨 보세요'
+        : (i >= total - 1 ? '마지막 쪽이에요 · 🖨️로 소장해 보세요' : '좌우로 넘겨 보세요');
+    }
+  }
+  function albumLoadPhotos(cb){
+    var cards = albumCards();
+    var keys = [];
+    for (var i = 0; i < cards.length; i++) {
+      var k = cards[i].srcKey || cards[i].photoKey;
+      if (k && !albPhotos[k]) { keys.push(k); }
+    }
+    if (!keys.length) { cb(); return; }
+    var waiting = keys.length, done = false;
+    function tick(){ if (--waiting <= 0 && !done) { done = true; cb(); } }
+    for (var j = 0; j < keys.length; j++) {
+      (function(key){
+        idbGet(key, function(blob){
+          if (blob) {
+            try { albPhotos[key] = URL.createObjectURL(blob); } catch (e) { /* 사진 없이 글만 */ }
+          }
+          tick();
+        });
+      })(keys[j]);
+    }
+  }
+  function openAlbum(){
+    var ov = $('sheetAlbum');
+    if (!ov || !ov.hidden) { return; }
+    ov.hidden = false;
+    openSheetEl = ov;
+    document.body.classList.add('album-open');
+    albumLoadPhotos(function(){
+      renderAlbum();
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function(){
+          if (ov.hidden) { return; }
+          renderAlbum(albIdx); /* 글꼴이 준비되면 줄 나눔을 다시 맞춰요 */
+        });
+      }
+    });
+  }
+  function paintAlbumEntry(){
+    var sub = $('albumOpenSub');
+    if (!sub) { return; }
+    var n = cardnewsState().cards.length;
+    sub.textContent = n
+      ? ('카드 ' + n + '장 · 한 장씩 넘겨 읽는 ' + ALB_YEAR + ' 기록')
+      : '아직 빈 앨범이에요 · 눌러서 예시로 펼쳐 보기';
+  }
+  function bindAlbum(){
+    var openBtn = $('albumOpenBtn');
+    if (openBtn) { openBtn.addEventListener('click', openAlbum); }
+    var prev = $('albPrev'), next = $('albNext');
+    if (prev) { prev.addEventListener('click', function(){ albumGo(albIdx - 1); }); }
+    if (next) { next.addEventListener('click', function(){ albumGo(albIdx + 1); }); }
+    var pr = $('albPrint');
+    if (pr) { pr.addEventListener('click', function(){ window.print(); }); }
+    var stage = $('albStage'), track = $('albTrack');
+    if (stage && track) {
+      var sx = 0, sy = 0, dx = 0, dy = 0, down = false, moved = false, w = 1;
+      stage.addEventListener('pointerdown', function(e){
+        if (e.button && e.button !== 0) { return; }
+        down = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0;
+        w = stage.clientWidth || 1;
+        track.style.transition = 'none';
+      });
+      stage.addEventListener('pointermove', function(e){
+        if (!down) { return; }
+        dx = e.clientX - sx; dy = e.clientY - sy;
+        if (!moved && Math.abs(dx) < 6) { return; }
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 16) { return; }
+        moved = true;
+        var shift = (dx / w) * 100;
+        if ((albIdx === 0 && dx > 0) || (albIdx === albPageEls.length - 1 && dx < 0)) { shift *= 0.28; }
+        track.style.transform = 'translateX(' + (-albIdx * 100 + shift) + '%)';
+      });
+      function endDrag(){
+        if (!down) { return; }
+        down = false;
+        track.style.transition = '';
+        var thr = Math.min(70, w * 0.18);
+        if (moved && dx <= -thr) { albumGo(albIdx + 1); }
+        else if (moved && dx >= thr) { albumGo(albIdx - 1); }
+        else { albumGo(albIdx); }
+        dx = 0; dy = 0; moved = false;
+      }
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('pointerleave', endDrag);
+    }
+    document.addEventListener('keydown', function(e){
+      var ov = $('sheetAlbum');
+      if (!ov || ov.hidden) { return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); albumGo(albIdx - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); albumGo(albIdx + 1); }
+    });
+  }
+
   /* ── 시트 열고 닫기 ─────────────────── */
   var openSheetEl = null;
   var lastFocus = null;
@@ -6682,6 +7327,7 @@ body.cover-open{overflow:hidden}
     var target = el || openSheetEl;
     if (!target) { return; }
     target.hidden = true;
+    if (target.id === 'sheetAlbum') { document.body.classList.remove('album-open'); }
     if (openSheetEl === target) { openSheetEl = null; }
     stopBreath();
     stopTimer();
@@ -8320,6 +8966,7 @@ body.cover-open{overflow:hidden}
     $('noteLessonBtn').addEventListener('click', noteToLesson);
     bindPoster();
     bindCardNews();
+    bindAlbum();
     $('drawerToggle').addEventListener('click', function(){
       var list = $('drawerList');
       var willOpen = list.hidden;
