@@ -5995,18 +5995,33 @@ body.cover-open{overflow:hidden}
     ctx.beginPath(); ctx.ellipse(W * 0.88, H * 0.69, W * 0.62, H * 0.12, 0, 0, Math.PI * 2); ctx.fill();
 
     var tree = function(x, base, s, a){
+      var h = 112 * s;
+      ctx.fillStyle = 'rgba(96,116,92,' + Math.min(1, a * 0.85) + ')';
+      ctx.fillRect(x - 2.4 * s, base - h, 4.8 * s, h);
       ctx.fillStyle = 'rgba(86,110,84,' + a + ')';
-      ctx.fillRect(x - 3 * s, base - 120 * s, 6 * s, 120 * s);
-      ctx.beginPath(); ctx.ellipse(x, base - 140 * s, 34 * s, 46 * s, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x - 24 * s, base - 112 * s, 24 * s, 30 * s, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(x + 24 * s, base - 118 * s, 26 * s, 32 * s, 0, 0, Math.PI * 2); ctx.fill();
+      var cy = base - h - 22 * s;
+      ctx.beginPath(); ctx.ellipse(x, cy - 12 * s, 30 * s, 34 * s, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x - 25 * s, cy + 4 * s, 22 * s, 24 * s, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 25 * s, cy + 2 * s, 23 * s, 25 * s, 0.25, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x - 11 * s, cy + 21 * s, 21 * s, 19 * s, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 13 * s, cy + 19 * s, 19 * s, 17 * s, -0.2, 0, Math.PI * 2); ctx.fill();
     };
-    tree(W * 0.08, H * 0.7, 1.15, 0.44);
-    tree(W * 0.19, H * 0.72, 0.8, 0.36);
-    tree(W * 0.3, H * 0.705, 0.95, 0.32);
-    tree(W * 0.7, H * 0.715, 0.85, 0.34);
-    tree(W * 0.82, H * 0.7, 1.05, 0.4);
-    tree(W * 0.93, H * 0.725, 0.75, 0.3);
+    /* 뒤쪽 숲선 — 나무 한 그루씩보다 자연스러운 경계 */
+    ctx.fillStyle = 'rgba(140,162,128,.22)';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.735);
+    for (var wx = 0; wx <= W; wx += 30) {
+      ctx.lineTo(wx, H * 0.71 + Math.sin(wx * 0.009) * 16 + Math.sin(wx * 0.027) * 7);
+    }
+    ctx.lineTo(W, H * 0.84); ctx.lineTo(0, H * 0.84); ctx.closePath(); ctx.fill();
+
+    tree(W * 0.07, H * 0.705, 1.1, 0.42);
+    tree(W * 0.17, H * 0.727, 0.74, 0.34);
+    tree(W * 0.28, H * 0.7, 0.92, 0.3);
+    tree(W * 0.36, H * 0.735, 0.64, 0.26);
+    tree(W * 0.69, H * 0.722, 0.78, 0.3);
+    tree(W * 0.81, H * 0.7, 1.0, 0.38);
+    tree(W * 0.92, H * 0.73, 0.7, 0.28);
 
     ctx.fillStyle = 'rgba(206,194,163,.62)';
     ctx.beginPath(); ctx.ellipse(W * 0.5, H * 0.88, W * 0.85, H * 0.1, 0, 0, Math.PI * 2); ctx.fill();
