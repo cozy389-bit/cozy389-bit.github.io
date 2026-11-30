@@ -7072,7 +7072,7 @@ body.cover-open{overflow:hidden}
     inner.innerHTML =
       '<span class="alb-cover-k">' + esc(ALB_YEAR) + ' · 두 번째 숲</span>' +
       '<h2>' + esc(ALB_YEAR) + '<br>나의 한 해<br>앨범책</h2>' +
-      '<p class="alb-cover-name">' + esc(albWhoLabel()) + (albWho() ? '의 한 해' : '') + '</p>' +
+      (albWho() ? '<p class="alb-cover-name">' + esc(albWho()) + '의 한 해</p>' : '') +
       '<span class="alb-cover-line" aria-hidden="true"></span>' +
       '<p class="alb-cover-meta">' + (cards.length ? '카드 ' + cards.length + '장 · ' : '') + esc(albTodayText()) + ' 엮음</p>' +
       '<p class="alb-cover-note">한 장 한 장, 내가 남긴 문장과 사진.<br>넘길 때마다 올해의 하루가 돌아옵니다.</p>' +
