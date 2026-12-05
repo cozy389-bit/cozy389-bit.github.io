@@ -1004,6 +1004,82 @@ select{
 #guildApplyToggle{margin-top:14px}
 #guildApplyDone{margin:12px 0 0}
 
+/* ── 재능의 공방 · 내 경험 자산 만들기 ───── */
+.ea-wrap{margin:16px 0 6px;padding:16px 15px 15px;border-radius:20px;background:linear-gradient(180deg,#FBF7EC,#FFFDF9);border:1.5px solid #EADFC6}
+.ea-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ea-head h2{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#33413A;margin:0}
+.ea-sub{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#9A8B6A;letter-spacing:-.01em;line-height:1.5}
+.ea-head .seed-pill{flex:0 0 auto;white-space:normal;text-align:left;max-width:42%}
+.ea-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 14px;padding:0}
+.ea-steps li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:14px;background:#FFFDF7;border:1.5px solid #EEE6D3;text-align:center}
+.ea-steps li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F3EEE0;color:#A08B62;font-style:normal;font-size:12px;font-weight:800}
+.ea-steps li b{font-size:12.5px;font-weight:800;color:#6B6353;letter-spacing:-.01em;line-height:1.3}
+.ea-steps li em{font-style:normal;font-size:10.5px;font-weight:700;color:#A49A85;line-height:1.35}
+.ea-steps li.on{background:#E9F1EC;border-color:#B9D3C3}
+.ea-steps li.on i{background:#2E5E4E;color:#fff}
+.ea-steps li.on b{color:#254B3F}
+.ea-steps li.done{background:#F3F8F4;border-color:#CFE0D4}
+.ea-steps li.done i{background:#CFE3D6;color:#254B3F}
+.ea-steps li.done b{color:#3B5C4E}
+.ea-form .field{margin-bottom:11px}
+.ea-form .field label{font-size:13.5px;line-height:1.45}
+.ea-qn{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#EFE7D3;color:#8A7452;font-size:11px;font-weight:800;vertical-align:-3px}
+.ea-form input[type="text"],.ea-form textarea{font-size:16px;background:#fff}
+.ea-form textarea{min-height:66px}
+.ea-acts{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ea-acts .btn{min-height:52px;font-size:15.5px}
+.ea-hint{margin:10px 2px 0;font-size:12px;font-weight:700;color:#9A8B6A;line-height:1.6}
+.ea-result{margin-top:16px;padding-top:16px;border-top:1px dashed #E5D9BF}
+.ea-result[hidden]{display:none}
+.ea-card{position:relative;padding:18px 17px 15px;border-radius:20px;background:linear-gradient(180deg,#FFFDF7 0%,#FAF6EC 100%);border:1.5px solid #E5D6B8;box-shadow:0 10px 26px rgba(46,94,78,.08)}
+.ea-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ea-card-kicker{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#A28D63}
+.ea-card-badge{padding:4px 9px;border-radius:999px;background:#F6E3C4;color:#8A5A1C;font-size:10.5px;font-weight:800;letter-spacing:-.01em}
+.ea-card-badge[hidden]{display:none}
+.ea-card-label{margin:12px 0 6px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#B0A184}
+.ea-card-title{margin:0 0 14px;font-size:19px;font-weight:800;line-height:1.42;letter-spacing:-.02em;color:#22302A}
+.ea-card-block{margin:0 0 11px;padding:0 0 11px;border-bottom:1px dashed #EAE0CB}
+.ea-card-block.tip{border-bottom:0;padding-bottom:0;margin-bottom:13px}
+.ea-card-key{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#2E5E4E}
+.ea-card-val{margin:4px 0 0;font-size:14.5px;font-weight:600;line-height:1.62;color:#3C4A43;white-space:pre-wrap}
+.ea-card-block.tip .ea-card-val{background:#FFFCF6;border-left:3px solid #E3C68F;border-radius:0 10px 10px 0;padding:9px 11px;font-size:13.5px}
+.ea-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:#8B907F}
+.ea-save{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ea-save .btn{min-height:52px;font-size:15.5px}
+.ea-exits{margin-top:16px}
+.ea-exits-label{margin:0 2px 8px;font-size:12px;font-weight:800;color:#8A7452;letter-spacing:-.01em;line-height:1.5}
+.ea-exit{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;margin-bottom:8px;padding:11px 12px;text-align:left;border-radius:16px;background:#fff;border:1.5px solid #E7E0D2}
+.ea-exit:active{background:#F7F4EA}
+.ea-exit-ico{flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#F6F2E7;border:1px solid #EDE5D2;font-size:16px}
+.ea-exit-txt{flex:1 1 auto;min-width:0}
+.ea-exit-txt b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:#33413A;line-height:1.35}
+.ea-exit-txt em{display:block;margin-top:2px;font-style:normal;font-size:11.5px;font-weight:700;color:#8B907F;line-height:1.45}
+.ea-exit-go{flex:0 0 auto;font-size:20px;font-weight:800;color:#B9AE95;line-height:1}
+.ea-room-link{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 8px;border:0;background:none;color:#2E5E4E;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.ea-room-link[hidden]{display:none}
+.ea-shelf{display:flex;flex-direction:column;gap:9px}
+.ea-empty{margin:2px 2px 10px;font-size:12.5px;font-weight:700;color:#8B907F;line-height:1.6}
+.ea-mini{padding:12px 13px;border-radius:15px;background:#fff;border:1.5px solid #EEE7D7}
+.ea-mini-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px}
+.ea-mini-kicker{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#A28D63}
+.ea-tag{padding:2px 7px;border-radius:999px;background:#E9F1EC;color:#254B3F;font-size:10px;font-weight:800}
+.ea-tag.gold{background:#F6E3C4;color:#8A5A1C}
+.ea-mini-title{margin:0 0 5px;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:#22302A}
+.ea-mini-line{margin:0 0 5px;font-size:12px;font-weight:700;color:#4A5A52;line-height:1.5}
+.ea-mini-line b{color:#2E5E4E}
+.ea-mini-tip{margin:0 0 6px;font-size:12px;font-weight:600;color:#5B6A62;line-height:1.6}
+.ea-mini-foot{margin:0;font-size:10.5px;font-weight:700;color:#9AA39D}
+.ea-shelf-portfolio{margin-top:14px;padding-top:12px;border-top:1px dashed #E5DCC8}
+.ea-shelf-portfolio[hidden]{display:none}
+.ea-shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ea-shelf-head b{font-size:13px;font-weight:800;color:#8A5A1C}
+.ea-shelf-head span{font-size:11px;font-weight:800;color:#A28D63}
+.ea-pf-row{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:13px;background:#FFFCF6;border:1px dashed #E7DCC3;margin-bottom:7px}
+.ea-pf-mark{flex:0 0 28px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#F6F2E7;border:1px solid #EDE5D2;font-size:14px}
+.ea-pf-txt{flex:1 1 auto;min-width:0}
+.ea-pf-txt b{display:block;font-size:13px;font-weight:800;color:#33413A;line-height:1.4}
+.ea-pf-txt em{display:block;margin-top:2px;font-style:normal;font-size:11px;font-weight:700;color:#9AA39D;line-height:1.45}
+
 /* toast + fx */
 .toast{
   position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));
@@ -2652,6 +2728,23 @@ body.cover-open{overflow:hidden}
         </div>
       </details>
 
+      <details class="room-drawer" id="eaRoomDrawer">
+        <summary>
+          <span class="rd-ico" aria-hidden="true">🪪</span>
+          <span class="rd-txt"><b>나의 경험 자산함</b><em id="eaRoomSub">저장한 경험 카드가 여기에 모여요</em>
+            <span class="seed-pill" data-seed="asset">🌱 카드 저장 +15 씨앗</span></span>
+          <span class="rd-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="rd-body">
+          <p class="ea-empty" id="eaShelfEmpty" hidden>아직 저장한 경험 카드가 없어요. 재능의 공방에서 세 칸을 채우면 첫 장이 여기에 들어와요.</p>
+          <div class="ea-shelf" id="eaShelfList"></div>
+          <div class="ea-shelf-portfolio" id="eaPortfolioWrap" hidden>
+            <div class="ea-shelf-head"><b>강사 포트폴리오</b><span id="eaPortfolioCount">0장</span></div>
+            <div class="ea-shelf" id="eaPortfolioList"></div>
+          </div>
+        </div>
+      </details>
+
       <details class="room-drawer">
         <summary>
           <span class="rd-ico" aria-hidden="true">📖</span>
@@ -3308,6 +3401,86 @@ body.cover-open{overflow:hidden}
           <span class="ico" aria-hidden="true">🧶</span>
           <p><span class="share-tip-kicker">내 경험을 팁으로 나누면</span>선물함에 <b>‘재능 나눔 배지’</b>가 쌓여요. 아래에서 분야와 한 줄 소개만 남겨도, 오래 해 온 일이 10분 수업이 되는 첫 걸음이 됩니다.</p>
         </div>
+
+        <section class="ea-wrap" id="eaSection" aria-labelledby="eaTitle">
+          <div class="ea-head">
+            <div>
+              <h2 id="eaTitle">내 경험 자산 만들기</h2>
+              <span class="ea-sub">꺼내기 → 묶기 → 돌리기 · 세 칸이면 카드 한 장이 돼요</span>
+            </div>
+            <span class="seed-pill" data-seed="asset">🌱 카드 저장 +15 씨앗</span>
+          </div>
+          <ol class="ea-steps" aria-label="경험 자산 만들기 3단계">
+            <li id="eaStep1" class="on"><i aria-hidden="true">1</i><b>꺼내기</b><em>질문 세 칸</em></li>
+            <li id="eaStep2"><i aria-hidden="true">2</i><b>묶기</b><em>카드 한 장</em></li>
+            <li id="eaStep3"><i aria-hidden="true">3</i><b>돌리기</b><em>세 갈래 길</em></li>
+          </ol>
+          <div class="ea-form">
+            <div class="field">
+              <label for="eaQ1"><span class="ea-qn" aria-hidden="true">1</span>남보다 조금 덜 헤맸던 일은?</label>
+              <input type="text" id="eaQ1" maxlength="60" autocomplete="off" placeholder="예) 은퇴 후 혼자 밥 차려 먹기 7일 루틴">
+            </div>
+            <div class="field">
+              <label for="eaQ2"><span class="ea-qn" aria-hidden="true">2</span>주변에서 나한테 자주 묻는 건?</label>
+              <textarea id="eaQ2" rows="3" maxlength="200" placeholder="핵심 팁 1~3줄이면 충분해요. 예) 장 보는 날 재료를 한 번에 다듬어 두면 평일 저녁은 10분이면 차려져요."></textarea>
+            </div>
+            <div class="field">
+              <label for="eaQ3"><span class="ea-qn" aria-hidden="true">3</span>누구에게 도움이 될까요?</label>
+              <input type="text" id="eaQ3" maxlength="60" autocomplete="off" placeholder="예) 혼자 식사 챙기기 막막한 분">
+            </div>
+            <div class="ea-acts">
+              <button class="btn btn-ghost" type="button" id="eaExampleBtn">예시 채워보기</button>
+              <button class="btn btn-primary" type="button" id="eaBuildBtn" disabled>세 칸을 채우면 카드가 만들어져요</button>
+            </div>
+            <p class="ea-hint">처음이어도 괜찮아요. ‘예시 채워보기’를 누르면 세 칸이 채워져, 카드가 어떻게 되는지 먼저 볼 수 있어요.</p>
+          </div>
+          <div class="ea-result" id="eaResult" hidden>
+            <div class="ea-card" id="eaCard">
+              <div class="ea-card-top">
+                <span class="ea-card-kicker">두 번째 숲 · 재능의 공방</span>
+                <span class="ea-card-badge" id="eaPortfolioBadge" hidden>강사 포트폴리오 보관됨</span>
+              </div>
+              <p class="ea-card-label">나의 경험 자산 카드</p>
+              <h3 class="ea-card-title" id="eaCardTitle">내 경험 자산 카드</h3>
+              <div class="ea-card-block">
+                <span class="ea-card-key">추천 대상</span>
+                <p class="ea-card-val" id="eaCardTarget">—</p>
+              </div>
+              <div class="ea-card-block tip">
+                <span class="ea-card-key">핵심 팁</span>
+                <p class="ea-card-val" id="eaCardTips">—</p>
+              </div>
+              <div class="ea-card-foot">
+                <span id="eaCardAuthor">탐험가님</span>
+                <span id="eaCardDate">숲 인증 오늘</span>
+              </div>
+            </div>
+            <div class="ea-save">
+              <button class="btn btn-primary" type="button" id="eaSaveBtn">내 서랍에 저장 (+15 씨앗)</button>
+              <button class="btn btn-ghost" type="button" id="eaPngBtn">카드 이미지로 저장(.png)</button>
+            </div>
+            <div class="ea-exits" role="group" aria-label="경험 자산 돌리기">
+              <p class="ea-exits-label">3단계 · 돌리기 — 한 장을 어디로 보낼까요?</p>
+              <button class="ea-exit" type="button" data-ea-go="pumasi">
+                <span class="ea-exit-ico" aria-hidden="true">🤝</span>
+                <span class="ea-exit-txt"><b>품앗이로 나누기</b><em>동네 광장 작성란에 제목·설명이 채워져요</em></span>
+                <span class="ea-exit-go" aria-hidden="true">›</span>
+              </button>
+              <button class="ea-exit" type="button" data-ea-go="guild">
+                <span class="ea-exit-ico" aria-hidden="true">🔨</span>
+                <span class="ea-exit-txt"><b>10분 길드장 열어보기</b><em>공방 길드장 제안 목록에 올라가요</em></span>
+                <span class="ea-exit-go" aria-hidden="true">›</span>
+              </button>
+              <button class="ea-exit" type="button" data-ea-go="portfolio">
+                <span class="ea-exit-ico" aria-hidden="true">🪪</span>
+                <span class="ea-exit-txt"><b>강사 포트폴리오로 모으기</b><em>카드에 배지가 붙고 내 방에 모여요</em></span>
+                <span class="ea-exit-go" aria-hidden="true">›</span>
+              </button>
+            </div>
+            <button class="ea-room-link" type="button" id="eaGoRoom" hidden>내 방 · 나의 경험 자산함에서 보기 ›</button>
+          </div>
+          <canvas id="eaCanvas" width="1080" height="1350" style="display:none" aria-hidden="true"></canvas>
+        </section>
 
         <div class="gh-sub">
           <h2>내 경험이 수업·수입이 되는 3단계</h2>
@@ -4214,7 +4387,15 @@ body.cover-open{overflow:hidden}
       letter: { pending: null, delivered: null },
       rooms: { custom: [], posts: {}, stamps: {}, meet: {}, myStamps: {}, extraComments: {}, demo: {}, artway: { weeks: {}, done: {}, paid: {}, noteSaved: false } },
       poster: { name: '', quote: '', source: '', reason: '', caption: '', nameEdited: false, ready: false, saved: false, shared: false, rewarded: false },
-      cardnews: { q: 0, texts: {}, room: 'artway', cards: [], rewarded: false }
+      cardnews: { q: 0, texts: {}, room: 'artway', cards: [], rewarded: false },
+      asset: {
+        q1: '', q2: '', q3: '',
+        built: false, builtDay: '',
+        saved: false, rewarded: false,
+        portfolio: false, pumasi: false, guild: false, guildVote: false,
+        guildTitle: '', guildLine: '', guildTarget: '', guildDay: '',
+        items: []
+      }
     };
   }
   var state = defaults();
@@ -7992,6 +8173,10 @@ body.cover-open{overflow:hidden}
         if (Object.prototype.hasOwnProperty.call(r, k) && r[k]) { return ['✓ +5 씨앗 받음', true]; }
       }
       return ['🌱 ‘배우고 싶어요’ 5명 차면 +5 씨앗', false];
+    },
+    asset: function(){
+      var a = (state.asset && typeof state.asset === 'object') ? state.asset : {};
+      return a.rewarded ? ['✓ +15 씨앗 받음', true] : ['🌱 카드 저장 +15 씨앗', false];
     }
   };
   function paintSeedHints(){
@@ -8606,6 +8791,7 @@ body.cover-open{overflow:hidden}
       b.disabled = true;
       b.textContent = '한 줄 적으면 완료할 수 있어요';
     }
+    paintAsset();
   }
 
   /* ── 섬 4 · 재능의 공방 · 길드장 ────── */
@@ -8687,6 +8873,25 @@ body.cover-open{overflow:hidden}
         '<p class="gh-first">🌰 토리: 카드를 읽고 왔어요. 아직 첫 반응 전인 게 당연해요 — 1기가 열리면 이 자리에서 알려 드릴게요.</p>' +
         '</article>';
     }
+    var as = assetState();
+    if (as.guild && as.guildTitle) {
+      var gv = !!as.guildVote;
+      var gcount = gv ? 1 : 0;
+      html += '<article class="gh-card mine ea-guild">' +
+        '<div class="gh-top">' +
+        '<span class="gh-ava" style="background:#CFE3D6;color:#254B3F">나</span>' +
+        '<div class="gh-who"><b>' + esc(displayName()) + ' 10분 길드장 후보</b><span>' + esc(as.guildTarget || '내 경험 자산에서 올림') + ' · 내 경험 자산</span></div>' +
+        '<span class="gh-badge open">경험 자산</span>' +
+        '</div>' +
+        '<h3 class="gh-title">' + esc(as.guildTitle) + '</h3>' +
+        '<p class="gh-line">' + esc(as.guildLine) + '</p>' +
+        '<div class="gh-bar"><i style="width:' + Math.round(gcount / 5 * 100) + '%"></i></div>' +
+        '<div class="gh-foot"><span class="gh-count">궁금해요 ' + gcount + '/5명</span>' +
+        '<button class="gh-vote" type="button" data-ea-guild="1" aria-pressed="' + (gv ? 'true' : 'false') + '">' +
+        (gv ? '궁금해요 눌렀어요' : '궁금해요') + '</button></div>' +
+        '<p class="gh-first">🌰 토리: 내 경험 자산 카드에서 올라온 제안이에요. 1기가 열리면 이 자리에서 ‘궁금해요’가 모입니다.</p>' +
+        '</article>';
+    }
     for (var i = 0; i < GUILDS.length; i++) {
       var g = GUILDS[i];
       var now = guildNow(g);
@@ -8716,6 +8921,346 @@ body.cover-open{overflow:hidden}
     list.innerHTML = html;
     paintGuildApply();
     paintSeedHints();
+  }
+
+  /* ══ 재능의 공방 · 내 경험 자산 만들기 ═══════════════════════════
+     1단계 꺼내기(질문 세 칸) → 2단계 묶기(나만의 카드 한 장) → 3단계 돌리기(세 갈래)
+     ═══════════════════════════════════════════════════════════ */
+  var EA_EXAMPLE = {
+    q1: '은퇴 후 혼자 밥 차려 먹기 7일 루틴',
+    q2: '장 보는 날 재료를 한 번에 다듬어 두고, 냉장고에 세 칸(오늘·내일·여유)으로 나눠 둬요. 그러면 평일 저녁은 밥과 국만 데우면 10분이면 차려져요. 제일 중요한 건 저녁 메뉴를 아침에 미리 정해 두는 거예요.',
+    q3: '혼자 식사 챙기기가 막막한 분'
+  };
+  var EA_W = 1080, EA_H = 1350;
+
+  function assetState(){
+    if (!state.asset || typeof state.asset !== 'object') { state.asset = {}; }
+    var a = state.asset;
+    if (typeof a.q1 !== 'string') { a.q1 = ''; }
+    if (typeof a.q2 !== 'string') { a.q2 = ''; }
+    if (typeof a.q3 !== 'string') { a.q3 = ''; }
+    if (typeof a.built !== 'boolean') { a.built = false; }
+    if (typeof a.builtDay !== 'string') { a.builtDay = ''; }
+    if (typeof a.saved !== 'boolean') { a.saved = false; }
+    if (typeof a.rewarded !== 'boolean') { a.rewarded = false; }
+    if (typeof a.portfolio !== 'boolean') { a.portfolio = false; }
+    if (typeof a.pumasi !== 'boolean') { a.pumasi = false; }
+    if (typeof a.guild !== 'boolean') { a.guild = false; }
+    if (typeof a.guildVote !== 'boolean') { a.guildVote = false; }
+    if (typeof a.guildTitle !== 'string') { a.guildTitle = ''; }
+    if (typeof a.guildLine !== 'string') { a.guildLine = ''; }
+    if (typeof a.guildTarget !== 'string') { a.guildTarget = ''; }
+    if (typeof a.guildDay !== 'string') { a.guildDay = ''; }
+    if (!Array.isArray(a.items)) { a.items = []; }
+    return a;
+  }
+  function eaCut(s, n){
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return (n && s.length > n) ? s.slice(0, n - 1) + '…' : s;
+  }
+  function eaDateLabel(d){
+    var t = d || new Date();
+    return t.getFullYear() + '년 ' + (t.getMonth() + 1) + '월 ' + t.getDate() + '일';
+  }
+  function eaCardData(){
+    var a = assetState();
+    var q1 = a.q1.trim(), q2 = a.q2.trim(), q3 = a.q3.trim();
+    return {
+      q1: q1, q2: q2, q3: q3,
+      ready: !!(q1 && q2 && q3),
+      title: q1 || '내 경험 자산 카드',
+      target: q3,
+      tips: q2,
+      author: displayName(),
+      date: eaDateLabel(new Date()),
+      day: todayKey()
+    };
+  }
+  function eaSavedMatch(card){
+    var a = assetState();
+    for (var i = 0; i < a.items.length; i++) {
+      var it = a.items[i];
+      if (it.q1 === card.q1 && it.q2 === card.q2 && it.q3 === card.q3) { return it; }
+    }
+    return null;
+  }
+  function paintAssetSteps(card){
+    var a = assetState();
+    var states = [
+      !!(card && card.ready),
+      !!(card && card.ready && a.built),
+      !!(a.pumasi || a.guild || a.portfolio)
+    ];
+    var activeSet = false;
+    for (var i = 0; i < states.length; i++) {
+      var el = $('eaStep' + (i + 1));
+      if (!el) { continue; }
+      el.classList.toggle('done', states[i]);
+      var on = !states[i] && !activeSet;
+      if (on) { activeSet = true; }
+      el.classList.toggle('on', on);
+    }
+  }
+  function paintAssetShelf(){
+    var a = assetState();
+    var list = $('eaShelfList');
+    var sub = $('eaRoomSub');
+    var empty = $('eaShelfEmpty');
+    var pf = [];
+    for (var i = 0; i < a.items.length; i++) { if (a.items[i].portfolio) { pf.push(a.items[i]); } }
+    if (sub) {
+      sub.textContent = a.items.length
+        ? '경험 카드 ' + a.items.length + '장 · 강사 포트폴리오 ' + pf.length + '장'
+        : '저장한 경험 카드가 여기에 모여요';
+    }
+    if (list) {
+      var html = '';
+      for (var j = 0; j < a.items.length; j++) { html += eaMiniCard(a.items[j]); }
+      list.innerHTML = html;
+    }
+    if (empty) {
+      empty.hidden = a.items.length > 0;
+      if (list) { list.hidden = a.items.length === 0; }
+    }
+    var wrap = $('eaPortfolioWrap');
+    var plist = $('eaPortfolioList');
+    if (wrap && plist) {
+      var phtml = '';
+      for (var k = 0; k < pf.length; k++) { phtml += eaPortfolioRow(pf[k]); }
+      plist.innerHTML = phtml;
+      wrap.hidden = pf.length === 0;
+      if ($('eaPortfolioCount')) { $('eaPortfolioCount').textContent = pf.length + '장'; }
+    }
+  }
+  function eaMiniCard(it){
+    var tags = '';
+    if (it.portfolio) { tags += '<span class="ea-tag gold">강사 포트폴리오</span>'; }
+    if (it.pumasi) { tags += '<span class="ea-tag">품앗이로 나눔</span>'; }
+    if (it.guild) { tags += '<span class="ea-tag">길드장 제안</span>'; }
+    return '<article class="ea-mini">' +
+      '<div class="ea-mini-top"><span class="ea-mini-kicker">경험 자산 · ' + esc(it.date || '') + '</span>' + tags + '</div>' +
+      '<h3 class="ea-mini-title">' + esc(it.title) + '</h3>' +
+      (it.target ? '<p class="ea-mini-line"><b>추천 대상</b> ' + esc(it.target) + '</p>' : '') +
+      (it.tips ? '<p class="ea-mini-tip">' + esc(it.tips) + '</p>' : '') +
+      '<p class="ea-mini-foot">' + esc(it.author || displayName()) + '님 · 숲 인증</p>' +
+      '</article>';
+  }
+  function eaPortfolioRow(it){
+    return '<div class="ea-pf-row">' +
+      '<span class="ea-pf-mark" aria-hidden="true">🪪</span>' +
+      '<span class="ea-pf-txt"><b>' + esc(it.title) + '</b><em>' + esc(it.target || '경험 자산') + ' · ' + esc(it.date || '') + '</em></span>' +
+      '</div>';
+  }
+  function paintAsset(){
+    var a = assetState();
+    var card = eaCardData();
+    var q1 = $('eaQ1'), q2 = $('eaQ2'), q3 = $('eaQ3');
+    if (!q1 || !q2 || !q3) { return; }
+    if (q1.value !== a.q1) { q1.value = a.q1; }
+    if (q2.value !== a.q2) { q2.value = a.q2; }
+    if (q3.value !== a.q3) { q3.value = a.q3; }
+    var res = $('eaResult');
+    if (res) {
+      res.hidden = !card.ready;
+      if ($('eaCardTitle')) { $('eaCardTitle').textContent = card.title; }
+      if ($('eaCardTarget')) { $('eaCardTarget').textContent = card.target || '—'; }
+      if ($('eaCardTips')) { $('eaCardTips').textContent = card.tips || '—'; }
+      if ($('eaCardAuthor')) { $('eaCardAuthor').textContent = card.author + '님'; }
+      if ($('eaCardDate')) { $('eaCardDate').textContent = '숲 인증 ' + card.date; }
+    }
+    var bb = $('eaBuildBtn');
+    if (bb) {
+      bb.disabled = !card.ready || !!a.built;
+      bb.textContent = !card.ready
+        ? '세 칸을 채우면 카드가 만들어져요'
+        : (a.built ? '경험 자산 카드 완성됨 ✓' : '경험 자산 카드 만들기');
+    }
+    var sb = $('eaSaveBtn');
+    if (sb) {
+      var same = eaSavedMatch(card);
+      sb.disabled = !card.ready || !!same;
+      sb.textContent = same
+        ? '서랍에 저장했어요 ✓'
+        : (a.rewarded ? '내 서랍에 다시 저장' : '내 서랍에 저장 (+15 씨앗)');
+    }
+    if ($('eaPortfolioBadge')) { $('eaPortfolioBadge').hidden = !a.portfolio; }
+    if ($('eaGoRoom')) { $('eaGoRoom').hidden = a.items.length === 0; }
+    paintAssetSteps(card);
+    paintSeedHints();
+  }
+  function eaSaveCurrent(ev){
+    var a = assetState();
+    var card = eaCardData();
+    if (!card.ready) { return null; }
+    var same = eaSavedMatch(card);
+    if (same) { return same; }
+    var item = {
+      id: 'asset' + Date.now(),
+      q1: card.q1, q2: card.q2, q3: card.q3,
+      title: card.title, target: card.target, tips: card.tips,
+      author: card.author, date: card.date, day: card.day,
+      portfolio: false, pumasi: false, guild: false
+    };
+    a.items.unshift(item);
+    if (a.items.length > 30) { a.items.length = 30; }
+    a.saved = true;
+    var first = !a.rewarded;
+    if (first) { a.rewarded = true; }
+    save();
+    paintAsset();
+    paintAssetShelf();
+    if (first) { addSeeds(15, ev); }
+    return item;
+  }
+  function eaToPumasi(){
+    var card = eaCardData();
+    var a = assetState();
+    if (!card.ready) { return; }
+    var give = eaCut(card.title + (card.tips ? ' · ' + card.tips : ''), 40);
+    $('pumasiGive').value = give;
+    $('pumasiWant').value = '이웃과 경험 나누기';
+    $('pumasiMeta').value = '';
+    a.pumasi = true;
+    save();
+    paintAsset();
+    paintPumasiForm();
+    paintPumasi();
+    closeSheet($('sheetAtelier'));
+    switchTab('plaza');
+    setPlazaTab('pumasi');
+    toast('품앗이 작성란에 제목과 설명을 옮겨 두었어요 · 마음에 맞게 고쳐 올려 주세요');
+    window.setTimeout(function(){
+      openSheet('sheetPumasi');
+      window.setTimeout(function(){ if ($('pumasiGive').focus) { $('pumasiGive').focus(); } if ($('pumasiGive').setSelectionRange) { $('pumasiGive').setSelectionRange(0, 0); } }, 320);
+    }, 340);
+  }
+  function eaToGuild(){
+    var card = eaCardData();
+    var a = assetState();
+    if (!card.ready) { return; }
+    a.guild = true;
+    a.guildTitle = eaCut(card.title, 40);
+    a.guildLine = eaCut(card.tips, 110);
+    a.guildTarget = eaCut(card.target, 30);
+    a.guildDay = todayKey();
+    save();
+    paintAsset();
+    paintGuild();
+    var body = $('sheetAtelier').querySelector('.sheet-body');
+    var list = $('guildList');
+    if (body && list) {
+      window.setTimeout(function(){ body.scrollTop = Math.max(0, list.offsetTop - body.offsetTop - 8); }, 240);
+    }
+    toast('길드장 제안 목록에 올랐어요 · ‘궁금해요’로 반응을 받아 볼 수 있어요');
+  }
+  function eaToPortfolio(ev){
+    var card = eaCardData();
+    var a = assetState();
+    if (!card.ready) { return; }
+    var first = !a.rewarded;
+    var item = eaSaveCurrent(ev);
+    if (!item) { return; }
+    a.portfolio = true;
+    item.portfolio = true;
+    save();
+    paintAsset();
+    paintAssetShelf();
+    toast(first
+      ? '강사 포트폴리오에 담았어요 · +15 씨앗 · 내 방 서랍에서도 볼 수 있어요'
+      : '강사 포트폴리오에 담았어요 · 내 방 서랍에서도 볼 수 있어요');
+  }
+  function eaFileName(){
+    var d = new Date(), mm = d.getMonth() + 1, dd = d.getDate();
+    return '두-번째-숲-경험자산-' + d.getFullYear() + '-' + (mm < 10 ? '0' + mm : mm) + '-' + (dd < 10 ? '0' + dd : dd) + '.png';
+  }
+  function drawAssetCard(){
+    var cv = $('eaCanvas');
+    if (!cv) { return; }
+    var ctx = cv.getContext('2d');
+    var a = assetState();
+    var card = eaCardData();
+    var W = EA_W, H = EA_H, x = 108, maxW = W - 216;
+    var serif = '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#F6F3EA';
+    ctx.fillRect(0, 0, W, H);
+    posterRoundRect(ctx, 54, 54, W - 108, H - 108, 40);
+    ctx.fillStyle = '#FFFDF7';
+    ctx.fill();
+    ctx.strokeStyle = '#E7DCC3';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    /* 위쪽 띠 */
+    ctx.fillStyle = '#2E5E4E';
+    posterRoundRect(ctx, x, 108, 12, 44, 6);
+    ctx.fill();
+    ctx.font = '800 28px ' + serif;
+    ctx.fillStyle = '#2E5E4E';
+    ctx.fillText('두 번째 숲 · 재능의 공방', x + 28, 142);
+    if (a.portfolio) {
+      ctx.font = '800 24px ' + serif;
+      var bt = '강사 포트폴리오 보관됨';
+      var bw = ctx.measureText(bt).width + 44;
+      posterRoundRect(ctx, W - 108 - bw, 108, bw, 48, 24);
+      ctx.fillStyle = '#F6E3C4';
+      ctx.fill();
+      ctx.fillStyle = '#8A5A1C';
+      ctx.fillText(bt, W - 108 - bw + 22, 141);
+    }
+    /* 라벨 */
+    ctx.font = '800 24px ' + serif;
+    ctx.fillStyle = '#A28D63';
+    ctx.fillText('나 의  경 험  자 산  카 드', x, 240);
+    /* 제목 */
+    ctx.font = '800 54px ' + serif;
+    ctx.fillStyle = '#1F2A25';
+    var y = 322;
+    var tLines = posterLines(ctx, card.title, maxW, 3);
+    for (var i = 0; i < tLines.length; i++) { ctx.fillText(tLines[i], x, y); y += 74; }
+    y += 18;
+    ctx.strokeStyle = '#E7DCC3';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + maxW, y); ctx.stroke();
+    y += 66;
+    /* 추천 대상 */
+    ctx.font = '800 26px ' + serif;
+    ctx.fillStyle = '#2E5E4E';
+    ctx.fillText('추천 대상', x, y);
+    y += 46;
+    ctx.font = '600 33px ' + serif;
+    ctx.fillStyle = '#33413A';
+    var gLines = posterLines(ctx, card.target || '—', maxW, 2);
+    for (var g = 0; g < gLines.length; g++) { ctx.fillText(gLines[g], x, y); y += 50; }
+    y += 26;
+    ctx.strokeStyle = '#E7DCC3';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + maxW, y); ctx.stroke();
+    y += 64;
+    /* 핵심 팁 */
+    ctx.font = '800 26px ' + serif;
+    ctx.fillStyle = '#2E5E4E';
+    ctx.fillText('핵심 팁', x, y);
+    y += 48;
+    ctx.font = '600 31px ' + serif;
+    ctx.fillStyle = '#33413A';
+    var pLines = posterLines(ctx, card.tips || '—', maxW, 8);
+    for (var p = 0; p < pLines.length; p++) { ctx.fillText(pLines[p], x, y); y += 46; }
+    /* 아래쪽 */
+    var fy = H - 200;
+    ctx.strokeStyle = '#E7DCC3';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x, fy); ctx.lineTo(x + maxW, fy); ctx.stroke();
+    ctx.font = '800 28px ' + serif;
+    ctx.fillStyle = '#33413A';
+    ctx.fillText(card.author + '님', x, fy + 54);
+    ctx.font = '700 24px ' + serif;
+    ctx.fillStyle = '#8B907F';
+    var dl = '숲 인증 ' + card.date;
+    ctx.fillText(dl, x + maxW - ctx.measureText(dl).width, fy + 54);
+    ctx.font = '700 22px ' + serif;
+    ctx.fillStyle = '#B0A184';
+    var fl = '두 번째 숲 · 내 경험을 값지게 피우는 곳';
+    ctx.fillText(fl, x + (maxW - ctx.measureText(fl).width) / 2, H - 88);
   }
 
   /* ── 카드 폼 ────────────────────────── */
@@ -9860,6 +10405,102 @@ body.cover-open{overflow:hidden}
         addSeeds(5, e);
         paintSeedHints();
       }
+    });
+
+    /* 재능의 공방 · 내 경험 자산 만들기 */
+    var eaReadInputs = function(){
+      var a = assetState();
+      a.q1 = $('eaQ1').value;
+      a.q2 = $('eaQ2').value;
+      a.q3 = $('eaQ3').value;
+      save();
+      paintAsset();
+    };
+    $('eaQ1').addEventListener('input', eaReadInputs);
+    $('eaQ2').addEventListener('input', eaReadInputs);
+    $('eaQ3').addEventListener('input', eaReadInputs);
+    $('eaExampleBtn').addEventListener('click', function(ev){
+      var a = assetState();
+      a.q1 = EA_EXAMPLE.q1;
+      a.q2 = EA_EXAMPLE.q2;
+      a.q3 = EA_EXAMPLE.q3;
+      a.built = true;
+      a.builtDay = todayKey();
+      save();
+      paintAsset();
+      toast('예시로 세 칸을 채웠어요 · 카드가 어떻게 되는지 먼저 보세요');
+      var res = $('eaResult');
+      if (res && res.scrollIntoView) {
+        window.setTimeout(function(){ res.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 160);
+      }
+    });
+    $('eaBuildBtn').addEventListener('click', function(){
+      var a = assetState();
+      var card = eaCardData();
+      if (!card.ready) { return; }
+      a.built = true;
+      a.builtDay = todayKey();
+      save();
+      paintAsset();
+      toast('경험 자산 카드가 완성됐어요 · 어디로 보낼지 골라 보세요');
+      var res = $('eaResult');
+      if (res && res.scrollIntoView) {
+        window.setTimeout(function(){ res.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 160);
+      }
+    });
+    $('eaSaveBtn').addEventListener('click', function(ev){
+      var a = assetState();
+      var card = eaCardData();
+      if (!card.ready) { return; }
+      if (eaSavedMatch(card)) { toast('이미 서랍에 있는 카드예요'); return; }
+      var first = !a.rewarded;
+      var item = eaSaveCurrent(ev);
+      if (!item) { return; }
+      toast(first
+        ? '내 서랍에 첫 경험 카드를 넣었어요 · +15 씨앗'
+        : '내 서랍에 경험 카드를 넣었어요');
+    });
+    $('eaPngBtn').addEventListener('click', function(){
+      var card = eaCardData();
+      var cv = $('eaCanvas');
+      if (!card.ready || !cv) { return; }
+      drawAssetCard();
+      var url = '';
+      try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+      if (!url) {
+        toast('이 브라우저에서는 이미지로 담을 수 없어요. 화면을 캡처해 주세요.');
+        return;
+      }
+      posterTriggerDownload(url, eaFileName(), false);
+      toast('카드 이미지를 저장했어요 · 사진첩이나 다운로드 폴더를 확인해 보세요');
+    });
+    document.addEventListener('click', function(e){
+      var go = e.target.closest ? e.target.closest('[data-ea-go]') : null;
+      if (go) {
+        var where = go.getAttribute('data-ea-go');
+        if (where === 'pumasi') { eaToPumasi(); }
+        else if (where === 'guild') { eaToGuild(); }
+        else if (where === 'portfolio') { eaToPortfolio(e); }
+        return;
+      }
+      var vote = e.target.closest ? e.target.closest('[data-ea-guild]') : null;
+      if (vote) {
+        var as = assetState();
+        as.guildVote = !as.guildVote;
+        save();
+        paintGuild();
+      }
+    });
+    $('eaGoRoom').addEventListener('click', function(){
+      closeSheet($('sheetAtelier'));
+      switchTab('home');
+      var d = $('eaRoomDrawer');
+      if (d) { d.open = true; }
+      window.setTimeout(function(){
+        var el = $('eaRoomDrawer');
+        if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }, 240);
+      toast('내 방 · 나의 경험 자산함에서 모아 볼 수 있어요');
     });
 
     /* 보물상자 · 선물함 */
@@ -11153,6 +11794,8 @@ body.cover-open{overflow:hidden}
     paintLibrary();
     paintAtelier();
     paintGuild();
+    paintAsset();
+    paintAssetShelf();
     paintTimer();
     paintMorningTimer();
     paintSeg();
