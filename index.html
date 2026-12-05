@@ -9131,7 +9131,7 @@ body.cover-open{overflow:hidden}
     toast('품앗이 작성란에 제목과 설명을 옮겨 두었어요 · 마음에 맞게 고쳐 올려 주세요');
     window.setTimeout(function(){
       openSheet('sheetPumasi');
-      window.setTimeout(function(){ if ($('pumasiGive').focus) { $('pumasiGive').focus(); } if ($('pumasiGive').setSelectionRange) { $('pumasiGive').setSelectionRange(0, 0); } }, 320);
+      if ($('pumasiGive').setSelectionRange) { $('pumasiGive').setSelectionRange(0, 0); }
     }, 340);
   }
   function eaToGuild(){
