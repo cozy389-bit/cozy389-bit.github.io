@@ -2406,6 +2406,183 @@ body.cover-open{overflow:hidden}
   .cover[data-layout="v2"] .cover-news{margin-top:6px;padding:5px 8px 5px 5px;gap:7px}
   .cover[data-layout="v2"] .mg-body.v2 .doors{padding-top:2px}
 }
+/* ── 12주 도구함 시작 ── */
+
+/* ══ 12주 도구함 ═════════════════════════════════════════ */
+.tb-lead{margin:0 0 14px;font-size:14.5px;color:var(--ink-soft);line-height:1.62}
+.tb-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.tb-stage div{padding:8px 6px;border-radius:12px;background:#fff;border:1.5px solid var(--line);text-align:center;line-height:1.3}
+.tb-stage div b{display:block;font-size:12.5px;font-weight:800;color:#6B6353;letter-spacing:-.01em}
+.tb-stage div span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#A49A85}
+.tb-stage div.on{background:var(--green-soft);border-color:#B9D3C3}
+.tb-stage div.on b{color:var(--green-dark)}
+.tb-stage div.on span{color:#5E7F6C}
+.tb-weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 14px;align-items:start}
+.tb-week{position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 9px 10px;border-radius:14px;background:#FFFDF7;border:1.5px solid #E9E2D0;text-align:left;min-height:62px;transition:background .15s ease,border-color .15s ease}
+.tb-week:active{background:#F4F1E6}
+.tb-week .tb-wn{font-size:10.5px;font-weight:800;color:#A08B62;letter-spacing:.08em}
+.tb-week .tb-wt{font-size:12.3px;font-weight:800;color:#33413A;line-height:1.3;letter-spacing:-.02em}
+.tb-week.on{background:#E9F1EC;border-color:#9CC4AE}
+.tb-week.on .tb-wn{color:#2E5E4E}
+.tb-week.done::after{content:"✓";position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;color:#2E5E4E;line-height:1}
+.tb-tool{background:var(--card);border-radius:20px;padding:15px 14px 13px;box-shadow:var(--shadow);border:1px solid rgba(239,233,223,.9)}
+.tb-thead{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.tb-num{flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800;line-height:1}
+.tb-num small{display:block;margin-top:1px;font-size:8.5px;font-weight:700;opacity:.8;letter-spacing:.04em}
+.tb-thead h2{font-size:17.5px;margin:0 0 3px;letter-spacing:-.02em}
+.tb-thead p{margin:0;font-size:12.6px;color:var(--ink-soft);line-height:1.5}
+.tb-record{margin:0 0 12px;padding:9px 11px;border-radius:12px;background:#FBF7EC;border:1px solid #EEE5D2;font-size:12.4px;color:#7A6A48;line-height:1.5;font-weight:600}
+.tb-record b{color:#8A5A1C;font-weight:800;margin-right:6px;letter-spacing:-.01em}
+.tb-sec{margin:14px 0 0;padding-top:13px;border-top:1px dashed #EAE3D1}
+.tb-sec.top{margin-top:4px;padding-top:0;border-top:0}
+.tb-sec h3{margin:0 0 8px;font-size:13.5px;font-weight:800;color:#33413A;letter-spacing:-.01em}
+.tb-sec h3 em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#A49A85;margin:2px 0 0}
+.tb-lab{display:block;margin:10px 0 5px;font-size:12px;font-weight:800;color:#8B907F;letter-spacing:-.01em}
+.tb-lab.first{margin-top:0}
+.tb-meter{padding:11px 12px 5px;border-radius:16px;background:#FCFBF6;border:1px solid #EFE9DD;margin-bottom:9px}
+.tb-meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.4px;font-weight:800;color:#33413A}
+.tb-meter-top b{font-size:19px;color:var(--terra);font-variant-numeric:tabular-nums;line-height:1}
+input.tb-range{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0;padding:0;display:block}
+input.tb-range::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,#CFE3D6 0%,#F0D3A6 60%,#E4A88F 100%)}
+input.tb-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid var(--green);box-shadow:0 2px 6px rgba(46,94,78,.25)}
+input.tb-range::-moz-range-track{height:10px;border-radius:999px;background:#EFE9DD}
+input.tb-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--green)}
+.tb-meter input[type="text"]{min-height:45px;font-size:14.5px;background:#fff;padding:10px 12px}
+.tb-hours{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 8px}
+.tb-hour{aspect-ratio:1 / 1;border-radius:8px;background:#F4F1E7;border:1px solid #E9E2D0;font-size:10px;font-weight:800;color:#A9A294;display:grid;place-items:center;line-height:1;padding:0}
+.tb-hour.sleep{background:#DCE6EF;border-color:#C4D4E4;color:#3E5A78}
+.tb-hour.care{background:#E4EEDF;border-color:#CCDEC6;color:#43664A}
+.tb-hour.move{background:#F2E7D6;border-color:#E4D3BA;color:#7A6134}
+.tb-hour.chores{background:#F7E5DA;border-color:#EACDBD;color:#8A5B3F}
+.tb-hour.leak{background:#EDE6E0;border-color:#DCD1C7;color:#6E6259}
+.tb-hour.mine{background:#E9F1EC;border-color:#B9D3C3;color:#2E5E4E}
+.tb-legend{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.tb-lg{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:11.5px;font-weight:800;color:#4A5A52;min-height:36px}
+.tb-lg i{width:11px;height:11px;border-radius:4px;display:block;background:#F4F1E7;border:1px solid #E1D9C7}
+.tb-lg[data-cat="sleep"] i{background:#DCE6EF;border-color:#C4D4E4}
+.tb-lg[data-cat="care"] i{background:#E4EEDF;border-color:#CCDEC6}
+.tb-lg[data-cat="move"] i{background:#F2E7D6;border-color:#E4D3BA}
+.tb-lg[data-cat="chores"] i{background:#F7E5DA;border-color:#EACDBD}
+.tb-lg[data-cat="leak"] i{background:#EDE6E0;border-color:#DCD1C7}
+.tb-lg[data-cat="mine"] i{background:#E9F1EC;border-color:#B9D3C3}
+.tb-lg.on{border-color:#9CC4AE;background:var(--green-soft);color:var(--green-dark)}
+.tb-sum{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tb-sum span{font-size:11.2px;font-weight:800;color:#5A6A62;background:#F4F7F4;border-radius:8px;padding:4px 8px}
+.tb-sum span.hot{background:#FBF1E1;color:#8A5A1C}
+.tb-loves{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tb-love{display:inline-flex;align-items:center;gap:5px;padding:6px 7px 6px 10px;border-radius:999px;background:#F4F7F4;border:1px solid #DDE7DF;font-size:12.2px;font-weight:700;color:#3C4A43}
+.tb-love button{width:20px;height:20px;border-radius:50%;background:#E7EFE9;color:#4A5A52;font-size:11px;display:grid;place-items:center;font-weight:800;line-height:1}
+.tb-add{display:flex;align-items:center;gap:7px;margin-top:8px}
+.tb-add input{flex:1 1 auto;min-height:46px;font-size:15px;padding:10px 12px}
+.tb-add button{flex:0 0 auto;min-width:62px;min-height:46px;border-radius:12px;background:var(--green-soft);color:var(--green-dark);font-size:14px;font-weight:800;padding:0 12px}
+.tb-scenes{list-style:none;padding:0;margin:9px 0 0;display:flex;flex-direction:column;gap:7px}
+.tb-scenes li{position:relative;padding:9px 36px 9px 11px;border-radius:13px;background:#FCFBF6;border:1px solid #EFE9DD;font-size:12.4px;line-height:1.55;color:#3C4A43;font-weight:600}
+.tb-scenes li b{display:block;font-size:10.5px;letter-spacing:.06em;color:#A08B62;margin-bottom:3px;font-weight:800}
+.tb-scenes li .tb-x{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:#F1ECE0;color:#8B7F65;font-size:12px;font-weight:800;display:grid;place-items:center}
+.tb-frag{display:grid;grid-template-columns:repeat(auto-fill,minmax(0,1fr));gap:6px}
+#screen-toolbox .chip.on{background:var(--green-soft);border-color:#9CC4AE;color:var(--green-dark)}
+.tb-bin-wrap{position:relative;display:flex;align-items:flex-end;gap:12px;margin:6px 0 2px;min-height:96px}
+.tb-bin{position:relative;flex:0 0 74px;width:74px;height:88px}
+.tb-bin .lid{position:absolute;left:0;right:0;top:12px;height:11px;border-radius:6px;background:linear-gradient(180deg,#D3B694,#C29A72);transform-origin:right center;transition:transform .35s ease;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.tb-bin .lid::before{content:"";position:absolute;left:50%;top:-6px;width:22px;height:7px;margin-left:-11px;border-radius:4px 4px 0 0;background:#C9A98A}
+.tb-bin .body{position:absolute;left:3px;right:3px;top:23px;bottom:0;background:linear-gradient(180deg,#DFCDB4,#C7AE8C);clip-path:polygon(4% 0,96% 0,86% 100%,14% 100%);border-radius:0 0 10px 10px}
+.tb-bin .body::after{content:"";position:absolute;inset:10px 15px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.4) 3px,transparent 3px,transparent 9px)}
+.tb-bin.is-throw .lid{transform:rotate(-42deg)}
+.tb-paper{flex:1 1 auto;min-height:58px;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px dashed #DCC9A6;font-size:12.6px;color:#6B6353;line-height:1.5;font-weight:600;transition:transform .55s cubic-bezier(.4,0,.7,1),opacity .55s ease}
+.tb-paper.is-drop{transform:translate(24px,62px) rotate(26deg) scale(.3);opacity:0}
+.tb-scale{position:relative;height:170px;margin:4px 0 2px}
+.tb-beam{position:absolute;left:23%;right:23%;top:34px;height:6px;border-radius:999px;background:linear-gradient(90deg,#C9A98A,#E0CBAC);transform:rotate(0deg);transform-origin:50% 50%;transition:transform .45s ease}
+.tb-pivot{position:absolute;left:50%;top:38px;bottom:46px;width:6px;margin-left:-3px;border-radius:3px;background:#DCC9AC}
+.tb-scale-base{position:absolute;left:16%;right:16%;bottom:42px;height:8px;border-radius:999px;background:#E4D7C2}
+.tb-pan::before{content:"";position:absolute;left:50%;top:-24px;width:1px;height:24px;background:#DCC9AC}
+.tb-pan{position:absolute;top:56px;width:40%;padding:8px 6px;border-radius:14px;background:#fff;border:1.5px solid #E9E2D0;text-align:center;box-shadow:0 4px 12px rgba(46,94,78,.06);transition:transform .45s ease}
+.tb-pan.l{left:2%}
+.tb-pan.r{right:2%}
+.tb-pan em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#A08B62;letter-spacing:-.01em}
+.tb-pan b{display:block;font-size:17px;font-weight:800;color:#33413A;line-height:1.4}
+.tb-scale-note{margin:0;text-align:center;font-size:11.8px;font-weight:700;color:#8B907F}
+.tb-chart{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+.tb-axis{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.tb-axis>span{font-size:11.5px;font-weight:800;color:#8B907F}
+.tb-axis-bars{display:flex;flex-direction:column;gap:4px}
+.tb-ab{display:grid;grid-template-columns:1fr 18px;align-items:center;gap:7px;min-height:14px}
+.tb-ab-track{display:block;height:11px;border-radius:6px;background:#F1ECE1}
+.tb-ab i{height:11px;border-radius:6px;display:block;min-width:4px;transition:width .2s ease}
+.tb-ab b{font-size:10px;font-weight:800;color:#A9A294;line-height:1;text-align:right}
+.tb-paths{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.tb-path{padding:11px 12px 8px;border-radius:16px;background:#FCFBF6;border:1px solid #EFE9DD}
+.tb-path-top{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.tb-path-top i{width:10px;height:10px;border-radius:3px;display:block;flex:0 0 auto}
+.tb-path-top span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#A08B62}
+.tb-path input[type="text"]{min-height:42px;font-size:14px;padding:8px 11px;margin-bottom:4px}
+.tb-path .tb-sl{display:flex;align-items:center;gap:8px;margin-top:2px}
+.tb-path .tb-sl label{flex:0 0 30px;font-size:11.5px;font-weight:800;color:#8B907F}
+.tb-path .tb-sl input.tb-range{flex:1 1 auto;height:32px}
+.tb-path .tb-sl b{flex:0 0 18px;text-align:right;font-size:12.5px;font-weight:800;color:#33413A;font-variant-numeric:tabular-nums}
+.tb-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:6px 0 4px}
+.tb-board svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.tb-col{display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
+.tb-col-h{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#A08B62;margin:0 0 1px}
+.tb-node{position:relative;padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid #E9E2D0;font-size:12.2px;font-weight:800;color:#3C4A43;text-align:left;line-height:1.35;min-height:40px;display:flex;align-items:center}
+.tb-node.sel{border-color:#2E5E4E;background:#E9F1EC;color:#254B3F;box-shadow:0 0 0 3px rgba(46,94,78,.1)}
+.tb-node.linked{border-color:#B9D3C3;background:#F7FBF8}
+.tb-node .tb-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#2E5E4E;top:50%;margin-top:-4px}
+.tb-col.l .tb-node .tb-dot{right:-4px}
+.tb-col.r .tb-node .tb-dot{left:-4px;background:#C08036}
+.tb-gaps{margin:8px 0 0;font-size:11.8px;font-weight:700;color:#8A5A1C;line-height:1.55}
+.tb-poster{background:linear-gradient(180deg,#FFFDF7,#F8F1E2);border:1.5px solid #E5D6B8;border-radius:18px;padding:12px;box-shadow:0 10px 24px rgba(46,94,78,.08)}
+.tb-poster-k{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#A28D63}
+.tb-poster h3{margin:3px 0 1px;font-size:15.5px;letter-spacing:-.02em;color:#22302A}
+.tb-poster .tb-p-sub{margin:0 0 9px;font-size:10.8px;font-weight:700;color:#9A8B6A}
+.tb-9{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tb-9 div{min-height:62px;padding:6px 6px;border-radius:9px;background:#fff;border:1px solid #EDE3CE}
+.tb-9 span{display:block;font-size:8.6px;font-weight:800;letter-spacing:.02em;color:#B0A184;margin-bottom:2px;line-height:1.2}
+.tb-9 p{margin:0;font-size:10.8px;font-weight:700;color:#33413A;line-height:1.35;word-break:keep-all}
+.tb-9 div.key{background:#E9F1EC;border-color:#B9D3C3}
+.tb-9 div.key span{color:#5E7F6C}
+.tb-ticket{position:relative;display:flex;border-radius:16px;overflow:hidden;background:#FFFDF7;border:1.5px solid #E5D6B8;box-shadow:0 10px 22px rgba(46,94,78,.1);margin:4px 0 0}
+.tb-ticket .tk-main{flex:1 1 auto;padding:12px 13px;min-width:0}
+.tb-ticket .tk-stub{flex:0 0 78px;border-left:2px dashed #D9C8A5;padding:10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#FBF4E4;text-align:center}
+.tb-ticket .tk-k{font-size:9.2px;font-weight:800;letter-spacing:.14em;color:#A28D63}
+.tb-ticket .tk-t{font-size:14.5px;font-weight:800;margin:3px 0 7px;line-height:1.4;color:#22302A}
+.tb-ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 7px;font-size:11.2px}
+.tb-ticket dt{color:#8B907F;font-weight:800;white-space:nowrap}
+.tb-ticket dd{margin:0;color:#3C4A43;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.tb-ticket .tk-stub b{font-size:11px;font-weight:800;color:#8A5A1C;line-height:1.3}
+.tb-ticket .tk-stub em{font-style:normal;font-size:9.5px;font-weight:700;color:#A08B62}
+.tb-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:6px 0 2px}
+.tb-stamp-btn{min-height:54px;border-radius:14px;border:1.5px dashed #D9C8A5;background:#fff;font-size:15px;font-weight:800;color:#6B6353}
+.tb-stamp-btn[aria-pressed="true"]{border-style:solid;background:#E9F1EC;border-color:#9CC4AE;color:#254B3F}
+.tb-stamped-wrap{display:flex;justify-content:center;padding:10px 0 4px;min-height:56px}
+.tb-stamped{display:inline-block;padding:6px 18px;border-radius:12px;border:3px solid #B34A3A;color:#B34A3A;font-size:23px;font-weight:900;letter-spacing:.06em;transform:rotate(-8deg);animation:tbStampIn .45s cubic-bezier(.2,1.6,.4,1) both}
+.tb-stamped.mod{border-color:#B07C2A;color:#B07C2A}
+.tb-stamped.stop{border-color:#5B6F8A;color:#5B6F8A}
+@keyframes tbStampIn{0%{transform:scale(2.4) rotate(-18deg);opacity:0}70%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.tb-acts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.tb-acts .btn{min-height:52px;font-size:15.5px}
+.tb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tb-mini{min-height:46px;border-radius:13px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:800;color:var(--green-dark)}
+.tb-mini.go{background:var(--green-soft);border-color:#B9D3C3}
+.tb-mini:disabled{color:#B9B2A2;background:#F7F4EC}
+.tb-foot{margin:12px 2px 2px;font-size:11.5px;line-height:1.62;color:#9AA39D}
+.tb-stampnote{margin:6px 0 0;font-size:11.5px;font-weight:700;color:#8B907F;line-height:1.55}
+.tb-badge-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:13px;background:#fff;border:1.5px solid var(--line);font-size:12.4px;font-weight:800;color:#5A6A62}
+.tb-badge-line b{color:var(--green);font-size:14px}
+.tb-room-card{display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:16px;background:linear-gradient(180deg,#FFFDF7,#F8F3E6);border:1px solid #EAE0CB}
+.tb-room-card .tb-rc-top{display:flex;align-items:center;gap:8px}
+.tb-room-card .tb-rc-top b{font-size:14.5px;letter-spacing:-.01em}
+.tb-room-card .tb-rc-top span{margin-left:auto;font-size:11.5px;font-weight:800;color:#8A5A1C;background:#F6E3C4;border-radius:999px;padding:3px 9px}
+.tb-room-card p{margin:0;font-size:12.3px;font-weight:600;color:#7A7261;line-height:1.6}
+.tb-room-go{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 14px;border-radius:13px;background:var(--green);color:#fff;font-size:14.5px;font-weight:800}
+.tb-room-go span{font-size:18px;font-weight:800;opacity:.85}
+.tb-mini-card{margin-top:9px;padding:11px 12px;border-radius:14px;background:#fff;border:1.5px solid #EEE7D7}
+.tb-mini-card em{display:block;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.1em;color:#B0A184;margin-bottom:3px}
+.tb-mini-card b{display:block;font-size:13.5px;font-weight:800;color:#22302A;line-height:1.4}
+.tb-mini-card span{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#5A6A62;line-height:1.55}
+#screen-toolbox input[type="number"]{width:100%;border:1.5px solid var(--line);background:#FCFBF8;border-radius:14px;padding:13px 14px;font-size:17px;font-weight:600;min-height:52px}
+#screen-toolbox input[type="number"]:focus{border-color:#9CC4AE;background:#fff;outline:none}
+
+/* ── 12주 도구함 끝 ── */
 </style>
 </head>
 <body>
@@ -2666,6 +2843,22 @@ body.cover-open{overflow:hidden}
 
       <div class="drawer-stack" aria-label="내 방 서랍">
         <p class="drawer-label">서랍 · 필요할 때 하나씩 열어 보세요</p>
+
+      <details class="room-drawer" id="tbRoomDrawer">
+        <summary>
+          <span class="rd-ico" aria-hidden="true">🧰</span>
+          <span class="rd-txt"><b>12주 도구함</b><em id="tbRoomSub">1~12주, 회기마다 쓰는 도구 하나씩</em></span>
+          <span class="rd-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="rd-body">
+          <div class="tb-room-card">
+            <div class="tb-rc-top"><b>회기 마지막 15~20분</b><span id="tbRoomBadge">0 / 12</span></div>
+            <p>1주 마음 온도계부터 12주 경험 자산 카드까지, 그 주의 활동을 한 번 더 만지는 자리예요. 도구로 남긴 기록이 다음 주의 재료가 됩니다.</p>
+            <button class="tb-room-go" type="button" id="tbRoomGo">도구함 열기<span aria-hidden="true">›</span></button>
+          </div>
+          <div id="tbHomeFinal"></div>
+        </div>
+      </details>
 
       <details class="room-drawer">
         <summary>
@@ -3083,6 +3276,17 @@ body.cover-open{overflow:hidden}
       </div>
     </section>
 
+    <!-- ═══ 화면 4 · 12주 도구함 ═══ -->
+    <section class="screen" id="screen-toolbox" aria-labelledby="tbTitle" hidden>
+      <h1 id="tbTitle">12주 도구함</h1>
+      <p class="tb-lead">회기 마지막 15~20분에, 그 주의 활동을 폰에서 한 번 더 만져요. 표를 채우는 대신 밀고, 고르고, 붙여 보는 동안 기록 하나가 남아요.</p>
+      <div class="tb-badge-line"><span>이번 12주 기록</span><b id="tbCount">0 / 12</b></div>
+      <div class="tb-stage" id="tbStage" aria-hidden="true"></div>
+      <div class="tb-weeks" id="tbWeeks" role="group" aria-label="1주부터 12주까지 도구 고르기"></div>
+      <div id="tbHost"></div>
+      <p class="foot-note">도구는 1주차부터 12주차까지 주차 순서로 놓여요.<br>적은 기록은 이 기기의 이 브라우저에만 저장되고 밖으로 나가지 않아요.</p>
+    </section>
+
   </main>
 
   <nav class="tabbar" role="tablist" aria-label="주요 화면">
@@ -3097,6 +3301,10 @@ body.cover-open{overflow:hidden}
     <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="screen-plaza" data-tab="plaza">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="10.5" r="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M15.4 19c.3-2.3 1.6-3.7 3.4-3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <span>동네 광장</span>
+    </button>
+    <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="screen-toolbox" data-tab="toolbox">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="8.5" width="18" height="11" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 8.5V7a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18M10 13v2h4v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>도구함</span>
     </button>
   </nav>
 
@@ -4395,7 +4603,8 @@ body.cover-open{overflow:hidden}
         portfolio: false, pumasi: false, guild: false, guildVote: false,
         guildTitle: '', guildLine: '', guildTarget: '', guildDay: '',
         items: []
-      }
+      },
+      toolbox: { wk: 1, w: {}, done: {}, paid: {}, brush: 'sleep', final: null }
     };
   }
   var state = defaults();
@@ -4536,7 +4745,7 @@ body.cover-open{overflow:hidden}
   }
 
   /* ── 화면 전환 ───────────────────────── */
-  var screens = { home: 'screen-home', map: 'screen-map', plaza: 'screen-plaza' };
+  var screens = { home: 'screen-home', map: 'screen-map', plaza: 'screen-plaza', toolbox: 'screen-toolbox' };
   function switchTab(name){
     var key;
     for (key in screens) {
@@ -4553,6 +4762,7 @@ body.cover-open{overflow:hidden}
     $('screens').scrollTop = 0;
     if (name === 'map') { paintMap(); }
     if (name === 'plaza') { paintPlaza(); }
+    if (name === 'toolbox') { paintToolbox(); }
     if (PLACES[name]) { setPlace(name); }
   }
 
@@ -11811,10 +12021,1333 @@ body.cover-open{overflow:hidden}
     letterDeliverIfDue();
     paintLetter();
     paintRooms();
+    paintToolbox();
     if (!storageOk) {
       toast('이 브라우저에서는 저장이 잠시 꺼져 있어요');
     }
   }
+
+
+  /* ══ 12주 도구함 모듈 시작 ══ */
+
+/* ══ 12주 도구함 ══════════════════════════════════════════════
+   회기 마지막 15~20분에 쓰는 〈두 번째 숲〉 도구 열두 개.
+   내용과 남는 기록은 《전환기 라이프디자인》 개정판 2.7 표를 그대로 따른다. */
+var TB_WEEKS = [
+  { n:1,  name:'마음 온도계',        stage:'꺼내기', sub:'요즘 삶에서 무거운 것에 0~100 무게를 매기고, 그 무게를 만든 문장을 적어요', record:'부정 신념 3개와 반대 문장' },
+  { n:2,  name:'시간 도둑 지도',      stage:'꺼내기', sub:'하루 24시간을 색으로 칠해 시간을 가져가는 것을 표시해요', record:'마음이 가는 것 20개, 비어 있는 시간' },
+  { n:3,  name:'경험 조각 덱',        stage:'꺼내기', sub:'화가 났던 장면을 역할·관계·말·시간 조각으로 나누어 골라요', record:'화가 난 일 3개와 기준 3개' },
+  { n:4,  name:'완벽주의 버리기 통',  short:'완벽주의 통', stage:'꺼내기', sub:'“아직 준비가 안 됐다” 같은 문장을 통에 넣고, 그 문장이 막고 있던 일을 꺼내요', record:'접어 둔 일 10개' },
+  { n:5,  name:'우연 조합기',        stage:'꺼내기', sub:'가진 것 한 장과 해 보고 싶은 것 한 장을 붙여 1시간짜리 시도를 만들어요', record:'해 보고 싶은 것 20개 중 3개' },
+  { n:6,  name:'가치 저울',          stage:'꺼내기', sub:'가진 것을 저울에 올려 중심에 두고 싶은 것부터 3칸으로 옮겨요', record:'가진 것 50개, 3칸 1차, 놓아줄 것 1차' },
+  { n:7,  name:'오디세이 3갈래 슬라이더', short:'오디세이 3갈래', stage:'묶기',   sub:'일·돈·체력·관계 네 막대를 밀어 세 갈래 삶을 나란히 비교해요', record:'카드 초안, 세 갈래 삶' },
+  { n:8,  name:'역할·자원 연결판',    stage:'묶기',   sub:'역할 카드와 사람·시간·돈 조각을 선으로 연결하고 비는 곳을 표시해요', record:'168시간표, 사람 3명, To-Be 초안' },
+  { n:9,  name:'한 장 설계도 포스터 빌더', short:'한 장 설계도', stage:'묶기',   sub:'질문 다섯 개에 한 줄씩 답하면 9칸 설계도 한 장으로 조립돼요', record:'설계도 1장, 품앗이 카드' },
+  { n:10, name:'작은 실험 티켓 발급', short:'작은 실험 티켓', stage:'돌리기', sub:'무엇을·누구에게·언제까지·비용 상한·그만둘 기준을 넣어 티켓을 뽑아요', record:'실험 카드 1장' },
+  { n:11, name:'실험 후기 스탬프',    stage:'돌리기', sub:'몸과 마음의 반응을 적고 계속·수정·그만 도장을 찍어요', record:'다시 쓴 성공 기준' },
+  { n:12, name:'내 방 경험 자산 카드 확정', short:'경험 자산 카드', stage:'돌리기', sub:'12주 기록을 모아 카드를 확정하고, 다음 한 걸음을 한 문장으로 남겨요', record:'카드 1장, 다음 시도 카드 1장' }
+];
+var TB_STAGES = [ {k:'꺼내기', r:'1~6주'}, {k:'묶기', r:'7~9주'}, {k:'돌리기', r:'10~12주'} ];
+var TB_CATS = [
+  { k:'sleep',  label:'잠' },
+  { k:'care',   label:'일·돌봄' },
+  { k:'move',   label:'이동' },
+  { k:'chores', label:'밥·집안일' },
+  { k:'leak',   label:'새는 시간' },
+  { k:'mine',   label:'내 시간' }
+];
+function tbCatLabel(k){
+  for (var i=0;i<TB_CATS.length;i++){ if (TB_CATS[i].k === k) { return TB_CATS[i].label; } }
+  return '';
+}
+var TB_NEG_PH = [
+  '예) 이 나이에 뭘 새로 시작해',
+  '예) 준비가 다 될 때까지는 안 돼',
+  '예) 나 같은 사람을 누가 찾겠어'
+];
+var TB_CNT_PH = [
+  '예) 나이는 순서일 뿐, 시작은 오늘이다',
+  '예) 반쯤 준비되면 한 번 해 보고 고친다',
+  '예) 내가 아는 사람이 나를 먼저 찾는다'
+];
+var TB_ROLES = ['가르치는 사람','돌보는 사람','정리하는 사람','이끄는 사람','도와주는 사람','듣는 사람'];
+var TB_RELS  = ['가족','동료','윗사람','동네 사람','낯선 사람'];
+var TB_WORDS = ['“그건 당신 일이에요”','“나이도 생각해야지”','“그거 해서 뭐 하게”','“역시 안 되네”','“당신이 아니면 안 돼”'];
+var TB_WHENS = ['아침','회의 중','밥 먹을 때','주말','늦은 밤'];
+var TB_QUOTES = ['아직 준비가 안 됐다','이 나이에 무슨','돈도 없는데','누가 봐 줄 사람이 없다','실패하면 창피하다'];
+var TB_HAVES = ['김장 물 맞추기','가계부 쓰기','낚싯줄 매듭','손주와 노는 법','동네 길 안내','엑셀 정리','차 우리기','아이 책 읽어 주기'];
+var TB_WANTS = ['동네 사람에게 배우기','사진 찍기','작은 글쓰기 모임','공구 다루기','목공','정원 가꾸기','라디오 사연 보내기','혼자 영화 보기'];
+var TB_GIVENS = ['30년 가르친 경험','손주 돌본 시간','김장 비법','동네 사람과의 신뢰','차분히 듣는 힘','문서 정리 솜씨','모임을 여는 힘','아이를 이해하는 눈'];
+var TB_ROLE_DEF = ['가르치기','만들기','돕기','기획하기','듣기'];
+var TB_RES = ['사람','시간','돈','공간','기술','정보'];
+var TB_TYPES = ['나누기','봉사','가르치기','만들기','함께하기'];
+var TB_BODY = ['가벼움','설렘','긴장','피곤함','편안함','뻐근함'];
+var TB_HEART = ['뿌듯함','따뜻함','아쉬움','조급함','무덤덤'];
+var TB_PATHS = [
+  { k:'p0', label:'현재 연장', color:'#2E5E4E', name:'지금 하는 일을 이어가기' },
+  { k:'p1', label:'경험 확장', color:'#C08036', name:'해 온 경험을 넓히기' },
+  { k:'p2', label:'와일드카드', color:'#5B7099', name:'돈과 기대를 잠시 뺀 5년' }
+];
+var TB_AXES = [ {k:'work', label:'일'}, {k:'money', label:'돈'}, {k:'body', label:'체력'}, {k:'rel', label:'관계'} ];
+
+/* ── 저장 구조 ─────────────────────────── */
+function tbRoot(){
+  if (!state.toolbox || typeof state.toolbox !== 'object') {
+    state.toolbox = { wk: 1, w: {}, done: {}, paid: {}, brush: 'sleep', final: null };
+  }
+  var t = state.toolbox;
+  if (!t.w || typeof t.w !== 'object') { t.w = {}; }
+  if (!t.done || typeof t.done !== 'object') { t.done = {}; }
+  if (!t.paid || typeof t.paid !== 'object') { t.paid = {}; }
+  if (typeof t.wk !== 'number' || t.wk < 1 || t.wk > 12) { t.wk = 1; }
+  if (!t.brush) { t.brush = 'sleep'; }
+  return t;
+}
+function tbW(n){
+  var t = tbRoot(), k = String(n);
+  if (!t.w[k] || typeof t.w[k] !== 'object' || Array.isArray(t.w[k])) { t.w[k] = {}; }
+  return t.w[k];
+}
+function tbDone(n){ return !!tbRoot().done[String(n)]; }
+function tbCount(){
+  var t = tbRoot(), c = 0, i;
+  for (i = 1; i <= 12; i++) { if (t.done[String(i)]) { c++; } }
+  return c;
+}
+function tbNum(v, d){ return (typeof v === 'number' && isFinite(v)) ? v : d; }
+function tbStr(v){ return (typeof v === 'string') ? v : ''; }
+function tbArr(v){ return Array.isArray(v) ? v : []; }
+var tbSaveT = null;
+function tbSaveSoon(){
+  if (tbSaveT) { window.clearTimeout(tbSaveT); }
+  tbSaveT = window.setTimeout(function(){ tbSaveT = null; save(); }, 420);
+}
+function tbSaveNow(){
+  if (tbSaveT) { window.clearTimeout(tbSaveT); tbSaveT = null; }
+  save();
+}
+function tbEmptyLine(txt){
+  return '<p class="tb-stampnote">' + txt + '</p>';
+}
+function tbMirror(field, val){
+  var v = (val === '' || val === null || typeof val === 'undefined') ? '' : String(val);
+  var nodes = document.querySelectorAll('[data-tb-mirror="' + field + '"]'), i;
+  for (i = 0; i < nodes.length; i++) {
+    nodes[i].textContent = v || '—';
+  }
+  var outs = document.querySelectorAll('[data-tb-out="' + field + '"]');
+  for (i = 0; i < outs.length; i++) { outs[i].textContent = v; }
+  var bars = document.querySelectorAll('[data-tb-bar="' + field + '"]');
+  for (i = 0; i < bars.length; i++) {
+    bars[i].style.width = Math.max(3, Math.min(100, (parseFloat(v) || 0) * 10)) + '%';
+  }
+}
+
+/* ── 화면 렌더 ─────────────────────────── */
+var TB_RENDER = {};
+function paintToolbox(){
+  var grid = $('tbWeeks');
+  if (!grid) { return; }
+  var t = tbRoot(), wk = t.wk, html = '', i;
+  for (i = 0; i < TB_WEEKS.length; i++) {
+    var w = TB_WEEKS[i];
+    var on = (w.n === wk), dn = tbDone(w.n);
+    html += '<button class="tb-week' + (on ? ' on' : '') + (dn ? ' done' : '') + '" type="button" data-tb-week="' + w.n + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+      (on ? ' aria-current="true"' : '') + '><span class="tb-wn">' + w.n + '주</span><span class="tb-wt">' + esc(w.short || w.name) + '</span></button>';
+  }
+  grid.innerHTML = html;
+
+  var stageHtml = '';
+  for (i = 0; i < TB_STAGES.length; i++) {
+    var s = TB_STAGES[i];
+    var cur = TB_WEEKS[wk - 1].stage;
+    stageHtml += '<div class="' + (s.k === cur ? 'on' : '') + '"><b>' + s.k + '</b><span>' + s.r + '</span></div>';
+  }
+  var st = $('tbStage');
+  if (st) { st.innerHTML = stageHtml; }
+
+  var cnt = $('tbCount');
+  if (cnt) { cnt.textContent = tbCount() + ' / 12'; }
+
+  var host = $('tbHost');
+  if (host) {
+    var fn = TB_RENDER[wk];
+    host.innerHTML = fn ? fn() : '';
+  }
+  if (wk === 8) { window.setTimeout(tbDrawLinks, 40); }
+  if (wk === 9) { window.setTimeout(tbDrawPoster, 40); }
+  if (wk === 10) { window.setTimeout(tbDrawTicket, 40); }
+  paintTbHome();
+}
+function paintTbHome(){
+  var t = tbRoot(), c = tbCount();
+  var next = 1, i;
+  for (i = 1; i <= 12; i++) { if (!tbDone(i)) { next = i; break; } }
+  var sub = $('tbRoomSub');
+  if (sub) {
+    sub.textContent = c ? (c + '주 기록을 남겼어요 · 다음은 ' + next + '주 도구') : '1~12주, 회기마다 쓰는 도구 하나씩';
+  }
+  var badge = $('tbRoomBadge');
+  if (badge) { badge.textContent = c + ' / 12'; }
+  var box = $('tbHomeFinal');
+  if (!box) { return; }
+  var f = t.final;
+  if (!f || !f.sentence) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="tb-mini-card"><em>내 방에 놓인 경험 자산 카드</em><b>' + esc(f.have || '덜 헤맸던 일') + '</b>' +
+    '<span>' + esc(f.sentence) + '</span></div>';
+}
+
+/* ── 공통 조각 ─────────────────────────── */
+function tbHead(n){
+  var w = TB_WEEKS[n - 1];
+  return '<div class="tb-thead"><span class="tb-num">' + n + '<small>주</small></span>' +
+    '<div><h2>' + esc(w.name) + '</h2><p>' + esc(w.sub) + '</p></div></div>' +
+    '<p class="tb-record"><b>남는 기록</b>' + esc(w.record) + '</p>';
+}
+function tbActs(n, extra, opts){
+  var o = opts || {};
+  var nextBtn = '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="next"' + (n >= 12 ? ' disabled' : '') + '>' + (n >= 12 ? '마지막 주' : '다음 주 도구') + '</button>';
+  var pngBtn = '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="png">카드로 저장</button>';
+  var primAct = o.primaryAct || 'save';
+  var primLabel = o.primaryLabel || '이번 주 기록 저장';
+  return '<div class="tb-acts">' +
+    (extra || '') +
+    '<button class="btn btn-primary" type="button" data-tb-act="' + primAct + '">' + primLabel + '</button>' +
+    '<div class="tb-row"' + (o.skipPng ? ' style="grid-template-columns:1fr"' : '') + '>' +
+      (o.skipPng ? '' : pngBtn) + nextBtn +
+    '</div>' +
+  '</div>' +
+  '<p class="tb-foot">적은 내용은 이 기기의 브라우저에만 저장돼요. 기기를 바꾸면 사라지니 카드와 티켓은 이미지로 남겨 두세요.</p>';
+}
+function tbField(field, label, val, ph, opts){
+  var o = opts || {};
+  var tag = o.area ? 'textarea' : 'input type="text"';
+  var inner = o.area
+    ? '<textarea id="tbf-' + field + '" rows="' + (o.rows || 2) + '" maxlength="' + (o.max || 160) + '" data-tb-field="' + field + '" placeholder="' + esc(ph || '') + '">' + esc(val) + '</textarea>'
+    : '<input type="text" id="tbf-' + field + '" maxlength="' + (o.max || 60) + '" data-tb-field="' + field + '" value="' + esc(val) + '" placeholder="' + esc(ph || '') + '" autocomplete="off">';
+  return '<div class="field"' + (o.tight ? ' style="margin-bottom:9px"' : '') + '><label class="tb-lab' + (o.first ? ' first' : '') + '" for="tbf-' + field + '">' + label + '</label>' + inner + '</div>';
+}
+function tbChips(field, list, cur, act){
+  var h = '<div class="chips">', i;
+  for (i = 0; i < list.length; i++) {
+    var v = list[i];
+    h += '<button class="chip' + (v === cur ? ' on' : '') + '" type="button" data-tb-act="' + act + '" data-val="' + esc(v) + '" data-frag="' + field + '" aria-pressed="' + (v === cur ? 'true' : 'false') + '">' + esc(v) + '</button>';
+  }
+  return h + '</div>';
+}
+
+/* ── 1주 · 마음 온도계 ─────────────────── */
+TB_RENDER[1] = function(){
+  var w = tbW(1), i, h = tbHead(1);
+  h += '<div class="tb-sec top">';
+  for (i = 1; i <= 3; i++) {
+    var wt = tbNum(w['wt' + i], i === 1 ? 70 : (i === 2 ? 50 : 30));
+    h += '<div class="tb-meter">' +
+      '<div class="tb-meter-top"><span>무거운 것 ' + i + '</span><b data-tb-out="wt' + i + '">' + wt + '</b></div>' +
+      '<input class="tb-range" type="range" min="0" max="100" step="5" value="' + wt + '" data-tb-field="wt' + i + '" data-tb-range="1" aria-label="무거운 것 ' + i + '의 무게">' +
+      '<label class="tb-lab" for="tbf-neg' + i + '">그 무게를 만든 문장</label>' +
+      '<input type="text" id="tbf-neg' + i + '" maxlength="60" data-tb-field="neg' + i + '" value="' + esc(tbStr(w['neg' + i])) + '" placeholder="' + esc(TB_NEG_PH[i - 1]) + '" autocomplete="off">' +
+      '<label class="tb-lab" for="tbf-cnt' + i + '">반대 문장</label>' +
+      '<input type="text" id="tbf-cnt' + i + '" maxlength="60" data-tb-field="cnt' + i + '" value="' + esc(tbStr(w['cnt' + i])) + '" placeholder="' + esc(TB_CNT_PH[i - 1]) + '" autocomplete="off">' +
+    '</div>';
+  }
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>무게를 0으로 만들지 않아도 괜찮아요<em>문장을 그대로 적는 게 먼저예요</em></h3>' +
+    '<p class="tb-stampnote">다듬어 적으면 그 목소리가 부드러워지고, 부드러워지면 알아보지 못해요. 들은 그대로 적고, 바로 아래에 내가 곁에 두고 싶은 반대 문장을 한 줄 적어 두세요.</p></div>';
+  h += tbActs(1);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard1(){
+  var w = tbW(1), blocks = [], i;
+  for (i = 1; i <= 3; i++) {
+    var neg = tbStr(w['neg' + i]).trim(), cnt = tbStr(w['cnt' + i]).trim();
+    if (!neg && !cnt) { continue; }
+    blocks.push({ k:'무거운 것 ' + i + ' · 무게 ' + tbNum(w['wt' + i], 0), v:(neg || '(문장 없음)') + (cnt ? '\n→ ' + cnt : '') });
+  }
+  return blocks;
+}
+
+/* ── 2주 · 시간 도둑 지도 ───────────────── */
+TB_RENDER[2] = function(){
+  var w = tbW(2), t = tbRoot();
+  var hours = tbArr(w.hours), i;
+  var brush = t.brush || 'sleep';
+  var h = tbHead(2);
+  h += '<div class="tb-sec top"><h3>하루 24시간을 칠해요<em>색을 고르고 칸을 눌러요</em></h3>';
+  var lg = '<div class="tb-legend">';
+  lg += '<button class="tb-lg' + (brush === '' ? ' on' : '') + '" type="button" data-tb-act="brush" data-cat="" aria-pressed="' + (brush === '' ? 'true' : 'false') + '"><i></i>지우기</button>';
+  for (i = 0; i < TB_CATS.length; i++) {
+    var c = TB_CATS[i];
+    lg += '<button class="tb-lg' + (brush === c.k ? ' on' : '') + '" type="button" data-tb-act="brush" data-cat="' + c.k + '" aria-pressed="' + (brush === c.k ? 'true' : 'false') + '"><i></i>' + esc(c.label) + '</button>';
+  }
+  lg += '</div>';
+  h += lg;
+  h += '<div class="tb-hours">';
+  for (i = 0; i < 24; i++) {
+    var cat = tbStr(hours[i]);
+    h += '<button class="tb-hour ' + esc(cat) + '" type="button" data-tb-act="hour" data-h="' + i + '" aria-label="' + i + '시 ' + (tbCatLabel(cat) || '아직 안 칠함') + '">' + i + '</button>';
+  }
+  h += '</div>';
+  h += '<div class="tb-sum" id="tbSum2">' + tbSum2(hours) + '</div>';
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>남은 틈에 마음이 가는 것<em id="tbLoveCnt">' + tbArr(w.loves).length + ' / 20</em></h3>';
+  h += '<div class="tb-add"><input type="text" id="tbf-love" maxlength="40" placeholder="예) 평일 낮에 혼자 영화 보기" autocomplete="off" aria-label="마음이 가는 것 적기"><button type="button" data-tb-act="love-add">추가</button></div>';
+  h += tbLoveList(w);
+  h += '<p class="tb-stampnote">이루어질 필요 없어요. 거창해도 되고, 돈이 들어도 돼요. 스무 개까지 적고 나면 겹치는 결이 보여요.</p></div>';
+  h += tbActs(2);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbSum2(hours){
+  var cnt = {}, free = 24, i, h = '';
+  for (i = 0; i < TB_CATS.length; i++) { cnt[TB_CATS[i].k] = 0; }
+  for (i = 0; i < hours.length; i++) {
+    var k = tbStr(hours[i]);
+    if (k && cnt.hasOwnProperty(k)) { cnt[k]++; free--; }
+  }
+  for (i = 0; i < TB_CATS.length; i++) {
+    var c = TB_CATS[i];
+    h += '<span' + (c.k === 'mine' ? ' class="hot"' : '') + '>' + esc(c.label) + ' ' + cnt[c.k] + '시간</span>';
+  }
+  h += '<span' + (free > 0 ? ' class="hot"' : '') + '>아직 안 칠한 칸 ' + free + '시간</span>';
+  return h;
+}
+function tbLoveList(w){
+  var loves = tbArr(w.loves), h = '', i;
+  if (!loves.length) { return '<p class="tb-stampnote" id="tbLoveEmpty">아직 없어요. 작은 것부터 한 줄씩 적어 보세요.</p>'; }
+  h = '<div class="tb-loves">';
+  for (i = 0; i < loves.length; i++) {
+    h += '<span class="tb-love">' + esc(loves[i]) + '<button type="button" data-tb-act="love-del" data-i="' + i + '" aria-label="' + esc(loves[i]) + ' 지우기">×</button></span>';
+  }
+  return h + '</div>';
+}
+function tbCard2(){
+  var w = tbW(2), hours = tbArr(w.hours), cnt = {}, i, lines = [];
+  for (i = 0; i < TB_CATS.length; i++) { cnt[TB_CATS[i].k] = 0; }
+  var free = 24;
+  for (i = 0; i < hours.length; i++) {
+    var k = tbStr(hours[i]);
+    if (k && cnt.hasOwnProperty(k)) { cnt[k]++; free--; }
+  }
+  for (i = 0; i < TB_CATS.length; i++) {
+    lines.push(TB_CATS[i].label + ' ' + cnt[TB_CATS[i].k] + '시간');
+  }
+  var loves = tbArr(w.loves);
+  var blocks = [];
+  if (hours.length) { blocks.push({ k:'하루 24시간', v:lines.join(' · ') }); }
+  if (free > 0) { blocks.push({ k:'비어 있는 시간', v:'아직 칠하지 않은 칸 ' + free + '시간' }); }
+  if (cnt.mine) { blocks.push({ k:'내 시간', v:cnt.mine + '시간' }); }
+  if (loves.length) { blocks.push({ k:'마음이 가는 것 ' + loves.length + '개', v:loves.join(' · ') }); }
+  return blocks;
+}
+
+/* ── 3주 · 경험 조각 덱 ─────────────────── */
+TB_RENDER[3] = function(){
+  var w = tbW(3), scenes = tbArr(w.scenes);
+  var cur = Math.min(3, Math.max(1, tbNum(w.scene, 1)));
+  var h = tbHead(3);
+  h += '<div class="tb-sec top"><h3>지금 적는 장면<em>' + cur + ' / 3</em></h3>';
+  h += '<div class="seg" role="group" aria-label="장면 고르기">';
+  for (var s = 1; s <= 3; s++) {
+    h += '<button type="button" data-tb-act="scene" data-n="' + s + '" aria-pressed="' + (s === cur ? 'true' : 'false') + '">' + s + (scenes[s - 1] ? ' ✓' : '') + '</button>';
+  }
+  h += '</div>';
+  h += '<label class="tb-lab">역할 — 그때 내가 하던 것</label>' + tbChips('role', TB_ROLES, tbStr(w['d_role' + cur]), 'frag');
+  h += '<label class="tb-lab">관계 — 누구와 있었나</label>' + tbChips('rel', TB_RELS, tbStr(w['d_rel' + cur]), 'frag');
+  h += '<label class="tb-lab">말 — 그때 들은 말</label>' + tbChips('word', TB_WORDS, tbStr(w['d_word' + cur]), 'frag');
+  h += tbField('d_word' + cur, '직접 적기', tbStr(w['d_word' + cur]), '들은 말을 그대로', { max:50 });
+  h += '<label class="tb-lab">시간 — 언제였나</label>' + tbChips('when', TB_WHENS, tbStr(w['d_when' + cur]), 'frag');
+  h += tbField('d_hit' + cur, '침범당한 것을 한 단어로', tbStr(w['d_hit' + cur]), '예) 가르치는 사람, 내 시간, 내 이름', { max:30 });
+  h += tbField('d_crit' + cur, '그래서 생긴 내 기준', tbStr(w['d_crit' + cur]), '예) 내가 가르친 것으로 불리는 자리', { max:60 });
+  h += '<div class="tb-acts" style="margin-top:10px"><button class="btn btn-soft btn-sm" type="button" data-tb-act="scene-save">이 장면 조각 모으기</button></div>';
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>모은 장면<em>' + scenes.length + ' / 3</em></h3>';
+  if (!scenes.length) {
+    h += '<p class="tb-stampnote">화가 난 일을 크게 쓰지 않아도 돼요. 역할·관계·말·시간으로 나누면 그때 침범당한 것이 한 단어로 남아요.</p>';
+  } else {
+    h += '<ul class="tb-scenes">';
+    for (var i = 0; i < scenes.length; i++) {
+      var sc = scenes[i] || {};
+      h += '<li><b>화가 난 일 ' + (i + 1) + '</b>' +
+        esc([sc.role, sc.rel, sc.word, sc.when].filter(function(x){ return !!x; }).join(' · ') || '(조각 없음)') +
+        (sc.hit ? '<br>침범: <b style="display:inline;margin:0;color:#8A5A1C">' + esc(sc.hit) + '</b>' : '') +
+        (sc.crit ? '<br>기준: ' + esc(sc.crit) : '') +
+        '<button class="tb-x" type="button" data-tb-act="scene-del" data-i="' + i + '" aria-label="' + (i + 1) + '번 장면 지우기">×</button></li>';
+    }
+    h += '</ul>';
+  }
+  h += '</div>';
+  h += tbActs(3);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard3(){
+  var scenes = tbArr(tbW(3).scenes), blocks = [], i;
+  for (i = 0; i < scenes.length; i++) {
+    var sc = scenes[i] || {};
+    var line = [sc.role, sc.rel, sc.word, sc.when].filter(function(x){ return !!x; }).join(' · ');
+    blocks.push({ k:'화가 난 일 ' + (i + 1), v:line + (sc.hit ? '\n침범: ' + sc.hit : '') + (sc.crit ? '\n기준: ' + sc.crit : '') });
+  }
+  return blocks;
+}
+
+/* ── 4주 · 완벽주의 버리기 통 ───────────── */
+TB_RENDER[4] = function(){
+  var w = tbW(4), kept = tbArr(w.kept);
+  var h = tbHead(4);
+  h += '<div class="tb-sec top"><h3>통에 넣을 문장<em>들은 그대로 적어요</em></h3>';
+  h += tbChips('quote', TB_QUOTES, tbStr(w.line), 'quote');
+  h += tbField('line', '문장', tbStr(w.line), '예) 아직 준비가 안 됐다', { max:60 });
+  h += tbField('blocked', '그 문장이 막고 있던 일', tbStr(w.blocked), '예) 동네 글쓰기 모임에 가 보기', { max:60 });
+  h += '<div class="tb-bin-wrap"><div class="tb-bin" id="tbBin" aria-hidden="true"><span class="lid"></span><span class="body"></span></div>' +
+    '<div class="tb-paper" id="tbPaper">' + (tbStr(w.line) ? esc(tbStr(w.line)) : '여기에 적은 문장이 통으로 들어가요') +
+    (tbStr(w.blocked) ? '<br><span style="font-size:11.5px;color:#9A8B6A">막고 있던 일 · ' + esc(tbStr(w.blocked)) + '</span>' : '') + '</div></div>';
+  h += '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="drop">통에 버리고, 막고 있던 일 꺼내기</button>';
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>접어 둔 일<em>' + kept.length + ' / 10</em></h3>';
+  if (!kept.length) {
+    h += '<p class="tb-stampnote">문장을 버릴 때마다 그 문장이 막고 있던 일이 여기 한 줄씩 쌓여요. 열 개가 되면 이번 주 기록이에요.</p>';
+  } else {
+    h += '<ul class="tb-scenes">';
+    for (var i = 0; i < kept.length; i++) {
+      var k = kept[i] || {};
+      var parked = (tbNum(w.park, -1) === i);
+      h += '<li><b>' + (i + 1) + ' · 버린 문장</b>' + esc(k.line || '') + '<br>접어 둔 일: ' + esc(k.blocked || '') +
+        '<br><button class="chip' + (parked ? ' on' : '') + '" type="button" data-tb-act="park" data-i="' + i + '" aria-pressed="' + (parked ? 'true' : 'false') + '" style="margin-top:6px;font-size:11.5px;min-height:34px;padding:6px 10px">' + (parked ? '이번에 놓아둘 것 ✓' : '이번에 놓아둘 것 고르기') + '</button>' +
+        '<button class="tb-x" type="button" data-tb-act="keep-del" data-i="' + i + '" aria-label="' + (i + 1) + '번 지우기">×</button></li>';
+    }
+    h += '</ul>';
+  }
+  h += '</div>';
+  h += tbActs(4);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard4(){
+  var w = tbW(4), kept = tbArr(w.kept), blocks = [], i;
+  if (!kept.length) { return blocks; }
+  var lines = [];
+  for (i = 0; i < kept.length; i++) { lines.push((i + 1) + '. ' + (kept[i].blocked || kept[i].line || '')); }
+  blocks.push({ k:'접어 둔 일 ' + kept.length + '개', v:lines.join('\n') });
+  var pi = tbNum(w.park, -1);
+  if (pi >= 0 && kept[pi]) { blocks.push({ k:'이번에 놓아둘 것', v:kept[pi].blocked || kept[pi].line }); }
+  return blocks;
+}
+
+/* ── 5주 · 우연 조합기 ─────────────────── */
+TB_RENDER[5] = function(){
+  var w = tbW(5), ideas = tbArr(w.ideas);
+  var have = tbStr(w.have) || TB_HAVES[0], want = tbStr(w.want) || TB_WANTS[0];
+  var h = tbHead(5);
+  h += '<div class="tb-sec top"><h3>두 장을 붙여 봐요<em>한 장은 가진 것, 한 장은 해 보고 싶은 것</em></h3>';
+  h += '<div class="tb-row" style="gap:8px">' +
+    '<div class="tb-poster" style="padding:11px"><span class="tb-poster-k">가진 것</span><div id="tbHave" style="margin-top:4px;font-size:13.5px;font-weight:800;line-height:1.4;min-height:38px;color:#22302A">' + esc(have) + '</div></div>' +
+    '<div class="tb-poster" style="padding:11px"><span class="tb-poster-k">해 보고 싶은 것</span><div id="tbWant" style="margin-top:4px;font-size:13.5px;font-weight:800;line-height:1.4;min-height:38px;color:#22302A">' + esc(want) + '</div></div>' +
+  '</div>';
+  h += '<div class="tb-add"><input type="text" id="tbf-mine" maxlength="30" placeholder="내 가진 것을 직접 넣기" autocomplete="off" aria-label="가진 것 직접 넣기"><button type="button" data-tb-act="own-have">넣기</button></div>';
+  h += '<div class="tb-add"><input type="text" id="tbf-wish" maxlength="30" placeholder="해 보고 싶은 것을 직접 넣기" autocomplete="off" aria-label="해 보고 싶은 것 직접 넣기"><button type="button" data-tb-act="own-want">넣기</button></div>';
+  h += '<button class="btn btn-primary btn-sm" type="button" data-tb-act="spin" style="margin-top:10px">무작위로 조합하기</button>';
+  h += tbField('sentence', '1시간짜리 시도', tbStr(w.sentence) || '', '예) 김장 물 맞추기로 이웃에게 1시간 배우기', { max:70, area:true, rows:2 });
+  h += '<button class="btn btn-soft btn-sm" type="button" data-tb-act="idea-save">이 시도 저장</button>';
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>남긴 시도<em>' + ideas.length + ' / 3</em></h3>';
+  if (!ideas.length) {
+    h += '<p class="tb-stampnote">해 보고 싶은 것 스무 개 중 세 개만 남겨요. 세 개면 다음 주 카드가 만들어져요.</p>';
+  } else {
+    h += '<ul class="tb-scenes">';
+    for (var i = 0; i < ideas.length; i++) {
+      h += '<li><b>' + (i + 1) + ' · 1시간 시도</b>' + esc(ideas[i]) +
+        '<button class="tb-x" type="button" data-tb-act="idea-del" data-i="' + i + '" aria-label="' + (i + 1) + '번 지우기">×</button></li>';
+    }
+    h += '</ul>';
+  }
+  h += '</div>';
+  h += tbActs(5);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard5(){
+  var w = tbW(5), ideas = tbArr(w.ideas), blocks = [];
+  if (ideas.length) { blocks.push({ k:'1시간 시도 ' + ideas.length + '개', v:ideas.join('\n') }); }
+  return blocks;
+}
+
+/* ── 6주 · 가치 저울 ─────────────────── */
+TB_RENDER[6] = function(){
+  var w = tbW(6), items = tbArr(w.items);
+  var center = [], lets = [], mid = [], i;
+  for (i = 0; i < items.length; i++) {
+    var b = tbStr(items[i].b) || 'mid';
+    if (b === 'center') { center.push(items[i]); }
+    else if (b === 'let') { lets.push(items[i]); }
+    else { mid.push(items[i]); }
+  }
+  var diff = Math.max(-3, Math.min(3, center.length - lets.length));
+  var h = tbHead(6);
+  h += '<div class="tb-sec top"><h3>가진 것을 저울에 올려요<em>' + items.length + ' / 50</em></h3>';
+  h += '<div class="tb-scale"><div class="tb-beam" style="transform:rotate(' + (diff * 3.2) + 'deg)"></div><span class="tb-pivot"></span>' +
+    '<div class="tb-pan l" style="transform:translateY(' + (lets.length > center.length ? 10 : -4) + 'px)"><em>놓아줄 것</em><b>' + lets.length + '</b></div>' +
+    '<div class="tb-pan r" style="transform:translateY(' + (center.length > lets.length ? 10 : -4) + 'px)"><em>중심 3칸</em><b>' + center.length + '/3</b></div>' +
+    '<div class="tb-scale-base"></div></div>';
+  h += '<p class="tb-scale-note">' + (center.length >= 3 ? '중심 세 칸이 찼어요. 이 셋이 이번 12주의 기준이에요.' : (center.length ? '중심에 ' + center.length + '개. 세 개까지 올려요.' : '카드를 눌러 중심으로 옮겨 보세요.')) + '</p>';
+  h += '<div class="tb-add"><input type="text" id="tbf-item" maxlength="30" placeholder="예) 30년 가르친 경험" autocomplete="off" aria-label="가진 것 적기"><button type="button" data-tb-act="item-add">올리기</button></div>';
+  h += '<div class="chips">';
+  for (i = 0; i < TB_GIVENS.length; i++) {
+    h += '<button class="chip" type="button" data-tb-act="given" data-val="' + esc(TB_GIVENS[i]) + '">+ ' + esc(TB_GIVENS[i]) + '</button>';
+  }
+  h += '</div></div>';
+  h += '<div class="tb-sec"><h3>저울 위의 카드<em>눌러서 가운데 → 중심 → 놓아줄 것</em></h3>';
+  if (!items.length) {
+    h += '<p class="tb-stampnote">많이 올리지 않아도 돼요. 다섯 개만 올려도 어느 것이 중심인지 보여요.</p>';
+  } else {
+    h += '<div class="tb-loves">';
+    for (i = 0; i < items.length; i++) {
+      var it = items[i], bb = tbStr(it.b) || 'mid';
+      var cls = bb === 'center' ? ' on' : (bb === 'let' ? ' let' : '');
+      h += '<span class="tb-love' + cls + '" style="' + (bb === 'center' ? 'background:#E9F1EC;border-color:#9CC4AE' : (bb === 'let' ? 'background:#FBF1E1;border-color:#E3C68F' : '')) + '">' +
+        (bb === 'center' ? '중심 · ' : (bb === 'let' ? '놓아줄 · ' : '')) + esc(it.v) +
+        '<button type="button" data-tb-act="item-cycle" data-i="' + i + '" aria-label="' + esc(it.v) + ' 자리 바꾸기">↻</button></span>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += tbActs(6);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard6(){
+  var w = tbW(6), items = tbArr(w.items), center = [], lets = [], i;
+  for (i = 0; i < items.length; i++) {
+    if (items[i].b === 'center') { center.push(items[i].v); }
+    if (items[i].b === 'let') { lets.push(items[i].v); }
+  }
+  var blocks = [{ k:'가진 것', v:items.length + '개' }];
+  if (center.length) { blocks.push({ k:'중심 3칸', v:center.join(' · ') }); }
+  if (lets.length) { blocks.push({ k:'놓아줄 것', v:lets.join(' · ') }); }
+  return items.length ? blocks : [];
+}
+
+/* ── 7주 · 오디세이 3갈래 ───────────────── */
+TB_RENDER[7] = function(){
+  var w = tbW(7), h = tbHead(7), i, j;
+  h += '<div class="tb-sec top"><h3>세 갈래 삶<em>네 막대를 밀어 보세요</em></h3>';
+  h += '<div class="tb-paths">';
+  for (i = 0; i < TB_PATHS.length; i++) {
+    var p = TB_PATHS[i], pv = w[p.k] || {};
+    h += '<div class="tb-path"><div class="tb-path-top"><i style="background:' + p.color + '"></i><span>' + esc(p.label) + '</span></div>' +
+      '<input type="text" id="tbf-' + p.k + '_name" maxlength="50" data-tb-field="' + p.k + '_name" value="' + esc(tbStr(pv.name) || p.name) + '" placeholder="이 삶을 한 줄로" autocomplete="off" aria-label="' + esc(p.label) + ' 한 줄 설명">';
+    for (j = 0; j < TB_AXES.length; j++) {
+      var ax = TB_AXES[j], val = tbNum(pv[ax.k], 5);
+      h += '<div class="tb-sl"><label for="tbf-' + p.k + '_' + ax.k + '">' + ax.label + '</label>' +
+        '<input class="tb-range" type="range" min="0" max="10" step="1" value="' + val + '" data-tb-field="' + p.k + '_' + ax.k + '" data-tb-range="1" aria-label="' + esc(p.label) + ' ' + ax.label + '">' +
+        '<b data-tb-out="' + p.k + '_' + ax.k + '">' + val + '</b></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div></div>';
+  h += '<div class="tb-sec"><h3>나란히 비교<em>같은 축끼리 견줘요</em></h3><div class="tb-chart">';
+  for (j = 0; j < TB_AXES.length; j++) {
+    var ax2 = TB_AXES[j];
+    h += '<div class="tb-axis"><span>' + ax2.label + '</span><div class="tb-axis-bars">';
+    for (i = 0; i < TB_PATHS.length; i++) {
+      var p2 = TB_PATHS[i], pv2 = w[p2.k] || {}, v2 = tbNum(pv2[ax2.k], 5);
+      h += '<div class="tb-ab"><span class="tb-ab-track"><i data-tb-bar="' + p2.k + '_' + ax2.k + '" style="width:' + (v2 * 10) + '%;background:' + p2.color + '"></i></span><b data-tb-out="' + p2.k + '_' + ax2.k + '">' + v2 + '</b></div>';
+    }
+    h += '</div></div>';
+  }
+  h += '</div><p class="tb-stampnote">점수가 높은 갈래가 정답은 아니에요. 체력만 낮은 갈래, 돈만 높은 갈래가 무엇을 말하는지 보세요.</p></div>';
+  h += tbActs(7);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard7(){
+  var w = tbW(7), blocks = [], i, j;
+  for (i = 0; i < TB_PATHS.length; i++) {
+    var p = TB_PATHS[i], pv = w[p.k] || {}, nm = tbStr(pv.name) || p.name, parts = [];
+    for (j = 0; j < TB_AXES.length; j++) { parts.push(TB_AXES[j].label + ' ' + tbNum(pv[TB_AXES[j].k], 5)); }
+    blocks.push({ k:p.label, v:nm + '\n' + parts.join(' · ') });
+  }
+  return blocks;
+}
+
+/* ── 8주 · 역할·자원 연결판 ─────────────── */
+TB_RENDER[8] = function(){
+  var w = tbW(8);
+  var roles = tbArr(w.roles);
+  if (!roles.length) { roles = TB_ROLE_DEF.slice(0); }
+  var links = tbArr(w.links);
+  var sel = tbStr(w.sel);
+  var h = tbHead(8), i, j;
+  var roleLinks = {}, resLinks = {};
+  for (i = 0; i < links.length; i++) {
+    roleLinks[links[i][0]] = (roleLinks[links[i][0]] || 0) + 1;
+    resLinks[links[i][1]] = (resLinks[links[i][1]] || 0) + 1;
+  }
+  h += '<div class="tb-sec top"><h3>역할과 자원을 이어요<em>역할을 누르고, 자원을 눌러요</em></h3>';
+  h += '<div class="tb-board" id="tbBoard"><svg id="tbLinks" aria-hidden="true"></svg>';
+  h += '<div class="tb-col l"><p class="tb-col-h">역할</p>';
+  for (i = 0; i < roles.length; i++) {
+    var rn = tbStr(roles[i]) || TB_ROLE_DEF[i];
+    h += '<button class="tb-node' + (sel === 'r' + i ? ' sel' : '') + (roleLinks[i] ? ' linked' : '') + '" type="button" id="tbRole' + i + '" data-tb-act="role" data-i="' + i + '">' + esc(rn) + (roleLinks[i] ? '<span class="tb-dot"></span>' : '') + '</button>';
+  }
+  h += '</div><div class="tb-col r"><p class="tb-col-h">자원</p>';
+  for (j = 0; j < TB_RES.length; j++) {
+    h += '<button class="tb-node' + (resLinks[j] ? ' linked' : '') + '" type="button" id="tbRes' + j + '" data-tb-act="res" data-j="' + j + '">' + esc(TB_RES[j]) + (resLinks[j] ? '<span class="tb-dot"></span>' : '') + '</button>';
+  }
+  h += '</div></div>';
+  var gapR = [], gapC = [];
+  for (i = 0; i < roles.length; i++) { if (!roleLinks[i]) { gapR.push(tbStr(roles[i]) || TB_ROLE_DEF[i]); } }
+  for (j = 0; j < TB_RES.length; j++) { if (!resLinks[j]) { gapC.push(TB_RES[j]); } }
+  h += '<p class="tb-gaps">비는 곳 · ' + (gapR.length ? '역할: ' + esc(gapR.join(', ')) : '역할: 없음') + ' / ' + (gapC.length ? '자원: ' + esc(gapC.join(', ')) : '자원: 없음') + '</p>';
+  h += '<div class="tb-add"><input type="text" id="tbf-roleNew" maxlength="20" placeholder="새 역할 — 예) 글쓰기" autocomplete="off" aria-label="새 역할 이름"><button type="button" data-tb-act="role-add">역할 추가</button><button type="button" data-tb-act="link-clear" style="background:#F4F1E6;color:#6B6353">연결 지우기</button></div>';
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>168시간표 · 사람 · To-Be</h3>';
+  h += '<label class="tb-lab">일주일에 이 일에 내놓을 시간(168시간 중)</label>' +
+    '<div class="tb-add"><input type="number" min="0" max="168" id="tbf-hours168" data-tb-field="hours168" value="' + esc(tbStr(w.hours168)) + '" placeholder="예) 6" aria-label="일주일에 내놓을 시간" style="max-width:120px"><span style="align-self:center;font-size:13px;font-weight:800;color:#8B907F">시간</span></div>';
+  h += tbField('helper1', '도와줄 사람 1', tbStr(w.helper1), '예) 동네 문구점 사장님', { max:40, tight:true });
+  h += tbField('helper2', '도와줄 사람 2', tbStr(w.helper2), '예) 함께 배운 동기', { max:40, tight:true });
+  h += tbField('helper3', '도와줄 사람 3', tbStr(w.helper3), '예) 딸 — 사진과 글', { max:40, tight:true });
+  h += tbField('tobe', 'To-Be 한 줄 — 3년 뒤 어느 하루', tbStr(w.tobe), '예) 오전엔 이웃 셋과 글을 읽고, 오후엔 빈 시간', { max:80, area:true, rows:2 });
+  h += '</div>';
+  h += tbActs(8);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbDrawLinks(){
+  var board = $('tbBoard'), svg = $('tbLinks');
+  if (!board || !svg) { return; }
+  var w = tbW(8), links = tbArr(w.links);
+  var roles = tbArr(w.roles);
+  if (!roles.length) { roles = TB_ROLE_DEF.slice(0); }
+  var br = board.getBoundingClientRect(), i;
+  var parts = [];
+  for (i = 0; i < links.length; i++) {
+    var a = $('tbRole' + links[i][0]), b = $('tbRes' + links[i][1]);
+    if (!a || !b) { continue; }
+    var ar = a.getBoundingClientRect(), brt = b.getBoundingClientRect();
+    var x1 = ar.right - br.left, y1 = ar.top - br.top + ar.height / 2;
+    var x2 = brt.left - br.left, y2 = brt.top - br.top + brt.height / 2;
+    var mx = (x1 + x2) / 2;
+    parts.push('<path d="M' + x1 + ' ' + y1 + ' C ' + mx + ' ' + y1 + ', ' + mx + ' ' + y2 + ', ' + x2 + ' ' + y2 + '" stroke="#9CC4AE" stroke-width="2" fill="none" stroke-linecap="round"/>');
+  }
+  svg.innerHTML = parts.join('');
+}
+function tbCard8(){
+  var w = tbW(8), roles = tbArr(w.roles), links = tbArr(w.links), blocks = [];
+  if (!roles.length) { roles = TB_ROLE_DEF.slice(0); }
+  var lines = [], i;
+  for (i = 0; i < links.length; i++) {
+    lines.push((tbStr(roles[links[i][0]]) || TB_ROLE_DEF[links[i][0]] || ('역할 ' + links[i][0])) + ' → ' + (TB_RES[links[i][1]] || ''));
+  }
+  if (lines.length) { blocks.push({ k:'연결', v:lines.join('\n') }); }
+  var hs = [tbStr(w.helper1), tbStr(w.helper2), tbStr(w.helper3)].filter(function(x){ return !!x.trim(); });
+  if (hs.length) { blocks.push({ k:'도와줄 사람', v:hs.join(' · ') }); }
+  if (tbStr(w.hours168)) { blocks.push({ k:'168시간표', v:'일주일에 ' + tbStr(w.hours168) + '시간을 이 일에' }); }
+  if (tbStr(w.tobe)) { blocks.push({ k:'To-Be', v:tbStr(w.tobe) }); }
+  return blocks;
+}
+
+/* ── 9주 · 한 장 설계도 ─────────────────── */
+function tb9Data(){
+  var w = tbW(9);
+  return {
+    q1:tbStr(w.q1), q2:tbStr(w.q2), q3:tbStr(w.q3), q4:tbStr(w.q4), q5:tbStr(w.q5),
+    c1:tbStr(w.c1), c2:tbStr(w.c2), c3:tbStr(w.c3), c4:tbStr(w.c4)
+  };
+}
+TB_RENDER[9] = function(){
+  var w = tbW(9), h = tbHead(9);
+  h += '<div class="tb-sec top"><h3>질문 다섯 개<em>한 줄씩이면 충분해요</em></h3>';
+  h += tbField('q1', '① 누구를 돕나', tbStr(w.q1), '예) 은퇴 뒤 다시 시작하려는 50~60대', { max:50, tight:true });
+  h += tbField('q2', '② 무엇을 주나', tbStr(w.q2), '예) 내 경험을 10분 수업으로 정리하는 법', { max:50, tight:true });
+  h += tbField('q3', '③ 비용과 대가', tbStr(w.q3), '예) 참가비 1만 원, 90분', { max:50, tight:true });
+  h += tbField('q4', '④ 돈 말고 받는 것', tbStr(w.q4), '예) 다음 사람의 소개, 동네 신뢰', { max:50, tight:true });
+  h += tbField('q5', '⑤ 한 줄 약속', tbStr(w.q5), '예) 오늘 배운 것을 이번 주 안에 한 번 해 보게 합니다', { max:60, tight:true });
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>9칸 설계도 미리보기<em>빈 칸은 아래에서 채워요</em></h3>';
+  h += '<div class="tb-poster"><span class="tb-poster-k">9칸 설계도</span><h3>' + (displayName() ? esc(displayName()) + '의 한 장 설계도' : '나의 한 장 설계도') + '</h3>' +
+    '<p class="tb-p-sub">두 번째 숲 · 12주 도구함 9주</p>' +
+    '<div class="tb-9">' +
+      '<div class="key"><span>돕는 사람</span><p data-tb-mirror="q1">—</p></div>' +
+      '<div><span>그 사람의 어려움</span><p data-tb-mirror="c1">—</p></div>' +
+      '<div><span>만나는 방법</span><p data-tb-mirror="c2">—</p></div>' +
+      '<div><span>함께하는 사람</span><p data-tb-mirror="c4">—</p></div>' +
+      '<div class="key"><span>내가 주는 것</span><p data-tb-mirror="q2">—</p></div>' +
+      '<div><span>필요한 자원</span><p data-tb-mirror="c3">—</p></div>' +
+      '<div><span>대가</span><p data-tb-mirror="q3">—</p></div>' +
+      '<div><span>돈 밖의 보상</span><p data-tb-mirror="q4">—</p></div>' +
+      '<div class="key"><span>한 줄 약속</span><p data-tb-mirror="q5">—</p></div>' +
+    '</div></div>';
+  h += '<label class="tb-lab">빈 칸 채우기(선택)</label>';
+  h += tbField('c1', '그 사람의 어려움', tbStr(w.c1), '예) 무슨 말부터 해야 할지 모름', { max:40, tight:true });
+  h += tbField('c2', '만나는 방법', tbStr(w.c2), '예) 동네 도서관, 첫째 주 토요일', { max:40, tight:true });
+  h += tbField('c3', '필요한 자원', tbStr(w.c3), '예) 강의실 한 칸, 복사 10장', { max:40, tight:true });
+  h += tbField('c4', '함께하는 사람', tbStr(w.c4), '예) 동기 두 명', { max:40, tight:true });
+  h += '</div>';
+  h += tbActs(9, '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="png-poster">설계도 PNG로 저장</button>', {skipPng:true});
+  window.setTimeout(function(){ tbMirrorAll9(); }, 0);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbMirrorAll9(){
+  var d = tb9Data(), k;
+  for (k in d) { if (d.hasOwnProperty(k)) { tbMirror(k, d[k]); } }
+}
+function tbDrawPoster(){ tbMirrorAll9(); }
+function tbSavePosterPng(ev){
+  var d = tb9Data();
+  if (!d.q1 && !d.q2 && !d.q5) { toast('①·②·⑤ 중 하나는 적어 주세요'); return; }
+  var W = 1080, H = 1350, pad = 72;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  var g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#FFFDF7'); g.addColorStop(1, '#F6EEDD');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#E5D6B8'; c.lineWidth = 4; c.strokeRect(20, 20, W - 40, H - 40);
+  c.fillStyle = '#A28D63'; c.font = '800 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('9 칸 설계도  ·  두 번째 숲 12주 도구함', pad, 110);
+  c.fillStyle = '#22302A'; c.font = '800 52px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText((displayName() || '나') + '의 한 장 설계도', pad, 180);
+  c.fillStyle = '#9A8B6A'; c.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('돕는 사람 · 혜택 · 만나는 방법 · 관계 · 자원 · 활동 · 대가 · 보상 · 약속', pad, 222);
+  var cells = [
+    ['돕는 사람', d.q1, true], ['그 사람의 어려움', d.c1, false], ['만나는 방법', d.c2, false],
+    ['함께하는 사람', d.c4, false], ['내가 주는 것', d.q2, true], ['필요한 자원', d.c3, false],
+    ['대가', d.q3, false], ['돈 밖의 보상', d.q4, false], ['한 줄 약속', d.q5, true]
+  ];
+  var top = 270, gap = 18, cw = (W - pad * 2 - gap * 2) / 3, ch = 300;
+  for (var i = 0; i < 9; i++) {
+    var r = Math.floor(i / 3), col = i % 3;
+    var x = pad + col * (cw + gap), y = top + r * (ch + gap);
+    c.fillStyle = cells[i][2] ? '#E9F1EC' : '#FFFFFF';
+    c.strokeStyle = cells[i][2] ? '#B9D3C3' : '#EDE3CE';
+    c.lineWidth = 3;
+    tbRoundRect(c, x, y, cw, ch, 22); c.fill(); c.stroke();
+    c.fillStyle = cells[i][2] ? '#5E7F6C' : '#B0A184';
+    c.font = '800 21px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    c.fillText(cells[i][0], x + 22, y + 44);
+    c.fillStyle = '#33413A';
+    c.font = '700 28px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    tbWrapText(c, cells[i][1] || '—', x + 22, y + 94, cw - 44, 40);
+  }
+  c.fillStyle = '#9A8B6A'; c.font = '700 22px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('남는 기록 · 설계도 1장, 품앗이 카드', pad, H - 66);
+  tbDownload(cv, '두번째숲_9주_설계도');
+}
+
+/* ── 10주 · 작은 실험 티켓 ─────────────── */
+function tb10Data(){
+  var w = tbW(10);
+  return { type:tbStr(w.type) || TB_TYPES[0], what:tbStr(w.what), who:tbStr(w.who), due:tbStr(w.due), cap:tbStr(w.cap), stop:tbStr(w.stop) };
+}
+TB_RENDER[10] = function(){
+  var w = tbW(10), d = tb10Data(), h = tbHead(10), i;
+  h += '<div class="tb-sec top"><h3>어떤 실험이에요?<em>다섯 유형 중 하나</em></h3>';
+  h += '<div class="chips">';
+  for (i = 0; i < TB_TYPES.length; i++) {
+    h += '<button class="chip' + (d.type === TB_TYPES[i] ? ' on' : '') + '" type="button" data-tb-act="type" data-val="' + esc(TB_TYPES[i]) + '" aria-pressed="' + (d.type === TB_TYPES[i] ? 'true' : 'false') + '">' + esc(TB_TYPES[i]) + '</button>';
+  }
+  h += '</div></div>';
+  h += '<div class="tb-sec"><h3>티켓의 다섯 값</h3>';
+  h += tbField('what', '무엇을', tbStr(w.what), '예) 이웃 셋에게 김장 물 맞추기 10분', { max:50, tight:true });
+  h += tbField('who', '누구에게', tbStr(w.who), '예) 같은 아파트 60대 두 분', { max:40, tight:true });
+  h += tbField('due', '언제까지', tbStr(w.due), '예) 12월 20일 토요일 오전', { max:40, tight:true });
+  h += tbField('cap', '비용 상한', tbStr(w.cap), '예) 3만 원, 두 시간', { max:40, tight:true });
+  h += tbField('stop', '그만둘 기준', tbStr(w.stop), '예) 준비에 두 시간이 넘게 걸리면 접는다', { max:60, tight:true });
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>발급된 티켓</h3>';
+  h += '<div class="tb-ticket"><div class="tk-main"><span class="tk-k">작은 실험 티켓 · 두 번째 숲</span>' +
+    '<div class="tk-t" data-tb-mirror="what">—</div>' +
+    '<dl><dt>유형</dt><dd data-tb-mirror="type">—</dd><dt>누구에게</dt><dd data-tb-mirror="who">—</dd>' +
+    '<dt>언제까지</dt><dd data-tb-mirror="due">—</dd><dt>비용 상한</dt><dd data-tb-mirror="cap">—</dd>' +
+    '<dt>그만둘 기준</dt><dd data-tb-mirror="stop">—</dd></dl></div>' +
+    '<div class="tk-stub"><span class="tk-k">NO.</span><b>10</b><em>두 번째 숲</em><em>12주 도구함</em></div></div>';
+  h += '<p class="tb-stampnote">크기는 2주 안에 끝나는 것으로 잡아요. 티켓을 찍어 두면 11주에 후기를 붙일 수 있어요.</p></div>';
+  h += tbActs(10, '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="png-ticket">티켓 PNG로 저장</button>', {skipPng:true});
+  window.setTimeout(function(){
+    var dd = tb10Data(), k;
+    for (k in dd) { if (dd.hasOwnProperty(k)) { tbMirror(k, dd[k]); } }
+  }, 0);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbDrawTicket(){
+  var d = tb10Data(), k;
+  for (k in d) { if (d.hasOwnProperty(k)) { tbMirror(k, d[k]); } }
+}
+function tbSaveTicketPng(){
+  var d = tb10Data();
+  if (!d.what && !d.who) { toast('무엇을·누구에게는 적어 주세요'); return; }
+  var W = 1000, H = 620;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  c.fillStyle = '#FFFDF7'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#E5D6B8'; c.lineWidth = 4; c.strokeRect(16, 16, W - 32, H - 32);
+  c.fillStyle = '#FBF4E4'; c.fillRect(W - 250, 16, 234, H - 32);
+  c.strokeStyle = '#D9C8A5'; c.lineWidth = 3; c.setLineDash([12, 10]);
+  c.beginPath(); c.moveTo(W - 250, 16); c.lineTo(W - 250, H - 16); c.stroke();
+  c.setLineDash([]);
+  c.fillStyle = '#A28D63'; c.font = '800 22px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('작은 실험 티켓 · 두 번째 숲 12주 도구함', 56, 90);
+  c.fillStyle = '#22302A'; c.font = '800 42px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var y = tbWrapText(c, d.what || '—', 56, 160, 620, 52);
+  var rows = [['유형', d.type], ['누구에게', d.who], ['언제까지', d.due], ['비용 상한', d.cap], ['그만둘 기준', d.stop]];
+  y += 20;
+  for (var i = 0; i < rows.length; i++) {
+    c.fillStyle = '#8B907F'; c.font = '800 21px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    c.fillText(rows[i][0], 56, y);
+    c.fillStyle = '#3C4A43'; c.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    c.fillText(rows[i][1] || '—', 200, y);
+    y += 52;
+  }
+  c.save();
+  c.translate(W - 133, 300); c.rotate(-Math.PI / 2);
+  c.fillStyle = '#8A5A1C'; c.font = '800 30px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.textAlign = 'center';
+  c.fillText('10주 · 작은 실험 티켓', 0, 0);
+  c.restore();
+  c.fillStyle = '#9A8B6A'; c.font = '700 20px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('크기는 2주 안에 끝나는 것으로 · 남는 기록 실험 카드 1장', 56, H - 54);
+  tbDownload(cv, '두번째숲_10주_작은실험티켓');
+}
+
+/* ── 11주 · 실험 후기 스탬프 ───────────── */
+TB_RENDER[11] = function(){
+  var w = tbW(11), h = tbHead(11), i;
+  var body = tbArr(w.body), heart = tbArr(w.heart), verdict = tbStr(w.verdict);
+  h += '<div class="tb-sec top"><h3>해 본 실험<em>10주 티켓의 무엇을</em></h3>';
+  h += tbField('which', '무엇을 해 봤나', tbStr(w.which) || tbStr(tbW(10).what), '', { max:60 });
+  h += '<label class="tb-lab">몸의 반응</label><div class="chips">';
+  for (i = 0; i < TB_BODY.length; i++) {
+    h += '<button class="chip' + (body.indexOf(TB_BODY[i]) >= 0 ? ' on' : '') + '" type="button" data-tb-act="tag" data-group="body" data-val="' + esc(TB_BODY[i]) + '" aria-pressed="' + (body.indexOf(TB_BODY[i]) >= 0 ? 'true' : 'false') + '">' + esc(TB_BODY[i]) + '</button>';
+  }
+  h += '</div><label class="tb-lab">마음의 반응</label><div class="chips">';
+  for (i = 0; i < TB_HEART.length; i++) {
+    h += '<button class="chip' + (heart.indexOf(TB_HEART[i]) >= 0 ? ' on' : '') + '" type="button" data-tb-act="tag" data-group="heart" data-val="' + esc(TB_HEART[i]) + '" aria-pressed="' + (heart.indexOf(TB_HEART[i]) >= 0 ? 'true' : 'false') + '">' + esc(TB_HEART[i]) + '</button>';
+  }
+  h += '</div>';
+  h += tbField('said', '누가 뭐라고 했나', tbStr(w.said), '예) “다음엔 우리 동네에서 해요”', { max:70 });
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>판정 — 도장을 찍어요<em>계속 · 수정 · 그만</em></h3>';
+  h += '<div class="tb-stamps">';
+  var vs = [['keep', '계속', ''], ['mod', '수정', ' mod'], ['stop', '그만', ' stop']];
+  for (i = 0; i < vs.length; i++) {
+    h += '<button class="tb-stamp-btn" type="button" data-tb-act="stamp" data-val="' + vs[i][1] + '" aria-pressed="' + (verdict === vs[i][1] ? 'true' : 'false') + '">' + vs[i][1] + '</button>';
+  }
+  h += '</div><div class="tb-stamped-wrap" id="tbStampWrap">' + (verdict ? '<span class="tb-stamped' + (verdict === '수정' ? ' mod' : (verdict === '그만' ? ' stop' : '')) + '">' + esc(verdict) + '</span>' : '') + '</div>';
+  h += '<p class="tb-stampnote">판정은 성적이 아니에요. 계속·수정·그만 가운데 하나를 고르는 일이에요.</p>';
+  h += tbField('crit', '성공 기준 다시 쓰기', tbStr(w.crit), '예) 참가자가 한 명이라도 다음에 또 오면 성공', { max:80, area:true, rows:2 });
+  h += '</div>';
+  h += tbActs(11);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbCard11(){
+  var w = tbW(11), blocks = [], body = tbArr(w.body), heart = tbArr(w.heart);
+  if (tbStr(w.which)) { blocks.push({ k:'해 본 실험', v:tbStr(w.which) }); }
+  if (body.length || heart.length) { blocks.push({ k:'몸·마음의 반응', v:'몸: ' + (body.join(', ') || '—') + '\n마음: ' + (heart.join(', ') || '—') }); }
+  if (tbStr(w.said)) { blocks.push({ k:'받은 말', v:tbStr(w.said) }); }
+  if (tbStr(w.verdict)) { blocks.push({ k:'판정', v:tbStr(w.verdict) }); }
+  if (tbStr(w.crit)) { blocks.push({ k:'다시 쓴 성공 기준', v:tbStr(w.crit) }); }
+  return blocks;
+}
+
+/* ── 12주 · 경험 자산 카드 확정 ───────────── */
+TB_RENDER[12] = function(){
+  var w = tbW(12), t = tbRoot(), h = tbHead(12), i;
+  var c1 = tbW(1), c3 = tbW(3), c6 = tbW(6), c9 = tbW(9), c10 = tbW(10), c11 = tbW(11);
+  var pulls = [];
+  for (i = 1; i <= 3; i++) { if (tbStr(c1['cnt' + i])) { pulls.push('반대 문장 · ' + tbStr(c1['cnt' + i])); } }
+  var scenes = tbArr(c3.scenes);
+  for (i = 0; i < scenes.length; i++) { if (scenes[i] && scenes[i].crit) { pulls.push('기준 · ' + scenes[i].crit); } }
+  var items = tbArr(c6.items);
+  for (i = 0; i < items.length; i++) { if (items[i].b === 'center') { pulls.push('중심 · ' + items[i].v); } }
+  if (tbStr(c9.q5)) { pulls.push('한 줄 약속 · ' + tbStr(c9.q5)); }
+  if (tbStr(c10.what)) { pulls.push('실험 · ' + tbStr(c10.what)); }
+  if (tbStr(c11.verdict)) { pulls.push('판정 · ' + tbStr(c11.verdict)); }
+
+  h += '<div class="tb-sec top"><h3>앞선 기록 모아 보기<em>' + tbCount() + ' / 12주</em></h3>';
+  if (!pulls.length) {
+    h += '<p class="tb-stampnote">1~11주에 남긴 기록이 여기에 모여요. 아직 없다면 한 줄만 적어도 카드는 만들어져요.</p>';
+  } else {
+    h += '<ul class="tb-scenes">';
+    for (i = 0; i < Math.min(8, pulls.length); i++) {
+      h += '<li style="padding:8px 11px">' + esc(pulls[i]) + '</li>';
+    }
+    h += '</ul>';
+  }
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>경험 자산 3칸</h3>';
+  h += tbField('have', '남보다 조금 덜 헤맸던 일', tbStr(w.have), '예) 은퇴 뒤 하루를 다시 짜는 일', { max:50, tight:true });
+  h += tbField('ask', '자주 받는 질문', tbStr(w.ask), '예) “선생님, 저는 뭐부터 해야 해요?”', { max:50, tight:true });
+  h += tbField('who', '도움 될 사람', tbStr(w.who), '예) 동네 도서관 사서, 동기 두 명', { max:50, tight:true });
+  h += tbField('sentence', '한 문장', tbStr(w.sentence), '예) 나는 전환기의 사람이 첫 한 걸음을 정하게 돕는다', { max:70, area:true, rows:2 });
+  h += tbField('next', '다음 4주 첫 행동 한 줄', tbStr(w.next), '예) 1월 첫 토요일, 이웃 셋에게 10분 수업 열기', { max:70 });
+  h += '</div>';
+  h += '<div class="tb-sec"><h3>확정 카드</h3>';
+  if (tbStr(w.have) || tbStr(w.sentence)) {
+    h += '<div class="tb-poster"><span class="tb-poster-k">경험 자산 카드</span><h3 data-tb-mirror="have">—</h3>' +
+      '<p class="tb-p-sub">' + esc(displayName()) + ' · 12주 도구함 12주</p>' +
+      '<div style="display:flex;flex-direction:column;gap:7px">' +
+        '<p style="margin:0;font-size:12px;line-height:1.55;color:#3C4A43"><b style="color:#2E5E4E">자주 받는 질문</b> · <span data-tb-mirror="ask">—</span></p>' +
+        '<p style="margin:0;font-size:12px;line-height:1.55;color:#3C4A43"><b style="color:#2E5E4E">도움 될 사람</b> · <span data-tb-mirror="who">—</span></p>' +
+        '<p style="margin:0;padding:8px 10px;border-left:3px solid #E3C68F;background:#FFFCF6;border-radius:0 8px 8px 0;font-size:12px;line-height:1.55;color:#3C4A43"><span data-tb-mirror="sentence">—</span></p>' +
+        '<p style="margin:0;font-size:11.5px;color:#8A5A1C;font-weight:700">다음 4주 · <span data-tb-mirror="next">—</span></p>' +
+      '</div></div>';
+  } else {
+    h += '<p class="tb-stampnote">세 칸과 한 문장을 채우면 카드가 여기에 서요. 확정하면 내 방 서랍에 남아요.</p>';
+  }
+  h += '</div>';
+  h += tbActs(12, '<button class="btn btn-ghost btn-sm" type="button" data-tb-act="png-final">카드 PNG로 저장</button>', {skipPng:true, primaryAct:'finalize', primaryLabel:'카드 확정하고 내 방에 두기'});
+  window.setTimeout(function(){
+    var v = { have:tbStr(w.have), ask:tbStr(w.ask), who:tbStr(w.who), sentence:tbStr(w.sentence), next:tbStr(w.next) }, k;
+    for (k in v) { if (v.hasOwnProperty(k)) { tbMirror(k, v[k]); } }
+  }, 0);
+  return '<div class="tb-tool">' + h + '</div>';
+};
+function tbSaveFinalPng(){
+  var w = tbW(12);
+  if (!tbStr(w.have) && !tbStr(w.sentence)) { toast('경험 자산 3칸을 먼저 채워 주세요'); return; }
+  var W = 1080, pad = 80;
+  var probe = document.createElement('canvas').getContext('2d');
+  var tFont = '800 52px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var bFont = '700 30px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  probe.font = tFont;
+  var titleLines = tbLinesOf(probe, tbStr(w.have) || '—', W - pad * 2 - 210);
+  probe.font = bFont;
+  var askLines = tbLinesOf(probe, tbStr(w.ask) || '—', W - pad * 2 - 210);
+  var whoLines = tbLinesOf(probe, tbStr(w.who) || '—', W - pad * 2 - 210);
+  var senLines = tbLinesOf(probe, tbStr(w.sentence) || '—', W - pad * 2 - 56);
+  var head = 120 + titleLines.length * 64 + 70;
+  var rowsH = askLines.length * 42 + 78 + whoLines.length * 42 + 78;
+  var senH = senLines.length * 46 + 90;
+  var H = head + rowsH + senH + 190;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  var g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#FFFDF7'); g.addColorStop(1, '#F5ECDA');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#2E5E4E'; c.fillRect(0, 0, W, 12);
+  c.strokeStyle = '#E5D6B8'; c.lineWidth = 4; c.strokeRect(24, 24, W - 48, H - 48);
+  c.fillStyle = '#A28D63'; c.font = '800 23px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('경험 자산 카드 · 두 번째 숲 12주 도구함', pad, 110);
+  c.fillStyle = '#22302A'; c.font = tFont;
+  var y = 180;
+  for (var i = 0; i < titleLines.length; i++) { c.fillText(titleLines[i], pad, y); y += 64; }
+  c.fillStyle = '#9A8B6A'; c.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText((displayName() || '나') + ' · ' + dateLabel(new Date()), pad, y + 6);
+  y += 76;
+  var rows = [['자주 받는 질문', askLines], ['도움 될 사람', whoLines]];
+  for (var r = 0; r < rows.length; r++) {
+    c.fillStyle = '#2E5E4E'; c.font = '800 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    c.fillText(rows[r][0], pad, y + 30);
+    c.fillStyle = '#3C4A43'; c.font = bFont;
+    var ry = y + 30;
+    for (var k = 0; k < rows[r][1].length; k++) { c.fillText(rows[r][1][k], pad + 210, ry); ry += 42; }
+    y += rows[r][1].length * 42 + 46;
+  }
+  c.fillStyle = '#FFFCF6'; c.strokeStyle = '#E3C68F'; c.lineWidth = 3;
+  tbRoundRect(c, pad, y, W - pad * 2, senH - 30, 22); c.fill(); c.stroke();
+  c.fillStyle = '#8A5A1C'; c.font = '800 22px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('한 문장', pad + 28, y + 44);
+  c.fillStyle = '#22302A'; c.font = '700 34px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  var sy = y + 96;
+  for (var s2 = 0; s2 < senLines.length; s2++) { c.fillText(senLines[s2], pad + 28, sy); sy += 46; }
+  y += senH;
+  c.fillStyle = '#8A5A1C'; c.font = '800 27px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('다음 4주 · ' + (tbStr(w.next) || '—'), pad, y + 20);
+  c.fillStyle = '#9A8B6A'; c.font = '700 21px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('남는 기록 · 카드 1장, 다음 시도 카드 1장', pad, H - 60);
+  tbDownload(cv, '두번째숲_12주_경험자산카드');
+}
+
+/* ── 이미지 저장 공통 ─────────────────────── */
+function tbRoundRect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+function tbWrapText(c, text, x, y, maxW, lh){
+  var paras = String(text == null ? '' : text).split('\n'), i, j;
+  for (i = 0; i < paras.length; i++) {
+    var words = paras[i].split(' ');
+    var line = '';
+    for (j = 0; j < words.length; j++) {
+      var t = line ? (line + ' ' + words[j]) : words[j];
+      if (c.measureText(t).width > maxW && line) {
+        c.fillText(line, x, y); y += lh; line = words[j];
+      } else { line = t; }
+    }
+    c.fillText(line, x, y); y += lh;
+  }
+  return y;
+}
+function tbDownload(cv, name){
+  var url = '';
+  try { url = cv.toDataURL('image/png'); } catch (e) { url = ''; }
+  if (!url) { toast('이 브라우저에서는 이미지로 담을 수 없어요. 화면을 캡처해 주세요.'); return; }
+  var fn = (name || '두번째숲_12주도구함') + '_' + todayKey().replace(/-/g, '') + '.png';
+  if (typeof posterTriggerDownload === 'function') { posterTriggerDownload(url, fn, false); }
+  else { var a = document.createElement('a'); a.href = url; a.download = fn; document.body.appendChild(a); a.click(); }
+  toast('PNG로 저장했어요 · 사진첩이나 다운로드 폴더를 확인해 보세요');
+}
+function tbCardCanvas(n, blocks){
+  var W = 1080, pad = 76, head = 250, foot = 130;
+  var cv0 = document.createElement('canvas').getContext('2d');
+  var bodyFont = '700 30px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  cv0.font = bodyFont;
+  var prepared = [], i, total = 0;
+  for (i = 0; i < blocks.length; i++) {
+    var lines = tbLinesOf(cv0, blocks[i].v, W - pad * 2);
+    prepared.push({ k:blocks[i].k, lines:lines });
+    total += 46 + lines.length * 42 + 26;
+  }
+  var H = head + total + foot;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  var g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#FFFDF7'); g.addColorStop(1, '#F7EFDF');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#2E5E4E'; c.fillRect(0, 0, W, 12);
+  c.strokeStyle = '#E5D6B8'; c.lineWidth = 3; c.strokeRect(20, 20, W - 40, H - 40);
+  var w = TB_WEEKS[n - 1];
+  c.fillStyle = '#A28D63'; c.font = '800 23px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('두 번째 숲 · 12주 도구함 · ' + n + '주', pad, 104);
+  c.fillStyle = '#22302A'; c.font = '800 46px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText(w.name, pad, 164);
+  c.fillStyle = '#8B907F'; c.font = '700 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText('남는 기록 · ' + w.record, pad, 206);
+  var y = head;
+  c.font = bodyFont;
+  for (i = 0; i < prepared.length; i++) {
+    c.fillStyle = '#2E5E4E'; c.font = '800 24px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    c.fillText(prepared[i].k, pad, y);
+    y += 42;
+    c.fillStyle = '#33413A'; c.font = bodyFont;
+    for (var j = 0; j < prepared[i].lines.length; j++) {
+      c.fillText(prepared[i].lines[j], pad, y + 4);
+      y += 42;
+    }
+    y += 26;
+    c.strokeStyle = '#EAE0CB'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(pad, y - 18); c.lineTo(W - pad, y - 18); c.stroke();
+  }
+  c.fillStyle = '#9A8B6A'; c.font = '700 22px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  c.fillText((displayName() || '나') + ' · ' + dateLabel(new Date()), pad, H - 62);
+  return cv;
+}
+function tbLinesOf(c, text, maxW){
+  var out = [], paras = String(text == null ? '' : text).split('\n'), i, j;
+  for (i = 0; i < paras.length; i++) {
+    var words = paras[i].split(' '), line = '';
+    for (j = 0; j < words.length; j++) {
+      var t = line ? (line + ' ' + words[j]) : words[j];
+      if (c.measureText(t).width > maxW && line) { out.push(line); line = words[j]; }
+      else { line = t; }
+    }
+    out.push(line);
+  }
+  return out;
+}
+var TB_CARD = {
+  1:tbCard1, 2:tbCard2, 3:tbCard3, 4:tbCard4, 5:tbCard5, 6:tbCard6,
+  7:tbCard7, 8:tbCard8, 11:tbCard11
+};
+function tbSavePng(n, ev){
+  if (n === 9) { tbSavePosterPng(ev); return; }
+  if (n === 10) { tbSaveTicketPng(); return; }
+  if (n === 12) { tbSaveFinalPng(); return; }
+  var fn = TB_CARD[n];
+  var blocks = fn ? fn() : [];
+  blocks = blocks.filter(function(b){ return b && b.v && String(b.v).trim(); });
+  if (!blocks.length) { toast('먼저 적을 것을 채워 주세요'); return; }
+  var cv = tbCardCanvas(n, blocks);
+  tbDownload(cv, '두번째숲_' + n + '주_' + TB_WEEKS[n - 1].name.replace(/\s+/g, ''));
+}
+
+/* ── 이벤트 ─────────────────────────────── */
+function tbMarkSaved(n, ev){
+  var t = tbRoot(), k = String(n);
+  t.done[k] = true;
+  var first = !t.paid[k];
+  if (first) { t.paid[k] = true; }
+  tbSaveNow();
+  paintToolbox();
+  if (first) { addSeeds(10, ev); } else { toast('기록을 저장했어요'); }
+}
+function tbValidate(n){
+  var w = tbW(n);
+  if (n === 1) { return !!(tbStr(w.neg1).trim() || tbStr(w.cnt1).trim()); }
+  if (n === 2) { return tbArr(w.hours).filter(function(x){ return !!x; }).length > 0; }
+  if (n === 3) { return tbArr(w.scenes).length > 0; }
+  if (n === 4) { return tbArr(w.kept).length > 0; }
+  if (n === 5) { return tbArr(w.ideas).length > 0; }
+  if (n === 6) { return tbArr(w.items).length > 0; }
+  if (n === 7) { return true; }
+  if (n === 8) { return tbArr(w.links).length > 0 || !!tbStr(w.tobe).trim(); }
+  if (n === 9) { return !!(tbStr(w.q1).trim() || tbStr(w.q2).trim() || tbStr(w.q5).trim()); }
+  if (n === 10) { return !!(tbStr(w.what).trim() || tbStr(w.who).trim()); }
+  if (n === 11) { return !!tbStr(w.verdict); }
+  if (n === 12) { return !!(tbStr(w.have).trim() && tbStr(w.sentence).trim()); }
+  return true;
+}
+var TB_NEED = {
+  1:'무거운 것의 문장을 하나는 적어 주세요',
+  2:'24시간 중 한 칸이라도 칠해 주세요',
+  3:'장면 조각을 하나는 모아 주세요',
+  4:'통에 버린 문장이 하나는 있어야 해요',
+  11:'계속·수정·그만 중 하나를 골라 주세요',
+  12:'덜 헤맸던 일과 한 문장을 채워 주세요'
+};
+function tbClick(e){
+  var t = e.target;
+  var wkBtn = t.closest('[data-tb-week]');
+  if (wkBtn) {
+    var wn = parseInt(wkBtn.getAttribute('data-tb-week'), 10);
+    if (wn) { tbRoot().wk = wn; tbSaveNow(); paintToolbox(); $('screens').scrollTop = 0; }
+    return;
+  }
+  var b = t.closest('[data-tb-act]');
+  if (!b) { return; }
+  var act = b.getAttribute('data-tb-act');
+  var n = tbRoot().wk;
+  var w = tbW(n);
+  e.preventDefault();
+  switch (act) {
+    case 'save':
+      if (!tbValidate(n)) { toast(TB_NEED[n] || '한 칸이라도 채워 주세요'); return; }
+      tbMarkSaved(n, e);
+      return;
+    case 'png': tbSavePng(n, e); return;
+    case 'png-poster': tbSavePosterPng(e); return;
+    case 'png-ticket': tbSaveTicketPng(); return;
+    case 'png-final': tbSaveFinalPng(); return;
+    case 'next':
+      if (n < 12) { tbRoot().wk = n + 1; tbSaveNow(); paintToolbox(); $('screens').scrollTop = 0; }
+      return;
+
+    /* 2주 */
+    case 'brush':
+      tbRoot().brush = b.getAttribute('data-cat') || '';
+      tbSaveNow(); paintToolbox(); return;
+    case 'hour':
+      var hi = parseInt(b.getAttribute('data-h'), 10), hrs = tbArr(w.hours).slice(0);
+      while (hrs.length < 24) { hrs.push(''); }
+      hrs[hi] = tbRoot().brush || '';
+      w.hours = hrs; tbSaveNow(); paintToolbox(); return;
+    case 'love-add':
+      var lv = $('tbf-love'), lvs = tbArr(w.loves).slice(0);
+      if (!lv || !lv.value.trim()) { if (lv) { lv.focus(); } return; }
+      if (lvs.length >= 20) { toast('스무 개까지 적을 수 있어요'); return; }
+      lvs.push(lv.value.trim()); w.loves = lvs; tbSaveNow(); paintToolbox();
+      window.setTimeout(function(){ var x = $('tbf-love'); if (x) { x.focus(); } }, 30);
+      return;
+    case 'love-del':
+      var li = parseInt(b.getAttribute('data-i'), 10), ls = tbArr(w.loves).slice(0);
+      ls.splice(li, 1); w.loves = ls; tbSaveNow(); paintToolbox(); return;
+
+    /* 3주 */
+    case 'scene':
+      w.scene = parseInt(b.getAttribute('data-n'), 10) || 1; tbSaveNow(); paintToolbox(); return;
+    case 'frag':
+      var dim = b.getAttribute('data-frag'), val = b.getAttribute('data-val');
+      var cur = Math.min(3, Math.max(1, tbNum(w.scene, 1)));
+      w['d_' + dim + cur] = val; tbSaveNow(); paintToolbox(); return;
+    case 'scene-save':
+      var sc = Math.min(3, Math.max(1, tbNum(w.scene, 1)));
+      var one = {
+        role:tbStr(w['d_role' + sc]), rel:tbStr(w['d_rel' + sc]), word:tbStr(w['d_word' + sc]),
+        when:tbStr(w['d_when' + sc]), hit:tbStr(w['d_hit' + sc]), crit:tbStr(w['d_crit' + sc])
+      };
+      if (!one.role && !one.rel && !one.word && !one.when && !one.hit) { toast('조각을 하나는 골라 주세요'); return; }
+      var scs = tbArr(w.scenes).slice(0);
+      scs[sc - 1] = one; w.scenes = scs.filter(function(x){ return !!x; });
+      var nx = sc < 3 ? sc + 1 : sc;
+      w.scene = nx;
+      tbSaveNow(); paintToolbox(); toast('장면 ' + sc + ' 조각을 모았어요'); return;
+    case 'scene-del':
+      var si = parseInt(b.getAttribute('data-i'), 10), sl = tbArr(w.scenes).slice(0);
+      sl.splice(si, 1); w.scenes = sl; tbSaveNow(); paintToolbox(); return;
+
+    /* 4주 */
+    case 'quote':
+      w.line = b.getAttribute('data-val'); tbSaveNow(); paintToolbox(); return;
+    case 'drop':
+      if (!tbStr(w.line).trim()) { toast('통에 넣을 문장을 적어 주세요'); return; }
+      if (!tbStr(w.blocked).trim()) { toast('그 문장이 막고 있던 일도 적어 주세요'); return; }
+      var paper = $('tbPaper'), bin = $('tbBin');
+      if (bin) { bin.classList.add('is-throw'); }
+      if (paper) { paper.style.transform = 'translate(24px,62px) rotate(26deg) scale(.3)'; paper.style.opacity = '0'; }
+      var keptNow = tbArr(w.kept).slice(0);
+      keptNow.push({ line:tbStr(w.line), blocked:tbStr(w.blocked) });
+      if (keptNow.length > 10) { keptNow = keptNow.slice(0, 10); }
+      w.kept = keptNow; w.line = ''; w.blocked = '';
+      tbSaveNow();
+      window.setTimeout(function(){ paintToolbox(); toast('통에 넣었어요 · 접어 둔 일 ' + keptNow.length + '개'); }, 560);
+      return;
+    case 'park':
+      w.park = parseInt(b.getAttribute('data-i'), 10); tbSaveNow(); paintToolbox(); return;
+    case 'keep-del':
+      var ki = parseInt(b.getAttribute('data-i'), 10), kl = tbArr(w.kept).slice(0);
+      kl.splice(ki, 1); w.kept = kl;
+      if (tbNum(w.park, -1) === ki) { w.park = -1; }
+      tbSaveNow(); paintToolbox(); return;
+
+    /* 5주 */
+    case 'spin':
+      var slotA = $('tbHave'), slotB = $('tbWant');
+      var tick = 0, timer = window.setInterval(function(){
+        tick++;
+        var h1 = TB_HAVES[Math.floor(Math.random() * TB_HAVES.length)];
+        var w1 = TB_WANTS[Math.floor(Math.random() * TB_WANTS.length)];
+        if (slotA) { slotA.textContent = h1; }
+        if (slotB) { slotB.textContent = w1; }
+        if (tick >= 8) {
+          window.clearInterval(timer);
+          var have = TB_HAVES[Math.floor(Math.random() * TB_HAVES.length)];
+          var want = TB_WANTS[Math.floor(Math.random() * TB_WANTS.length)];
+          w.have = have; w.want = want;
+          w.sentence = want + ' — ' + have + josaRo(have) + ' 1시간 해 보기';
+          tbSaveNow(); paintToolbox();
+        }
+      }, 85);
+      return;
+    case 'own-have':
+      var oh = $('tbf-mine');
+      if (oh && oh.value.trim()) { w.have = oh.value.trim(); tbSaveNow(); paintToolbox(); }
+      return;
+    case 'own-want':
+      var ow = $('tbf-wish');
+      if (ow && ow.value.trim()) { w.want = ow.value.trim(); tbSaveNow(); paintToolbox(); }
+      return;
+    case 'idea-save':
+      var sen = tbStr(w.sentence).trim();
+      if (!sen) { toast('1시간짜리 시도를 한 줄로 적어 주세요'); return; }
+      var ids = tbArr(w.ideas).slice(0);
+      if (ids.length >= 3) { ids.shift(); }
+      ids.push(sen); w.ideas = ids; tbSaveNow(); paintToolbox(); toast('시도 ' + ids.length + '개를 남겼어요'); return;
+    case 'idea-del':
+      var ii = parseInt(b.getAttribute('data-i'), 10), idl = tbArr(w.ideas).slice(0);
+      idl.splice(ii, 1); w.ideas = idl; tbSaveNow(); paintToolbox(); return;
+
+    /* 6주 */
+    case 'item-add':
+      var iv = $('tbf-item'), its = tbArr(w.items).slice(0);
+      if (!iv || !iv.value.trim()) { if (iv) { iv.focus(); } return; }
+      if (its.length >= 50) { toast('쉰 개까지 올릴 수 있어요'); return; }
+      its.push({ v:iv.value.trim(), b:'mid' }); w.items = its; tbSaveNow(); paintToolbox();
+      window.setTimeout(function(){ var x = $('tbf-item'); if (x) { x.focus(); } }, 30);
+      return;
+    case 'given':
+      var gv = b.getAttribute('data-val'), gs = tbArr(w.items).slice(0);
+      var dup = false, gi;
+      for (gi = 0; gi < gs.length; gi++) { if (gs[gi].v === gv) { dup = true; } }
+      if (dup) { toast('이미 올라 있어요'); return; }
+      if (gs.length >= 50) { toast('쉰 개까지 올릴 수 있어요'); return; }
+      gs.push({ v:gv, b:'mid' }); w.items = gs; tbSaveNow(); paintToolbox(); return;
+    case 'item-cycle':
+      var ci = parseInt(b.getAttribute('data-i'), 10), cs = tbArr(w.items).slice(0);
+      if (!cs[ci]) { return; }
+      var curB = tbStr(cs[ci].b) || 'mid';
+      if (curB === 'mid') {
+        var cnt = 0, cj;
+        for (cj = 0; cj < cs.length; cj++) { if (cs[cj].b === 'center') { cnt++; } }
+        if (cnt >= 3) { toast('중심은 세 칸까지예요'); return; }
+        cs[ci].b = 'center';
+      } else if (curB === 'center') { cs[ci].b = 'let'; }
+      else { cs[ci].b = 'mid'; }
+      w.items = cs; tbSaveNow(); paintToolbox(); return;
+
+    /* 8주 */
+    case 'role':
+      w.sel = b.getAttribute('data-i') === tbStr(w.sel).replace('r', '') ? '' : 'r' + b.getAttribute('data-i');
+      tbSaveNow(); paintToolbox(); return;
+    case 'res':
+      var sel = tbStr(w.sel);
+      if (!sel) { toast('먼저 역할을 눌러 주세요'); return; }
+      var ri = parseInt(sel.replace('r', ''), 10);
+      var pair = [ri, parseInt(b.getAttribute('data-j'), 10)];
+      var lks = tbArr(w.links).slice(0), found = -1, li2;
+      for (li2 = 0; li2 < lks.length; li2++) {
+        if (lks[li2][0] === pair[0] && lks[li2][1] === pair[1]) { found = li2; }
+      }
+      if (found >= 0) { lks.splice(found, 1); } else { lks.push(pair); }
+      w.links = lks; w.sel = '';
+      tbSaveNow(); paintToolbox(); return;
+    case 'link-clear': w.links = []; w.sel = ''; tbSaveNow(); paintToolbox(); return;
+    case 'role-add':
+      var rs = tbArr(w.roles);
+      if (!rs.length) { rs = TB_ROLE_DEF.slice(0); }
+      if (rs.length >= 6) { toast('여섯 개까지 둘 수 있어요'); return; }
+      var rn = $('tbf-roleNew'), rv = rn && rn.value.trim() ? rn.value.trim() : '새 역할';
+      w.roles = rs.concat([rv]); tbSaveNow(); paintToolbox(); return;
+
+    case 'type':
+      w.type = b.getAttribute('data-val'); tbSaveNow(); paintToolbox(); return;
+
+    /* 11주 */
+    case 'tag':
+      var group = b.getAttribute('data-group') === 'heart' ? 'heart' : 'body';
+      var val2 = b.getAttribute('data-val'), arr = tbArr(w[group]).slice(0);
+      var at = arr.indexOf(val2);
+      if (at >= 0) { arr.splice(at, 1); } else { arr.push(val2); }
+      w[group] = arr; tbSaveNow(); paintToolbox(); return;
+    case 'stamp':
+      w.verdict = b.getAttribute('data-val'); tbSaveNow(); paintToolbox();
+      var wrap = $('tbStampWrap');
+      if (wrap) { wrap.innerHTML = '<span class="tb-stamped' + (w.verdict === '수정' ? ' mod' : (w.verdict === '그만' ? ' stop' : '')) + '">' + esc(w.verdict) + '</span>'; }
+      return;
+
+    /* 12주 */
+    case 'finalize':
+      if (!tbStr(w.have).trim() || !tbStr(w.sentence).trim()) { toast('덜 헤맸던 일과 한 문장을 채워 주세요'); return; }
+      tbRoot().final = {
+        have:tbStr(w.have), ask:tbStr(w.ask), who:tbStr(w.who),
+        sentence:tbStr(w.sentence), next:tbStr(w.next), at:stampNow()
+      };
+      tbMarkSaved(12, e);
+      toast('카드를 확정했어요 · 내 방 서랍에 놓였어요');
+      return;
+  }
+}
+var tbInT = null;
+function tbInput(e){
+  var el = e.target.closest('[data-tb-field]');
+  if (!el) { return; }
+  var field = el.getAttribute('data-tb-field');
+  var isRange = el.getAttribute('data-tb-range');
+  var n = tbRoot().wk;
+  var w = tbW(n);
+  w[field] = el.value;
+  if (isRange) {
+    var outs = document.querySelectorAll('[data-tb-out="' + field + '"]'), i;
+    for (i = 0; i < outs.length; i++) { outs[i].textContent = el.value; }
+    var bars = document.querySelectorAll('[data-tb-bar="' + field + '"]');
+    for (i = 0; i < bars.length; i++) { bars[i].style.width = Math.max(3, Math.min(100, (parseFloat(el.value) || 0) * 10)) + '%'; }
+  } else if (n === 9 || n === 10 || n === 12) {
+    tbMirror(field, el.value);
+  }
+  tbSaveSoon();
+}
+function tbBind(){
+  var scr = $('screen-toolbox');
+  if (scr) {
+    scr.addEventListener('click', tbClick);
+    scr.addEventListener('input', tbInput);
+    scr.addEventListener('change', tbInput);
+  }
+  var go = $('tbRoomGo');
+  if (go) {
+    go.addEventListener('click', function(){
+      var d = $('tbRoomDrawer');
+      if (d) { d.open = false; }
+      switchTab('toolbox');
+      $('screens').scrollTop = 0;
+    });
+  }
+  window.addEventListener('resize', function(){ if (tbRoot().wk === 8) { tbDrawLinks(); } });
+  tbBindDone = true;
+}
+var tbBindDone = false;
+tbBind();
+
+  /* ══ 12주 도구함 모듈 끝 ══ */
 
   function resetDaily(){
     state.day = todayKey();
