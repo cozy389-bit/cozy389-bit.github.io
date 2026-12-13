@@ -790,8 +790,11 @@ function openSheet(kind,id){
   const c = $("#sheetClose"); if(c) c.focus({preventScroll:true});
 }
 function closeSheet(){
-  $("#sheet").classList.remove("on"); $("#sheet").setAttribute("aria-hidden","true");
+  const sh = $("#sheet");
+  if(!sh.classList.contains("on")) return;
+  sh.classList.remove("on"); sh.setAttribute("aria-hidden","true");
   $("#sheetBg").classList.remove("on");
+  setTimeout(()=>{ if(!sh.classList.contains("on")) $("#sheetContent").innerHTML=""; }, 300);
 }
 document.addEventListener("click",(e)=>{
   const opener = e.target.closest("[data-open]");
@@ -891,7 +894,7 @@ function renderCheckForm(){
     const items = tool.items.map(txt=>{
       n++;
       const id = "k"+n;
-      return `<div class="qitem"><p><span class="n">${n}</span>${esc(txt)}</p>${segHtml("check", id, ST.check[id],"")}</div>`;
+      return `<div class="qitem"><p><span class="n">${n}</span> ${esc(txt)}</p>${segHtml("check", id, ST.check[id],"")}</div>`;
     }).join("");
     return `<div class="qcard tool-block">
       <div class="th"><b>${esc(tool.name)}</b><span>${esc(tool.tag)} · 역량 ${esc(tool.comps)}</span></div>
@@ -1010,7 +1013,7 @@ function renderEffect(){
       else d = `<span class="delta same">– 0</span>`;
     }
     return `<div class="eff-row">
-      <div class="top"><p><span class="num">${r.i} · ${esc(r.f.kind)}</span>${esc(r.f.text)}</p>${d}</div>
+      <div class="top"><p><span class="num">${r.i} · ${esc(r.f.kind)}</span> ${esc(r.f.text)}</p>${d}</div>
       <div style="display:flex;gap:14px;font-size:12.5px;color:var(--ink2)">
         <span>사전 <b style="font-size:15px;color:var(--ochre)">${r.pre||"-"}</b></span>
         <span>사후 <b style="font-size:15px;color:var(--green)">${r.post||"-"}</b></span>
@@ -1027,7 +1030,7 @@ function renderEffect(){
 
 /* ═══════════════ QR ═══════════════ */
 function qrSvg(sizePx){
-  const n = QR_MATRIX.length, q = 2, cells = n + q*2;
+  const n = QR_MATRIX.length, q = 4, cells = n + q*2;
   const px = sizePx || 208, unit = px/cells;
   let path = "";
   for(let y=0;y<n;y++) for(let x=0;x<n;x++){
@@ -1039,8 +1042,9 @@ function qrSvg(sizePx){
 }
 function drawQrOnCanvas(ctx, x, y, size, dark, light){
   const n = QR_MATRIX.length;
+  const margin = Math.round(size*0.07);
+  ctx.fillStyle = light || "#ffffff"; ctx.fillRect(x-margin, y-margin, size+margin*2, size+margin*2);
   const unit = size/n;
-  ctx.fillStyle = light || "#fff"; ctx.fillRect(x,y,size,size);
   ctx.fillStyle = dark || "#1c1a17";
   for(let ry=0;ry<n;ry++) for(let cx=0;cx<n;cx++){
     if(QR_MATRIX[ry][cx]==="1") ctx.fillRect(x+cx*unit, y+ry*unit, Math.ceil(unit), Math.ceil(unit));
