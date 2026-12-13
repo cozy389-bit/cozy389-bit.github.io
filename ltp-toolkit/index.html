@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LTP 공통 표준 툴킷 | 부모교육강사 도구함</title>
+<meta name="description" content="부모교육강사 공통 표준 툴킷. LTP 한눈 지도, 우리 집 일곱 시스템 진단, 여섯 도구 자가점검, 부모용 사전·사후 효과 측정.">
+<meta name="theme-color" content="#3E5C4B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E5C4B'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' fill='%23FBF7EE' text-anchor='middle'%3ELTP%3C/text%3E%3C/svg%3E">
+<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message))});window.addEventListener('unhandledrejection',function(e){window.__errs.push('promise:'+e.reason)});</script>
+<style>
+:root{
+  --paper:#FBF7EE; --paper2:#F5EEE0; --paper3:#EFE6D4;
+  --ink:#2C2822; --ink2:#5B544A; --ink3:#857B6C;
+  --line:#E3D8C4; --line2:#D3C4A9;
+  --green:#3E5C4B; --green2:#6E8B78; --green3:#EAF0E8;
+  --ochre:#A9762F; --ochre2:#F6EAD6;
+  --rose:#9E4A38;
+  --shadow:0 1px 2px rgba(60,45,25,.06), 0 8px 24px rgba(60,45,25,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:-.011em;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.055'/></svg>");
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--ochre);outline-offset:2px;border-radius:8px}
+
+/* ── header ── */
+.hero{position:relative;z-index:2;background:linear-gradient(180deg,#F7F1E4 0%,#FBF7EE 100%);border-bottom:1px solid var(--line)}
+.hero-inner{padding:22px 0 0}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center;min-width:0}
+.brand-mark{
+  flex:none;width:52px;height:52px;border-radius:13px;background:var(--green);color:#FDFBF5;
+  display:grid;place-items:center;font-size:15px;font-weight:800;letter-spacing:.02em;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);
+}
+.brand h1{font-size:20px;letter-spacing:-.03em}
+.brand .sub{margin-top:3px;font-size:13px;color:var(--ink3);line-height:1.5}
+.qr-btn{
+  flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;
+  border:1px solid var(--line2);border-radius:999px;background:#fff;font-size:13.5px;font-weight:600;color:var(--green);
+  box-shadow:var(--shadow)
+}
+.qr-btn:hover{background:var(--green3)}
+.tabs{display:flex;gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:none;display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:0 16px;
+  font-size:14px;font-weight:600;color:var(--ink2);border-radius:12px 12px 0 0;border:1px solid transparent;border-bottom:0;
+  white-space:nowrap;position:relative;top:1px
+}
+.tab .em{font-size:16px;line-height:1}
+.tab[aria-selected="true"]{background:var(--paper);border-color:var(--line);color:var(--green);font-weight:700}
+.tab:hover{color:var(--green)}
+
+/* ── layout ── */
+main{padding:0 0 90px;position:relative;z-index:1}
+.panel{display:none;padding-top:26px;animation:fade .25s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec{margin-bottom:34px}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head h2{font-size:18px}
+.sec-head .badge{font-size:12px;font-weight:700;color:var(--green);background:var(--green3);border-radius:999px;padding:2px 10px}
+.sec-desc{font-size:14.5px;color:var(--ink2);margin-bottom:14px}
+.note{
+  font-size:13.5px;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px;line-height:1.65
+}
+.note b{color:var(--ink)}
+.hint{font-size:12.5px;color:var(--ink3)}
+
+/* ── map ── */
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{
+  text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+  box-shadow:var(--shadow);transition:transform .15s,border-color .15s;display:block;width:100%
+}
+.chip:hover{transform:translateY(-2px);border-color:var(--green2)}
+.chip b{display:block;font-size:15.5px;margin-bottom:2px}
+.chip span{display:block;font-size:13px;color:var(--ink3);line-height:1.5}
+.chip.p{border-left:4px solid var(--ochre)}
+.chip.t{border-left:4px solid var(--green)}
+.chip.s{border-left:4px solid var(--green2)}
+.chip.c{border-left:4px solid var(--rose);padding:11px 12px}
+.chip.c b{font-size:14.5px}
+.chip.c span{font-size:12px}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.cards{display:grid;gap:12px}
+.sys-list{display:grid;gap:10px}
+.row-card{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow);
+  transition:border-color .15s,transform .15s
+}
+.row-card:hover{border-color:var(--green2);transform:translateY(-1px)}
+.row-card .no{
+  flex:none;width:28px;height:28px;border-radius:9px;background:var(--green3);color:var(--green);
+  display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px
+}
+.row-card .body{min-width:0}
+.row-card b{font-size:15px;display:block}
+.row-card .meta{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.row-card .pg{flex:none;font-size:11.5px;color:var(--ink3);white-space:nowrap;margin-top:3px}
+.cluster{border:1px solid var(--line);background:var(--paper2);border-radius:14px;padding:13px}
+.cluster h4{font-size:13px;color:var(--ink2);margin-bottom:2px}
+.cluster .q{font-size:12px;color:var(--ink3);margin-bottom:9px}
+.cluster .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.flow-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink3);margin:2px 0 14px}
+.flow-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+
+/* ── forms ── */
+.qcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.qcard h3{font-size:15.5px;display:flex;align-items:center;gap:8px}
+.qcard .parts{font-size:12.5px;color:var(--ink3);margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2);margin:10px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend em{font-style:normal;font-weight:800;color:var(--green);background:var(--green3);border-radius:6px;width:20px;height:20px;display:grid;place-items:center;font-size:11.5px}
+.qitem{padding:13px 0;border-top:1px dashed var(--line)}
+.qitem:first-of-type{border-top:0}
+.qitem p{font-size:14.5px;margin-bottom:9px;line-height:1.6}
+.qitem .n{color:var(--ink3);font-size:12.5px;font-weight:700;margin-right:5px}
+.seg{display:flex;gap:5px}
+.seg button{
+  flex:1;min-height:44px;border:1px solid var(--line2);border-radius:10px;background:#FDFBF6;
+  font-size:14px;font-weight:600;color:var(--ink2);transition:.12s
+}
+.seg button:hover{border-color:var(--green2);background:var(--green3)}
+.seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 2px 6px rgba(62,92,75,.25)}
+.seg.pre button[aria-pressed="true"]{background:var(--ochre);border-color:var(--ochre)}
+.seg.post button[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.pair{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+.pair .lab{font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:5px;display:block}
+.tool-block{margin-bottom:14px}
+.tool-block>.th{display:flex;align-items:baseline;gap:8px;padding:2px 0 8px}
+.tool-block>.th b{font-size:15px}
+.tool-block>.th span{font-size:12px;color:var(--ink3)}
+.prog{height:6px;border-radius:99px;background:var(--paper3);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--green2);width:0;transition:width .25s}
+textarea,input[type=text]{
+  width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#FDFBF6;
+  border:1px solid var(--line2);border-radius:10px;padding:10px 12px;line-height:1.6;resize:vertical
+}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--green2);outline-offset:1px}
+label.fl{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:10px 0 5px}
+
+/* ── results ── */
+.result{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:6px}
+.result h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.bar-row{display:grid;grid-template-columns:98px 1fr 34px;gap:9px;align-items:center;margin-bottom:9px}
+.bar-row .bl{font-size:12.5px;color:var(--ink2);line-height:1.35}
+.bar{height:11px;border-radius:99px;background:#E7DDC9;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green2),var(--green));width:0;transition:width .35s}
+.bar i.low{background:linear-gradient(90deg,#C68b52,var(--ochre))}
+.bar-row .bv{font-size:12.5px;font-weight:800;color:var(--green);text-align:right}
+.sum{margin-top:14px;font-size:14px;line-height:1.75;color:var(--ink)}
+.sum b{color:var(--green)}
+.kv{display:grid;gap:8px;margin-top:12px}
+.kv div{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px;line-height:1.6}
+.kv strong{color:var(--green);font-size:12.5px;display:block;margin-bottom:2px}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 18px;
+  border-radius:12px;font-size:14px;font-weight:700;background:var(--green);color:#fff;
+  box-shadow:0 2px 8px rgba(62,92,75,.22)
+}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{background:var(--green3)}
+.btn.small{min-height:38px;padding:0 13px;font-size:13px;border-radius:10px}
+.delta{font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:99px;display:inline-block}
+.delta.up{color:#2F6A48;background:#E4F0E6}
+.delta.same{color:var(--ink3);background:#EFE9DC}
+.delta.down{color:var(--rose);background:#F7E5DF}
+.eff-row{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px}
+.eff-row .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:8px}
+.eff-row .top p{font-size:14px;line-height:1.55}
+.eff-row .top .num{font-size:11.5px;font-weight:800;color:var(--green);background:var(--green3);border-radius:6px;padding:1px 7px;margin-right:6px}
+
+/* ── detail drawer ── */
+.sheet-bg{position:fixed;inset:0;background:rgba(38,30,20,.42);opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;
+  background:var(--paper);border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  transform:translateY(103%);transition:transform .26s cubic-bezier(.2,.7,.3,1);
+  padding:8px 20px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(50,38,20,.18)
+}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:4px;border-radius:99px;background:var(--line2);margin:6px auto 14px}
+.sheet .st{font-size:12px;font-weight:700;color:var(--ochre);letter-spacing:.02em;margin-bottom:5px}
+.sheet h3{font-size:21px;margin-bottom:4px}
+.sheet .sbody{font-size:14.5px;color:var(--ink2);line-height:1.78;margin-top:12px}
+.sheet .sbody p+p{margin-top:9px}
+.quote{
+  margin-top:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--ochre);
+  border-radius:12px;padding:14px 15px
+}
+.quote .lb{font-size:11.5px;font-weight:800;color:var(--ochre);letter-spacing:.04em;margin-bottom:6px}
+.quote p{font-size:15.5px;color:var(--ink);line-height:1.7;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.links button{
+  font-size:12.5px;font-weight:600;color:var(--green);background:#fff;border:1px solid var(--line2);
+  border-radius:999px;padding:7px 12px;min-height:36px
+}
+.links button:hover{background:var(--green3)}
+.sheet .close{position:absolute;top:10px;right:14px;width:38px;height:38px;border-radius:99px;font-size:19px;color:var(--ink3);background:var(--paper2)}
+.sheet-headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+
+/* ── qr modal ── */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(38,30,20,.5)}
+.modal.on{display:grid}
+.modal .box{background:var(--paper);border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(30,22,10,.3)}
+.modal h3{font-size:17px;margin-bottom:4px}
+.modal p{font-size:13px;color:var(--ink2);line-height:1.6}
+.qrzone{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px auto 10px;width:max-content}
+.qrzone svg{display:block;width:208px;height:208px}
+.urlline{font-size:12px;color:var(--ink3);word-break:break-all;margin-bottom:12px}
+
+/* ── toast ── */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:80;
+  background:rgba(40,50,42,.95);color:#F7F4EC;font-size:13.5px;font-weight:600;
+  padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;line-height:1.5
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer.pg{border-top:1px solid var(--line);margin-top:20px;padding:22px 0 10px;font-size:12.5px;color:var(--ink3);line-height:1.8}
+footer.pg b{color:var(--ink2)}
+
+/* ── desktop ── */
+@media(min-width:760px){
+  .wrap{padding:0 28px}
+  .brand h1{font-size:23px}
+  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cluster .chips{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .clusters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sheet{
+    left:auto;right:0;top:0;bottom:0;width:460px;max-height:100vh;height:100%;
+    border-radius:20px 0 0 20px;transform:translateX(104%);
+    padding:34px 28px 28px
+  }
+  .sheet .grab{display:none}
+  .sheet .close{top:16px;right:18px}
+  .pair{grid-template-columns:1fr 1fr}
+  .two-col{display:grid;grid-template-columns:1.06fr .94fr;gap:26px;align-items:start}
+  .sticky{position:sticky;top:18px}
+}
+@media(min-width:1060px){
+  .clusters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  .hero,.tabs,.acts,.sheet,.modal,body::before{display:none!important}
+  .panel{display:block!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-mark">LTP</div>
+        <div>
+          <h1>부모교육강사 공통 표준 툴킷</h1>
+          <p class="sub">LTP 현행판(218쪽) 기준 · 부모와 강사가 함께 쓰는 도구함</p>
+        </div>
+      </div>
+      <button class="qr-btn" id="qrOpen" type="button">▣ 현장용 QR</button>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="툴킷 탭">
+      <button class="tab" role="tab" id="tabbtn-map" aria-controls="panel-map" aria-selected="true" data-panel="map"><span class="em">🗺️</span>LTP 한눈 지도</button>
+      <button class="tab" role="tab" id="tabbtn-diag" aria-controls="panel-diag" aria-selected="false" data-panel="diag"><span class="em">🏠</span>일곱 시스템 진단</button>
+      <button class="tab" role="tab" id="tabbtn-check" aria-controls="panel-check" aria-selected="false" data-panel="check"><span class="em">🧩</span>여섯 도구 자가점검</button>
+      <button class="tab" role="tab" id="tabbtn-effect" aria-controls="panel-effect" aria-selected="false" data-panel="effect"><span class="em">📊</span>사전·사후 효과</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══ 1. MAP ═══ -->
+  <section class="panel on" id="panel-map" role="tabpanel" aria-labelledby="tabbtn-map">
+    <div class="sec">
+      <div class="sec-head"><h2>LTP 한눈 지도</h2><span class="badge">세 층이 맞물리는 구조</span></div>
+      <p class="sec-desc">여섯 도구는 아이에게 무엇을 경험하게 할지 정하고, 성장 원리는 그 경험을 어떻게 성장으로 만들지 정하며, 집의 설계는 그 경험이 집에서 언제 어디서 반복되는지 정합니다. 항목을 누르면 현행판 기준 설명과 부모에게 건넬 한 문장이 열립니다.</p>
+      <div class="flow-legend">
+        <span><i style="background:var(--ochre)"></i>성장 원리 4</span>
+        <span><i style="background:var(--green)"></i>도구 6</span>
+        <span><i style="background:var(--green2)"></i>시스템 7</span>
+        <span><i style="background:var(--rose)"></i>역량 12</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>1. 성장 원리 — 그 경험을 어떻게 성장으로 만들까</h2><span class="badge">5장 · 43~49쪽</span></div>
+      <div class="chips" id="principles"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>2. 여섯 도구 — 무엇을 경험하게 할까</h2><span class="badge">4부 · 78~158쪽</span></div>
+      <div class="cards" id="tools"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>3. 일곱 시스템 — 집의 구조는 어디가 약한가</h2><span class="badge">16장 · 162~178쪽</span></div>
+      <div class="sys-list" id="systems"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>4. 열두 역량 — 어디서 자라는가</h2><span class="badge">2장 · 13~20쪽</span></div>
+      <p class="sec-desc">역량은 아이를 재는 자가 아니라, 다음에 어떤 경험을 더 채우면 좋을지 알려 주는 지도입니다. 부족한 칸을 보며 죄책감을 느낄 필요는 없습니다.</p>
+      <div class="clusters" id="clusters"></div>
+    </div>
+
+    <div class="note">
+      <b>읽는 순서.</b> 도구를 골랐으면 그 도구를 어떤 조건에서 쓰게 할지(성장 원리)가 정해져야 하고, 조건은 집의 리듬과 공간(일곱 시스템)에서 나옵니다. 역량 이름은 도입에서 한 번만 쓰고, 나머지 시간은 장면과 도구의 언어로 말합니다. 쪽수는 LTP 현행판(218쪽) 기준입니다.
+    </div>
+  </section>
+
+  <!-- ═══ 2. DIAGNOSIS ═══ -->
+  <section class="panel" id="panel-diag" role="tabpanel" aria-labelledby="tabbtn-diag">
+    <div class="sec">
+      <div class="sec-head"><h2>우리 집 일곱 시스템 진단</h2><span class="badge">부록 3의 1) · 207~208쪽</span></div>
+      <p class="sec-desc">우리 집 일곱 시스템 가운데 어디가 약한지 봅니다. 아이를 평가하는 표가 아니라 집의 구조를 보는 표입니다. 한 달에 한 번, 정해진 날에 펴서 채웁니다.</p>
+      <div class="legend">
+        <span><em>1</em>거의 되지 않는다</span><span><em>2</em>가끔 된다</span><span><em>3</em>보통이다</span><span><em>4</em>대체로 잘 된다</span><span><em>5</em>아주 잘 되고 있다</span>
+      </div>
+      <div class="prog"><i id="diagProg"></i></div>
+      <p class="hint" id="diagCount">7항목 중 0항목 응답</p>
+    </div>
+
+    <div class="two-col">
+      <div id="diagForm"></div>
+      <div class="sticky">
+        <div class="result" id="diagResult">
+          <h3>진단 결과</h3>
+          <p class="hint">일곱 항목에 답하면 시스템별 막대와 함께 강점·우선 보완 시스템이 나옵니다.</p>
+        </div>
+        <div class="acts">
+          <button class="btn" id="diagPng" type="button">🖼 결과 카드 PNG 저장</button>
+          <button class="btn ghost small" id="diagReset" type="button">응답 지우기</button>
+        </div>
+        <div class="note" style="margin-top:14px">
+          <b>강사의 경계.</b> 이 표는 강사의 질문을 만들고 부모가 스스로 답하게 하는 데 씁니다. 점수를 매겨 아이를 진단하면 상담이 되고, 상담은 강사의 자리가 아닙니다. 회기에서는 “지금 가장 약한 칸 하나만 골라 보시겠습니까”라고 묻습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. SELF CHECK ═══ -->
+  <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tabbtn-check">
+    <div class="sec">
+      <div class="sec-head"><h2>여섯 도구 자가점검</h2><span class="badge">부록 1 · 199~202쪽</span></div>
+      <p class="sec-desc">여섯 도구가 우리 아이의 하루에서 얼마나 작동하는지 봅니다. 문항은 아이의 평소 모습을 1~5점으로 표시합니다. 점수가 낮은 영역은 약점이 아니라, 우리 집 환경이 다음에 신경 써야 할 자리라는 신호입니다.</p>
+      <div class="legend">
+        <span><em>1</em>거의 그렇지 않다</span><span><em>2</em>가끔 그렇다</span><span><em>3</em>보통이다</span><span><em>4</em>자주 그렇다</span><span><em>5</em>매우 그렇다</span>
+      </div>
+      <div class="prog"><i id="checkProg"></i></div>
+      <p class="hint" id="checkCount">18문항 중 0문항 응답</p>
+    </div>
+
+    <div class="two-col">
+      <div id="checkForm"></div>
+      <div class="sticky">
+        <div class="result" id="checkResult">
+          <h3>자가점검 결과</h3>
+          <p class="hint">18문항에 답하면 도구별 점수와 함께 우선 연습 도구가 나옵니다.</p>
+        </div>
+        <div class="acts">
+          <button class="btn" id="checkPng" type="button">🖼 결과 카드 PNG 저장</button>
+          <button class="btn ghost small" id="checkReset" type="button">응답 지우기</button>
+        </div>
+        <div class="note" style="margin-top:14px">
+          <b>쓰는 자리.</b> 이 점검표는 아이 상태를 읽는 자료입니다. 부모교육의 사전·사후 지표로는 쓰지 않습니다. 4주나 8주 만에 아이의 행동 점수가 달라지기를 기다리는 대신, 부모가 무엇을 다르게 보게 되었는지를 봅니다(📊 탭).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 4. EFFECT ═══ -->
+  <section class="panel" id="panel-effect" role="tabpanel" aria-labelledby="tabbtn-effect">
+    <div class="sec">
+      <div class="sec-head"><h2>부모용 사전·사후 효과</h2><span class="badge">2차 보완본 부록 C</span></div>
+      <p class="sec-desc">부모교육의 효과는 아이의 행동 점수가 아니라 부모의 인식·행동·태도에서 먼저 나타납니다. 사전과 사후에 같은 여섯 문항으로 답하고, 두 답을 나란히 봅니다. 평균은 내지 않고, 문항별로 무엇이 올랐는지를 봅니다.</p>
+      <div class="legend">
+        <span><em>1</em>거의 하지 않는다</span><span><em>3</em>보통이다</span><span><em>5</em>거의 늘 한다</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div id="effectForm"></div>
+      <div class="sticky">
+        <div class="result" id="effectResult">
+          <h3>변화 요약</h3>
+          <p class="hint">사전과 사후 점수를 모두 넣으면 문항별 변화와 기관 보고용 문장이 나옵니다.</p>
+        </div>
+        <div class="acts">
+          <button class="btn" id="effCopy" type="button">📋 요약 문장 복사</button>
+          <button class="btn ghost" id="effPng" type="button">🖼 PNG 저장</button>
+          <button class="btn ghost small" id="effReset" type="button">응답 지우기</button>
+        </div>
+        <div class="note" style="margin-top:14px">
+          <b>읽는 방법.</b> 문항별로 몇 명이 올랐는지 셉니다. 가장 많이 오른 문항 셋을 고릅니다. 참여자가 쓴 이유 가운데 문장 셋을 동의를 받아 인용합니다. 평균은 사람을 지우고, 기관 담당자에게도 평균보다 이 세 가지가 설득력이 있습니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pg">
+    <b>LTP 공통 표준 툴킷</b> · 부모교육강사 공통 표준 툴킷 시제품 (1단계)<br>
+    진단 문항은 LTP 현행판(218쪽) 부록 1(199~202쪽)과 부록 3의 1)(207~208쪽)을, 부모용 효과 문항은 『부모교육강사, 내 과정을 만든다』 2차 보완본 부록 C를 따랐습니다. 개념 설명의 쪽수는 LTP 현행판 기준입니다.<br>
+    입력한 내용은 이 기기의 브라우저에만 저장되며(localStorage, ltpToolkit.v1) 서버로 보내지 않습니다. 아이 이름·학교·동네는 적지 않습니다.
+  </footer>
+</main>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="grab"></div>
+  <button class="close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+  <div id="sheetContent"></div>
+</aside>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="box">
+    <h3 id="qrTitle">현장용 QR</h3>
+    <p>학부모가 자기 휴대폰으로 열 수 있게 보여 주세요.</p>
+    <div class="qrzone" id="qrZone"></div>
+    <div class="urlline" id="qrUrl"></div>
+    <div class="acts" style="justify-content:center">
+      <button class="btn small" id="qrCopy" type="button">주소 복사</button>
+      <button class="btn ghost small" id="qrClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════ 데이터 ═══════════════ */
+const URL_APP = "https://cozy389-bit.github.io/ltp-toolkit/";
+
+const QR_MATRIX = [
+"11111110000011001001101111111",
+"10000010000101111000101000001",
+"10111010101010101010001011101",
+"10111010111011100101001011101",
+"10111010101111001111101011101",
+"10000010100110110010101000001",
+"11111110101010101010101111111",
+"00000000100010011011100000000",
+"10111110010011111100001111100",
+"10101001101101001001101010001",
+"01011011011101011000010110000",
+"10000100100010111001101001010",
+"00000011100101100101010101100",
+"10000000010001000011001110001",
+"00011010010100010110011001100",
+"01010101001110110010110000010",
+"11101110001011111110110101100",
+"11110100000100101111101110101",
+"10011011000100110100111100100",
+"10110000100000011010000100010",
+"10000110101111011101111110111",
+"00000000101101001110100011111",
+"11111110001011110011101011100",
+"10000010101000111001100010011",
+"10111010101000000100111110111",
+"10111010110100001110110001111",
+"10111010110000011100011111110",
+"10000010000011101000101101010",
+"11111110101100000111000010100"
+];
+
+const DATA = {
+  principles: [
+    {id:"p1", name:"도전", sub:"한 발짝 어려운 과제", page:"43쪽",
+     body:["현재 능력보다 조금 높은 과제와 만나는 조건입니다. 너무 쉬우면 지루해지고, 너무 어려우면 좌절합니다.","도전이 성장으로 이어지려면 실패가 안전해야 합니다. 실패했을 때 비난받거나 수치심을 느끼는 집에서는 아이가 도전 자체를 피합니다. 도전을 권하기 전에 실패해도 괜찮은 분위기를 먼저 만듭니다."],
+     parent:"오늘 아이가 넘어질 수 있는 정도의 일 하나를 맡겨 보세요. 실패해도 괜찮다는 분위기를 먼저 만들어 두고요.",
+     q:"약간 어려운 것에 부딪히고 있나요?"},
+    {id:"p2", name:"복잡성", sub:"정답이 하나가 아닌 경험", page:"44쪽",
+     body:["정답이 하나가 아닌 실제 상황을 다루는 조건입니다. 매뉴얼만 따라 본 사람은 매뉴얼 밖의 상황에서 무너지고, 예측할 수 없는 변수와 씨름해 본 사람은 실제 문제를 다룹니다.","부모가 할 일은 복잡성을 모두 없애는 것이 아니라, 아이가 감당할 수 있는 만큼의 복잡성을 허용하는 것입니다."],
+     parent:"정답을 정해 주기 전에, 아이가 다른 답을 만들어 볼 수 있게 한 번만 기다려 주세요.",
+     q:"정답이 하나가 아닌 경험을 하고 있나요?"},
+    {id:"p3", name:"연결", sub:"함께 겪고 의미를 나눌 사람", page:"45쪽",
+     body:["믿을 수 있는 사람과 경험의 의미를 나누는 조건입니다. 도전과 복잡성이 아무리 풍부해도 함께 겪어 주고 의미를 나눠 줄 사람이 없으면 성장으로 이어지지 않습니다.","LTP는 매트 빈의 관찰을 빌려, 기술이 발전할수록 사람 사이의 연결이 끊어지는 위험을 경고합니다. 연결은 도전과 복잡성을 성장으로 바꾸어 주는 토양입니다."],
+     parent:"오늘 아이가 겪은 일을, 그 일을 함께 본 사람과 한 번 더 이야기하게 해 주세요.",
+     q:"함께 겪고 의미를 나눌 사람이 있나요?"},
+    {id:"p4", name:"놀이성", sub:"3C를 성장으로 바꾸는 마지막 열쇠", page:"45~46쪽",
+     body:["세상을 시험해 보고, 실패해 보고, 다시 바꾸어 보며 자기 방식으로 배우는 힘입니다. 같은 어려움도 어떤 아이에게는 두려움이 되고, 어떤 아이에게는 ‘한 번 더 해보고 싶다’는 마음이 됩니다.","놀이성은 3C를 부드럽게 감싸는 마지막 조건입니다. 도전이 아이를 앞으로 밀어주고, 복잡성이 현실을 다루게 하며, 연결이 아이를 붙들어 준다면, 놀이성은 그 모든 경험을 두려움이 아니라 탐색으로 바꾸어 줍니다."],
+     parent:"‘한 번 더 해보고 싶다’는 마음이 남았는지 보세요. 그 마음이 남아 있으면 그 경험은 아직 끝나지 않았습니다.",
+     q:"3C를 성장으로 전환시키는 열쇠가 살아 있나요?"}
+  ],
+  tools: [
+    {id:"t1", no:"①", name:"몸과 건강", ch:"10장", page:"78~103쪽", sub:"다른 다섯 도구가 작동하는 조건",
+     body:["여섯 도구 가운데 하나가 아니라 나머지 도구가 작동하는 토대입니다. 잠을 못 잔 아이에게 책은 들어오지 않고, 만성 피로에 시달리는 아이는 또래와 어울릴 에너지도 없습니다. 그래서 ‘건강 관리’가 아니라 ‘다른 도구의 조건’으로 다룹니다.","세계보건기구 권고로 6~12세는 하루 9~12시간, 14~17세는 8~10시간의 잠이 필요합니다(91, 96쪽). 움직임은 3~4세 하루 180분 이상, 5~17세 하루 60분 이상입니다(84, 94쪽). 숫자를 말할 때는 출처를 함께 말합니다."],
+     parent:"잠이 부족하면 오늘 배운 독서법도 돌아가지 않습니다. 오늘은 잠을 한 시간 앞당기는 것부터 해 보세요.",
+     scene:"밤 11시, 아이 방의 불이 켜져 있고 ‘이제 자야지’를 세 번째 말하고 있다",
+     question:"이번 주에 아이가 몇 시에 잤나요. 그 시간은 누가 정했나요.",
+     home:"취침 30분 전에 화면을 끄고 조명을 낮춘다",
+     comps:["정서 조절","자기결정성"], sys:["s1"]},
+    {id:"t2", no:"②", name:"독서와 사유", ch:"11장", page:"104~115쪽", sub:"많이 읽기가 아니라 묻고 읽기",
+     body:["질문독서 네 단계가 중심 구조입니다. 묻기(책을 펴기 전에 질문을 품는다), 읽기(자기 질문과 만나는 대목에서 멈춘다), 새기기(자기 말로 다시 쓴다), 살기(읽은 것 하나를 삶에서 해 본다).","네 단계가 한 바퀴 돌 때마다 아이는 조금씩 더 스스로 배우는 사람이 됩니다. 인공지능이 웬만한 답을 내놓는 시대에 사람에게 남는 힘은 정답을 외우는 것이 아니라 좋은 질문을 던지는 것입니다."],
+     parent:"‘무슨 내용이었어’ 대신 ‘가장 기억에 남는 게 뭐야’로 물어보세요. 줄거리가 아니라 생각이 나옵니다.",
+     scene:"책은 읽었는데 무슨 내용인지 모른다. 또는 독후감 쓰기 전쟁",
+     question:"책을 덮은 뒤 무엇을 물으시나요.",
+     home:"책을 덮은 뒤 묻는 질문 하나를 ‘가장 기억에 남는 게 뭐야’로 바꾼다",
+     comps:["비판적 사고","자기인식"], sys:["s3"]},
+    {id:"t3", no:"③", name:"표현과 창조", ch:"12장", page:"116~126쪽", sub:"안에 있는 것을 밖으로 꺼내는 힘",
+     body:["독서가 다른 사람의 이야기를 안으로 들이는 일이라면, 표현은 자기 안의 것을 밖으로 꺼내 자기 이야기를 만드는 일입니다. 표현력 훈련은 평가가 따르고 결과가 목적이지만, 삶의 도구로서의 표현은 꺼내는 행위 자체가 목적입니다.","그림이 못생겨도, 이야기가 엉뚱해도, 글이 서툴러도 괜찮습니다(116쪽). ‘잘 그렸네’는 평가이고, 평가를 들은 아이는 다음에 잘 그릴 수 있는 것만 그립니다."],
+     parent:"‘잘 그렸네’ 대신 ‘이건 무슨 이야기야’라고 물어봐 주세요. 아이가 꺼낸 것을 받아 주는 자리가 생깁니다.",
+     scene:"아이가 보여 준 그림에 ‘잘 그렸네’ 한마디로 끝난다",
+     question:"아이가 마지막으로 뭔가를 만들어 보여 준 게 언제인가요.",
+     home:"만든 것에 자리를 준다(냉장고에 붙이기, 한 줄 일기 함께 쓰기)",
+     comps:["자기인식","창의적 사고"], sys:["s6"]},
+    {id:"t4", no:"④", name:"관계와 공동체", ch:"13장", page:"127~136쪽", sub:"사람은 사람 곁에서 자란다",
+     body:["좋은 배움에는 도전·복잡성·연결이 공통으로 작동합니다. 요리사가 주방에서 선배 옆에 서서 배우듯, 아이는 부모가 하는 것을 보고 또래와 부딪치고 앞서간 어른 곁에서 어깨너머로 배웁니다.","이 도구는 두 관계를 다룹니다. 또래와 무리 속에서 함께 자라는 공동체, 그리고 앞서 걸어간 어른에게서 배우는 멘토입니다. LTP는 회복탄력성을 가장 강하게 예측하는 요인이 자기를 무조건적으로 지지해 주는 어른이 적어도 한 명 있는지라고 적습니다(72, 134쪽)."],
+     parent:"부모가 모든 것을 다 해 주기보다, 아이가 좋은 어른과 이어지도록 길을 열어 주세요.",
+     scene:"학원만 오가고 만나는 어른이 학원 선생님뿐",
+     question:"우리 아이에게 부모 말고 편이 되어 주는 어른이 한 명 있나요.",
+     home:"내 주변의 ‘부모 아닌 어른’ 다섯 명을 적는다",
+     comps:["공감","의사소통"], sys:["s2"]},
+    {id:"t5", no:"⑤", name:"일과 기여", ch:"14장", page:"137~147쪽", sub:"일은 벌이 아니라 기여다",
+     body:["아이에게 일을 가르친다는 것은 집안일을 시키는 것이 아니라 ‘나는 세상에 의미 있게 기여할 수 있는 사람’이라는 감각을 길러 주는 것입니다. 유아가 컵을 놓아주었을 때 “네가 컵을 놓아줘서 우리가 편하게 물을 마실 수 있었어”라고 말해 주면 기여의 첫 씨앗이 생깁니다(139쪽).","집안일마다 용돈을 주면 일이 돈을 버는 수단이 되어, 돈을 주지 않는 일은 하지 않으려 합니다(142쪽). 가족으로서 당연히 하는 기본 기여와 그것을 넘어선 특별한 수고를 구분합니다."],
+     parent:"‘네 덕분에’로 시작해 보세요. 아이가 자기 일이 누군가에게 도움이 되었다는 것을 알게 됩니다.",
+     scene:"‘숙제만 하면 돼’, ‘방 안 치우면 못 나가’",
+     question:"우리 집에서 아이가 맡은 일은 무엇인가요. 그 일이 없으면 누가 불편해지나요.",
+     home:"기여 목록 세 개를 아이와 정하고, 없으면 누가 불편해지는지 옆에 적는다",
+     comps:["윤리적 의사결정","자기결정성"], sys:["s5"]},
+    {id:"t6", no:"⑥", name:"자연과 생태", ch:"15장", page:"148~158쪽", sub:"자주, 작게, 가까이",
+     body:["자연은 행사가 아니라 리듬입니다. 일 년에 한 번 가는 자연 여행보다 일주일에 몇 번씩 만나는 동네의 작은 자연이 더 큰 힘을 갖습니다(151~152쪽).","보기(감각으로 관찰하기), 머물기(시간을 들여 그 자리에 깊이 들어가기), 돌보기(책임을 갖고 돌보기)의 세 단계로 깊어집니다. 여섯 도구 가운데 유일하게 부모의 상태를 먼저 돌보는 도구이기도 합니다. LTP는 부모가 가장 큰 자연 환경이라고 적습니다(158쪽)."],
+     parent:"지난 한 달에 아이가 흙을 만진 날이 며칠인지 세어 보세요. 없다면 집 근처 한 곳, 주 1회 10분부터 시작합니다.",
+     scene:"자연은 1년에 한 번 캠핑",
+     question:"지난 한 달에 아이가 흙을 만진 날이 며칠인가요.",
+     home:"집 근처 자연 한 곳과 주 1회 10분을 정한다",
+     comps:["공존·생태적 감수성","시스템 사고"], sys:["s7"]}
+  ],
+  systems: [
+    {id:"s1", no:"①", name:"에너지 운영", parts:"수면 · 회복 · 움직임 · 디지털 균형", page:"164~167쪽", tool:"t1",
+     body:["모든 성장의 전제는 에너지입니다. 아이가 충분히 자지 못하면 감정 조절이 가장 먼저 무너지고, 몸을 움직이지 않으면 집중력이 흔들립니다. 잠들기 직전까지 화면을 보면 신경계가 진정되지 않은 채 잠자리에 듭니다.","이 시스템이 흔들리면 나머지 여섯 개 전체가 영향을 받습니다. 그래서 에너지 운영이 가장 먼저입니다."],
+     parent:"더 시키기 전에 충전부터 하세요. 취침 시각을 고정하고 잠들기 30분을 내려가는 시간으로 만들면 나머지 시스템이 같이 살아납니다.",
+     weak:"취침 시각을 하나로 정하고, 잠들기 30분 전 화면을 끄고 조명을 낮춥니다. 주말에도 평일과 한 시간 이상 차이 나지 않게 합니다."},
+    {id:"s2", no:"②", name:"감정 안전", parts:"공감 문화 · 회복 문화 · 비교 감소", page:"167~169쪽", tool:"t4",
+     body:["아이의 뇌는 안전하다고 느낄 때 비로소 배움 모드로 들어갑니다. 위협을 느끼면 전두엽이 관여하는 주의·조절·학습 기능이 충분히 작동하지 못합니다.","아이가 부정적 감정을 표현할 때 부모가 어떻게 반응하는가가 아이의 정서 조절 능력을 가르는 핵심 변수입니다. 감정을 표현해도 안전한 집에서 자란 아이는 자기 감정을 언어로 다루는 힘이 자랍니다."],
+     parent:"아이가 힘들다고 할 때 첫마디를 ‘그랬구나’로 바꿔 보세요. 해결책은 그다음에 나와도 됩니다.",
+     weak:"아이가 감정을 말할 때 첫마디를 ‘그랬구나’로 시작합니다. 싸운 다음 날 아침에 무엇을 할지 미리 정해 두면 다음 싸움이 작아집니다(168쪽)."},
+    {id:"s3", no:"③", name:"질문·문해", parts:"질문 대화 · 독서문화 · 토론문화", page:"169~171쪽", tool:"t2",
+     body:["생각하는 능력은 정답을 많이 외운 아이가 아니라 질문을 많이 해 본 아이에게서 나옵니다. 인공지능이 모든 답을 내놓는 시대에 사람에게 남는 결정적 능력은 좋은 질문을 던지는 힘입니다.","핵심은 독서를 개인 과제가 아니라 가족 문화로 만드는 것입니다. 부모가 책 읽는 모습을 아이가 보고, 읽은 것을 식탁에서 이야기하고, 궁금한 것을 함께 찾아보는 환경이 문해력을 만듭니다."],
+     parent:"아이 질문에 ‘그건 나중에’라고 답한 자리가 있다면, 오늘 그 질문 하나를 함께 찾아보세요.",
+     weak:"아이가 물은 것 하나를 골라 함께 찾아보는 10분을 둡니다. 답을 주는 대신 ‘어디서 찾아볼까’를 함께 정합니다."},
+    {id:"s4", no:"④", name:"몰입", parts:"취미 · 프로젝트 · 깊은 집중", page:"171~173쪽", tool:"t3",
+     body:["오늘날 아이들이 가장 경험하지 못하는 것 가운데 하나가 깊은 몰입입니다. 짧은 자극이 끊임없이 이어지는 디지털 환경과 학원·숙제로 빽빽한 일정 속에서 무언가에 완전히 빠져드는 경험은 점점 드물어지고 있습니다.","전두엽이 관여하는 집중과 자기조절 기능은 깊고 지속적인 몰입 경험을 통해 강화됩니다. 아이가 스스로 이끄는 자유놀이가 그 연습의 자리입니다."],
+     parent:"아이가 무언가에 빠져 있을 때 20분만 끊지 말고 지켜봐 주세요. 그 시간이 집중력을 만듭니다.",
+     weak:"아이가 빠져 있는 것 하나를 정해, 방해하지 않는 20분을 주 2회 확보합니다. 그 시간에 부모도 자기 일을 합니다."},
+    {id:"s5", no:"⑤", name:"역할·기여", parts:"집안 역할 · 가족 프로젝트 · 공동체 참여", page:"173~174쪽", tool:"t5",
+     body:["아이는 필요한 존재로 느껴질 때 자랍니다. 도움을 받기만 하는 자리에 오래 머물면 자기효능감을 기를 기회가 줄어듭니다.","아이가 가정과 공동체 안에서 실제 역할과 책임을 가질 때 ‘나는 쓸모 있는 사람’이라는 감각이 만들어집니다. 중요한 것은 일회성 이벤트가 아니라 반복되는 구조여야 한다는 점입니다."],
+     parent:"‘오늘만 도와줘’가 아니라 ‘우리 집에서 네가 맡은 일’을 하나 정해 주세요.",
+     weak:"아이와 함께 집안일 하나를 골라 ‘네가 맡은 일’로 정합니다. 아이가 어설프게 해도 부모가 몰래 다시 해 주지 않는 것이 조건입니다."},
+    {id:"s6", no:"⑥", name:"표현·창조", parts:"글쓰기 · 발표 · 디지털 창작", page:"174~177쪽", tool:"t3",
+     body:["자기 안의 생각과 감정을 밖으로 꺼내 형태를 부여하는 일은 여전히 사람의 몫입니다. 글로 쓰고, 말로 발표하고, 그림과 영상으로 만드는 모든 과정이 ‘나는 이런 사람’이라는 자기서사를 쌓는 일입니다.","표현하는 환경은 무엇보다 안전해야 합니다. ‘그게 뭐가 재밌어?’, ‘그런 걸 만들어서 뭐 해?’라는 반응이 반복되면 아이는 표현을 멈춥니다."],
+     parent:"아이가 만든 것에 ‘어떤 생각으로 만든 거야’라고 한 번 물어봐 주세요. 부모가 첫 번째 관객이 되어 주는 것입니다.",
+     weak:"아이가 만든 것에 질문 하나를 하고, 집 안에 붙일 자리를 정해 줍니다."},
+    {id:"s7", no:"⑦", name:"의미·정체성", parts:"가치 대화 · 자기서사 · 삶의 방향성", page:"177~178쪽", tool:"t6",
+     body:["아이가 ‘나는 누구이고, 무엇을 중요하게 여기며, 어디로 가고 싶은가’를 가정 안에서 탐색하는 구조입니다. 진로 상담이나 직업 선택의 문제가 아니라 훨씬 일상적이고 더 깊은 이야기입니다.","자기 삶에 의미를 부여하고 자기 경험을 하나의 이야기로 엮는 힘이 있는 아이는 어려움 앞에서도 자신을 잃지 않습니다. 가족이 공유하는 가치가 일상의 이야기와 연결될 때 아이는 자기 삶의 방향을 스스로 잡습니다."],
+     parent:"오늘 저녁에 ‘우리 집이 가장 소중히 여기는 게 뭐라고 생각해?’를 물어보세요.",
+     weak:"가족이 소중히 여기는 것 하나를 아이와 함께 말로 정해 봅니다. 그 가치가 이번 주 어느 장면에 있었는지 한 번 찾아봅니다."}
+  ],
+  clusters: [
+    {key:"A", name:"A 자기 이해와 정서", q:"나는 누구이며, 내 감정을 어떻게 다루는가?", page:"15~16쪽", comps:[
+      {id:"c1", name:"자기인식", body:["자신의 감정, 강점, 약점, 가치관, 생각의 패턴을 정확히 바라보고 이해하는 힘입니다. 모든 역량의 뿌리입니다(16쪽)."], parent:"감정에 이름을 붙여 주는 대화가 시작입니다. “지금 속상한 거야, 화난 거야?”", tool:"독서와 사유 · 표현과 창조"},
+      {id:"c2", name:"정서 조절", body:["감정을 인식하고 건강하게 표현하며, 과잉반응이나 억압 없이 상황에 맞게 감정의 파도를 조율하는 힘입니다. 감정 자체를 부정하지 않는 것이 먼저입니다(16쪽)."], parent:"‘울지 마’ 대신 ‘울고 싶구나, 그럴 수 있어’로 시작해 보세요.", tool:"몸과 건강"},
+      {id:"c3", name:"자기결정성", body:["외부의 압력이나 타인의 기대가 아니라 자신의 내면 가치에서 우러나온 동기로 선택하고 행동하는 힘입니다. 유아기에는 “빨간 옷 입을래, 파란 옷 입을래” 같은 작은 선택지로 채웁니다(16, 59쪽)."], parent:"옷, 간식, 시간 사용처럼 작은 것부터 아이가 직접 고르게 하세요.", tool:"몸과 건강 · 일과 기여"}
+    ]},
+    {key:"B", name:"B 사고력", q:"나는 세상을 어떻게 분석하고 상상하는가?", page:"16~18쪽", comps:[
+      {id:"c4", name:"비판적 사고", body:["정보와 주장을 그대로 받아들이지 않고 근거를 따져 자기 결론을 내리는 힘입니다. 인공지능이 정보를 넘치게 생산하는 시대에 가장 핵심적인 역량이 되었습니다(16쪽)."], parent:"‘왜 그렇게 생각해?’를 판단 없이 물어보세요. 답을 고치려는 질문이 아니라 이유를 듣는 질문입니다.", tool:"독서와 사유"},
+      {id:"c5", name:"창의적 사고", body:["기존 틀에 얽매이지 않고 새로운 가능성을 탐색하며, 실패를 학습으로 전환하는 힘입니다(18쪽)."], parent:"정답이 하나인 질문 대신 ‘이걸 어떻게 다르게 할 수 있을까?’를 던져 보세요.", tool:"표현과 창조"},
+      {id:"c6", name:"시스템 사고", body:["개별 사건을 고립된 문제가 아니라 관계망 속에서 이해하고, 자기 행동이 다른 사람과 환경과 미래에 미치는 파급을 예측하는 힘입니다(18쪽)."], parent:"일상 사건의 원인과 결과를 함께 짚어 보세요. ‘이게 왜 일어났을까? 그러면 어떻게 될까?’", tool:"자연과 생태"}
+    ]},
+    {key:"C", name:"C 관계와 소통", q:"나는 타인과 어떻게 연결되는가?", page:"18쪽", comps:[
+      {id:"c7", name:"공감", body:["타인의 감정과 관점을 자신의 것처럼 경험하고, 그 이해를 바탕으로 지지하고 연결되는 힘입니다. 사람과 부딪치고 화해하는 과정에서 자랍니다(18쪽)."], parent:"해결책을 말하기 전에 ‘그랬구나’를 먼저 하세요.", tool:"관계와 공동체"},
+      {id:"c8", name:"의사소통", body:["자기 생각을 말로 전하고 다른 사람의 말을 끝까지 듣는 힘입니다. 부모도 자기 관점을 하나의 의견으로 내놓을 때 아이는 사유를 끝까지 밀고 나갑니다(18, 114쪽)."], parent:"아이 말을 끝까지 듣고, 내 생각은 ‘엄마는 이렇게 생각했어’처럼 하나의 의견으로 내놓으세요.", tool:"관계와 공동체"}
+    ]},
+    {key:"D", name:"D 의사결정과 윤리", q:"나는 무엇을 옳다고 판단하고, 어떻게 문제를 푸는가?", page:"19쪽", comps:[
+      {id:"c9", name:"윤리적 의사결정", body:["옳고 그름을 따져 책임 있게 결정하는 힘입니다. 일과 기여에서 자라는 부분이 큽니다(19쪽)."], parent:"아이가 고른 것에 이유를 물어보세요. ‘왜 그렇게 하는 게 좋다고 생각해?’", tool:"일과 기여"},
+      {id:"c10", name:"문제해결", body:["문제를 정의하고 여러 답을 시험해 푸는 힘입니다. 성장 원리가 작동하는 모든 경험에서 함께 자랍니다(19, 24쪽)."], parent:"답을 주기 전에 ‘어떻게 해 볼 수 있을까?’를 물어보세요.", tool:"모든 도구(횡단)"}
+    ]},
+    {key:"E", name:"E 주도성과 미래", q:"나는 어려움 앞에서 어떻게 다시 서는가?", page:"19쪽", comps:[
+      {id:"c11", name:"미래 주도성·회복탄력성", body:["어려움 앞에서 다시 일어서고 자기 삶의 방향을 잡는 힘입니다. 회복탄력성을 가장 강하게 예측하는 요인은 자기를 무조건 지지해 주는 어른이 적어도 한 명 있는지입니다(19, 72쪽)."], parent:"실패한 뒤에 ‘다음에는 뭘 다르게 해 볼까?’를 함께 물어보세요.", tool:"모든 도구(횡단)"}
+    ]},
+    {key:"F", name:"F 공존과 생태", q:"나는 세계와 어떻게 함께 사는가?", page:"20쪽", comps:[
+      {id:"c12", name:"공존·생태적 감수성", body:["다른 생명과 세계를 함께 사는 관계로 느끼는 힘입니다. 같은 공원의 같은 나무를 계절마다 다시 보는 일에서 자랍니다(20, 152쪽)."], parent:"같은 나무를 계절마다 보러 가 보세요. 변화가 아이의 질문을 만듭니다.", tool:"자연과 생태"}
+    ]}
+  ]
+};
+
+/* 부록 1 — 여섯 도구 자가점검 18문항 (현행판 199~202쪽) */
+const CHECK = [
+  {id:"t1", name:"몸과 건강", tag:"모든 성장의 토대", comps:"정서 조절, 자기결정성", items:[
+    "우리 아이는 충분히 자고 일어나 하루를 시작한다",
+    "하루에 한 번 이상 몸을 크게 움직이는 시간이 있다",
+    "자신의 몸 상태(피곤·배고픔·아픔)를 인식하고 말한다"]},
+  {id:"t2", name:"독서와 사유", tag:"질문하는 사람이 성장한다", comps:"비판적 사고, 자기인식", items:[
+    "책이나 글을 읽고 자기 생각을 말할 수 있다",
+    "“왜 그럴까?”, “어떻게 될까?” 같은 질문을 자주 한다",
+    "들은 이야기를 자기 말로 다시 정리할 수 있다"]},
+  {id:"t3", name:"표현과 창조", tag:"안에 있는 것을 밖으로 꺼내는 힘", comps:"자기인식, 창의적 사고", items:[
+    "자기 생각이나 감정을 글·말·그림 중 한 가지로 표현한다",
+    "무언가를 직접 만들거나 창작한 경험이 있다",
+    "새로운 방식으로 시도해 본 적이 있다"]},
+  {id:"t4", name:"관계와 공동체", tag:"사람은 사람 곁에서 자란다", comps:"공감, 의사소통", items:[
+    "친구나 가족과 갈등이 있을 때 대화로 풀어 본 경험이 있다",
+    "다른 사람의 감정을 알아차리고 반응한다",
+    "자기와 다른 의견을 가진 사람의 말을 끝까지 들을 수 있다"]},
+  {id:"t5", name:"일과 기여", tag:"세상에 도움이 되는 사람이라는 감각", comps:"윤리적 의사결정, 자기결정성", items:[
+    "하루 중 스스로 결정하는 일이 한 가지 이상 있다",
+    "집안에서 맡은 역할이 있고 스스로 해낸다",
+    "계획한 일을 끝까지 해 본 경험이 있다"]},
+  {id:"t6", name:"자연과 생태", tag:"함께 사는 세계를 느끼는 힘", comps:"공존·생태적 감수성, 시스템 사고", items:[
+    "일주일에 한 번 이상 자연(공원·숲·텃밭)과 접촉하는 시간이 있다",
+    "자연물(나뭇잎·곤충·흙)에 관심을 보이거나 관찰한다",
+    "계절의 변화나 날씨의 차이를 알아차린다"]}
+];
+
+/* 부록 C — 부모용 효과 문항 여섯 */
+const EFFECT = [
+  {id:"f1", kind:"인식", text:"나는 아이의 행동을 보기 전에 그날의 상태(잠·밥·감정)를 먼저 살핀다", lo:"거의 하지 않는다", hi:"거의 늘 한다", short:"아이의 상태를 먼저 살핀다"},
+  {id:"f2", kind:"인식", text:"나는 무엇을 고칠지 정하기 전에 우리 집의 순서와 구조를 먼저 본다", lo:"거의 하지 않는다", hi:"거의 늘 한다", short:"집의 구조를 먼저 본다"},
+  {id:"f3", kind:"행동", text:"아이와 부딪친 뒤에 내가 먼저 말을 거는 편이다", lo:"거의 하지 않는다", hi:"거의 늘 한다", short:"부딪친 뒤 내가 먼저 말을 건다"},
+  {id:"f4", kind:"행동", text:"아이가 무언가를 해냈을 때 결과보다 과정에 먼저 말을 건다", lo:"거의 하지 않는다", hi:"거의 늘 한다", short:"결과보다 과정에 먼저 말을 건다"},
+  {id:"f5", kind:"태도", text:"나는 다른 집과 견주지 않고 이 집의 지난주와 견준다", lo:"거의 하지 않는다", hi:"거의 늘 한다", short:"다른 집이 아니라 지난주와 견준다"},
+  {id:"f6", kind:"행동", text:"지난 한 주에 내가 바꾸기로 한 한 가지를 실제로 해 보았다", lo:"하지 못했다", hi:"두 번 이상 했다", short:"바꾸기로 한 한 가지를 실제로 했다"}
+];
+
+/* ═══════════════ 상태 저장 ═══════════════ */
+const KEY = "ltpToolkit.v1";
+let ST = {v:1, diag:{}, check:{}, effect:{}, note:"", org:""};
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const o = JSON.parse(raw); if(o && typeof o==="object"){ ST = Object.assign(ST,o);
+      ST.diag = ST.diag||{}; ST.check = ST.check||{}; ST.effect = ST.effect||{};
+    }}
+  }catch(e){ window.__errs.push("load:"+e.message); }
+}
+let saveT=null;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){ window.__errs.push("save:"+e.message); } },120);
+}
+
+/* ═══════════════ 유틸 ═══════════════ */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function today(){ const d=new Date(); return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0"); }
+let toastT=null;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),3400);
+}
+
+/* ═══════════════ 탭 ═══════════════ */
+function showPanel(name, push){
+  $$(".tab").forEach(b=>b.setAttribute("aria-selected", b.dataset.panel===name ? "true":"false"));
+  $$(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+name));
+  if(push && location.hash!=="#"+name){ try{ history.replaceState(null,"","#"+name); }catch(e){} }
+  window.scrollTo(0,0);
+}
+$$(".tab").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel,true)));
+
+/* ═══════════════ 지도 렌더 ═══════════════ */
+function renderMap(){
+  $("#principles").innerHTML = DATA.principles.map(p=>`
+    <button class="chip p" type="button" data-open="p" data-id="${p.id}">
+      <b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
+    </button>`).join("");
+
+  $("#tools").innerHTML = DATA.tools.map(t=>`
+    <button class="chip t" type="button" data-open="t" data-id="${t.id}">
+      <b>${t.no} ${esc(t.name)}</b>
+      <span>${esc(t.sub)}</span>
+      <span style="margin-top:7px;color:var(--green);font-size:12px">역량 · ${esc(t.comps.join(", "))}</span>
+    </button>`).join("");
+
+  $("#systems").innerHTML = DATA.systems.map(s=>{
+    const tool = DATA.tools.find(t=>t.id===s.tool);
+    return `
+    <button class="row-card" type="button" data-open="s" data-id="${s.id}">
+      <span class="no">${s.no}</span>
+      <span class="body"><b>${esc(s.name)}</b><span class="meta">${esc(s.parts)} · 연결 도구 ${esc(tool?tool.name:"")}</span></span>
+      <span class="pg">${esc(s.page)}</span>
+    </button>`;
+  }).join("");
+
+  $("#clusters").innerHTML = DATA.clusters.map(c=>`
+    <div class="cluster">
+      <h4>${esc(c.name)}</h4>
+      <p class="q">${esc(c.q)}</p>
+      <div class="chips">
+        ${c.comps.map(k=>`<button class="chip c" type="button" data-open="c" data-id="${k.id}"><b>${esc(k.name)}</b><span>${esc(k.tool)}</span></button>`).join("")}
+      </div>
+    </div>`).join("");
+}
+
+/* ═══════════════ 상세 시트 ═══════════════ */
+function findItem(kind,id){
+  if(kind==="p") return DATA.principles.find(x=>x.id===id);
+  if(kind==="t") return DATA.tools.find(x=>x.id===id);
+  if(kind==="s") return DATA.systems.find(x=>x.id===id);
+  for(const c of DATA.clusters){ const k=c.comps.find(x=>x.id===id); if(k) return k; }
+  return null;
+}
+function openSheet(kind,id){
+  const it = findItem(kind,id);
+  if(!it) return;
+  let html="";
+  if(kind==="p"){
+    html = `<div class="st">성장 원리 · LTP 5장 ${esc(it.page)}</div>
+      <h3 id="sheetTitle">${esc(it.name)}</h3>
+      <div class="sbody">${it.body.map(b=>`<p>${esc(b)}</p>`).join("")}
+        <p><b>강사가 확인할 질문</b> — ${esc(it.q)} 어떤 활동을 회기에 가져오기 전에 네 원리를 통과시킵니다. 네 질문 가운데 둘 이상이 비면 그 활동은 체험으로 끝나고 성장으로 이어지지 않습니다.</p>
+      </div>
+      <div class="quote"><div class="lb">부모에게 건네는 한 문장</div><p>${esc(it.parent)}</p></div>
+      <div class="links">${DATA.principles.filter(x=>x.id!==it.id).map(x=>`<button type="button" data-open="p" data-id="${x.id}">${esc(x.name)}</button>`).join("")}
+        <button type="button" data-panel-jump="check">🧩 여섯 도구 자가점검으로</button></div>`;
+  }
+  if(kind==="t"){
+    const sys = DATA.systems.find(s=>s.id===it.sys[0]);
+    html = `<div class="st">도구 · LTP 4부 ${esc(it.ch)} ${esc(it.page)}</div>
+      <h3 id="sheetTitle">${it.no} ${esc(it.name)}</h3>
+      <p class="hint">${esc(it.sub)}</p>
+      <div class="sbody">${it.body.map(b=>`<p>${esc(b)}</p>`).join("")}</div>
+      <div class="kv">
+        <div><strong>부모의 장면</strong>${esc(it.scene)}</div>
+        <div><strong>회기 질문</strong>${esc(it.question)}</div>
+        <div><strong>집에서 한 가지</strong>${esc(it.home)}</div>
+        <div><strong>기르는 역량</strong>${esc(it.comps.join(", "))}</div>
+      </div>
+      <div class="quote"><div class="lb">부모에게 건네는 한 문장</div><p>${esc(it.parent)}</p></div>
+      <div class="links">
+        ${it.comps.map(n=>{ const k=DATA.clusters.flatMap(c=>c.comps).find(x=>x.name===n); return k?`<button type="button" data-open="c" data-id="${k.id}">역량 · ${esc(n)}</button>`:""; }).join("")}
+        ${sys?`<button type="button" data-open="s" data-id="${sys.id}">시스템 · ${esc(sys.name)}</button>`:""}
+        <button type="button" data-panel-jump="check">🧩 자가점검에서 보기</button>
+      </div>`;
+  }
+  if(kind==="s"){
+    const tool = DATA.tools.find(t=>t.id===it.tool);
+    html = `<div class="st">일곱 시스템 · LTP 16장 ${esc(it.page)}</div>
+      <h3 id="sheetTitle">${it.no} ${esc(it.name)}</h3>
+      <p class="hint">${esc(it.parts)}</p>
+      <div class="sbody">${it.body.map(b=>`<p>${esc(b)}</p>`).join("")}</div>
+      <div class="kv"><div><strong>약할 때 지금 해 볼 한 가지</strong>${esc(it.weak)}</div></div>
+      <div class="quote"><div class="lb">부모에게 건네는 한 문장</div><p>${esc(it.parent)}</p></div>
+      <div class="links">
+        ${tool?`<button type="button" data-open="t" data-id="${tool.id}">연결 도구 · ${esc(tool.name)}</button>`:""}
+        <button type="button" data-panel-jump="diag">🏠 진단에서 이 시스템 보기</button>
+      </div>`;
+  }
+  if(kind==="c"){
+    html = `<div class="st">역량 · LTP 2장</div>
+      <h3 id="sheetTitle">${esc(it.name)}</h3>
+      <div class="sbody">${it.body.map(b=>`<p>${esc(b)}</p>`).join("")}
+      <p><b>1차로 자라는 도구</b> — ${esc(it.tool)}. 역량 이름은 도입에서 한 번만 쓰고, 나머지 시간은 장면과 도구의 언어로 말합니다.</p></div>
+      <div class="quote"><div class="lb">부모에게 건네는 한 문장</div><p>${esc(it.parent)}</p></div>
+      <div class="links">${DATA.tools.filter(t=>it.tool.indexOf(t.name)>=0).map(t=>`<button type="button" data-open="t" data-id="${t.id}">도구 · ${esc(t.name)}</button>`).join("")}</div>`;
+  }
+  $("#sheetContent").innerHTML = html;
+  $("#sheet").classList.add("on"); $("#sheet").setAttribute("aria-hidden","false");
+  $("#sheetBg").classList.add("on");
+  $("#sheet").scrollTop = 0;
+  const c = $("#sheetClose"); if(c) c.focus({preventScroll:true});
+}
+function closeSheet(){
+  $("#sheet").classList.remove("on"); $("#sheet").setAttribute("aria-hidden","true");
+  $("#sheetBg").classList.remove("on");
+}
+document.addEventListener("click",(e)=>{
+  const opener = e.target.closest("[data-open]");
+  if(opener){ openSheet(opener.dataset.open, opener.dataset.id); return; }
+  const jump = e.target.closest("[data-panel-jump]");
+  if(jump){ closeSheet(); showPanel(jump.dataset.panelJump,true); return; }
+});
+$("#sheetBg").addEventListener("click",closeSheet);
+$("#sheetClose").addEventListener("click",closeSheet);
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape"){ closeSheet(); $("#qrModal").classList.remove("on"); } });
+
+/* ═══════════════ 점수 세그먼트 ═══════════════ */
+function segHtml(kind, id, val, cls){
+  let s = `<div class="seg ${cls||""}" data-kind="${kind}" data-id="${id}" role="group">`;
+  for(let v=1; v<=5; v++){
+    s += `<button type="button" data-v="${v}" aria-pressed="${val===v}" aria-label="${v}점">${v}</button>`;
+  }
+  return s + "</div>";
+}
+document.addEventListener("click",(e)=>{
+  const b = e.target.closest(".seg button");
+  if(!b) return;
+  const seg = b.closest(".seg");
+  const kind = seg.dataset.kind, id = seg.dataset.id, v = Number(b.dataset.v);
+  const cur = seg.querySelector('[aria-pressed="true"]');
+  if(cur && Number(cur.dataset.v)===v){
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));
+    if(kind==="diag") delete ST.diag[id];
+    if(kind==="check") delete ST.check[id];
+    if(kind==="pre"||kind==="post"){ const o=ST.effect[id]||{}; delete o[kind]; if(!o.pre&&!o.post) delete ST.effect[id]; else ST.effect[id]=o; }
+  } else {
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", String(Number(x.dataset.v)===v)));
+    if(kind==="diag") ST.diag[id]=v;
+    if(kind==="check") ST.check[id]=v;
+    if(kind==="pre"||kind==="post"){ const o=ST.effect[id]||{}; o[kind]=v; ST.effect[id]=o; }
+  }
+  save();
+  renderDiag(); renderCheck(); renderEffect();
+});
+
+/* ═══════════════ 2. 진단 ═══════════════ */
+function renderDiagForm(){
+  $("#diagForm").innerHTML = DATA.systems.map((s,i)=>{
+    const id = "d"+(i+1);
+    return `<div class="qcard">
+      <h3><span style="color:var(--green)">${s.no}</span> ${esc(s.name)}</h3>
+      <p class="parts">${esc(s.parts)} · ${esc(s.page)} · 연결 도구 ${esc((DATA.tools.find(t=>t.id===s.tool)||{}).name||"")}</p>
+      ${segHtml("diag", id, ST.diag[id], "")}
+    </div>`;
+  }).join("");
+}
+function diagScores(){
+  return DATA.systems.map((s,i)=>({s, id:"d"+(i+1), v:ST.diag["d"+(i+1)]||0}));
+}
+function renderDiag(){
+  const rows = diagScores();
+  const done = rows.filter(r=>r.v).length;
+  $("#diagProg").style.width = (done/7*100)+"%";
+  $("#diagCount").textContent = `7항목 중 ${done}항목 응답`;
+  const box = $("#diagResult");
+  if(done===0){
+    box.innerHTML = `<h3>진단 결과</h3><p class="hint">일곱 항목에 답하면 시스템별 막대와 함께 강점·우선 보완 시스템이 나옵니다.</p>`;
+    return;
+  }
+  const bars = rows.map(r=>{
+    const pct = r.v? r.v/5*100 : 0;
+    return `<div class="bar-row"><span class="bl">${r.s.no} ${esc(r.s.name)}</span>
+      <span class="bar"><i class="${r.v&&r.v<=2?"low":""}" style="width:${pct}%"></i></span>
+      <span class="bv">${r.v? r.v : "-"}</span></div>`;
+  }).join("");
+
+  const answered = rows.filter(r=>r.v);
+  const sorted = answered.slice().sort((a,b)=> a.v-b.v || a.id.localeCompare(b.id));
+  const low = sorted[0], low2 = sorted[1];
+  const high = sorted[sorted.length-1];
+  let sum = `<div class="bar-list">${bars}</div><div class="sum">`;
+  if(answered.length<7){
+    sum += `아직 ${7-answered.length}항목이 비어 있습니다. 지금까지 답한 것을 보면 가장 낮은 칸은 <b>${low.s.no} ${esc(low.s.name)}(${low.v}점)</b>입니다.`;
+  } else {
+    const highs = answered.filter(r=>r.v===high.v).map(r=>r.s.no+" "+esc(r.s.name)).join(", ");
+    sum += `지금 가장 잘 돌아가는 시스템은 <b>${highs}(${high.v}점)</b>입니다. 이번 달 먼저 보완할 자리는 <b>${low.s.no} ${esc(low.s.name)}(${low.v}점)</b>`;
+    if(low2 && low2.v===low.v) sum += `, <b>${low2.s.no} ${esc(low2.s.name)}(${low2.v}점)</b>`;
+    sum += `입니다.`;
+  }
+  sum += `</div>`;
+  if(low){
+    sum += `<div class="kv"><div><strong>이번 달 바꿀 한 가지 — ${esc(low.s.name)}</strong>${esc(low.s.weak)}</div></div>`;
+  }
+  box.innerHTML = `<h3>진단 결과</h3>${sum}`;
+  box.dataset.low = low? low.id:"";
+}
+
+/* ═══════════════ 3. 자가점검 ═══════════════ */
+function renderCheckForm(){
+  let n = 0;
+  $("#checkForm").innerHTML = CHECK.map(tool=>{
+    const items = tool.items.map(txt=>{
+      n++;
+      const id = "k"+n;
+      return `<div class="qitem"><p><span class="n">${n}</span>${esc(txt)}</p>${segHtml("check", id, ST.check[id],"")}</div>`;
+    }).join("");
+    return `<div class="qcard tool-block">
+      <div class="th"><b>${esc(tool.name)}</b><span>${esc(tool.tag)} · 역량 ${esc(tool.comps)}</span></div>
+      ${items}</div>`;
+  }).join("");
+}
+function checkAverages(){
+  let n=0;
+  return CHECK.map(tool=>{
+    const vals=[];
+    tool.items.forEach(()=>{ n++; const v=ST.check["k"+n]; if(v) vals.push(v); });
+    const avg = vals.length? vals.reduce((a,b)=>a+b,0)/vals.length : 0;
+    return {tool, avg, count:vals.length};
+  });
+}
+function renderCheck(){
+  const all = checkAverages();
+  const done = all.reduce((a,b)=>a+b.count,0);
+  $("#checkProg").style.width = (done/18*100)+"%";
+  $("#checkCount").textContent = `18문항 중 ${done}문항 응답`;
+  const box = $("#checkResult");
+  if(done===0){
+    box.innerHTML = `<h3>자가점검 결과</h3><p class="hint">18문항에 답하면 도구별 점수와 함께 우선 연습 도구가 나옵니다.</p>`;
+    return;
+  }
+  const bars = all.map(r=>{
+    const pct = r.avg? r.avg/5*100 : 0;
+    return `<div class="bar-row"><span class="bl">${esc(r.tool.name)}</span>
+      <span class="bar"><i class="${r.avg&&r.avg<=2.4?"low":""}" style="width:${pct}%"></i></span>
+      <span class="bv">${r.avg? r.avg.toFixed(1):"-"}</span></div>`;
+  }).join("");
+  const answered = all.filter(r=>r.count===3);
+  let sum = `<div class="bar-list">${bars}</div><div class="sum">`;
+  if(!answered.length){
+    const partial = all.filter(r=>r.count>0).sort((a,b)=>a.avg-b.avg);
+    sum += `세 문항을 다 답한 도구가 아직 없습니다.` + (partial.length? ` 지금까지는 <b>${partial[0].tool.name}</b>가 가장 낮습니다.` : "");
+    box.innerHTML = `<h3>자가점검 결과</h3>${sum}</div></div>`;
+    return;
+  }
+  const sorted = answered.slice().sort((a,b)=>a.avg-b.avg || a.tool.id.localeCompare(b.tool.id));
+  const low = sorted[0], high = sorted[sorted.length-1];
+  const highs = answered.filter(r=>r.avg===high.avg).map(r=>esc(r.tool.name)).join(", ");
+  const lows = answered.filter(r=>r.avg===low.avg).map(r=>esc(r.tool.name)).join(", ");
+  sum += `가장 잘 작동하는 도구는 <b>${highs}(${high.avg.toFixed(1)}점)</b>입니다. 우선 연습할 도구는 <b>${lows}(${low.avg.toFixed(1)}점)</b>입니다.`;
+  if(answered.length<6) sum += ` (${6-answered.length}개 도구는 아직 답이 모자랍니다.)`;
+  sum += `</div>`;
+  const tool = DATA.tools.find(t=>t.id===low.tool.id);
+  sum += `<div class="kv">
+    <div><strong>우선 연습 도구 — ${esc(low.tool.name)}</strong>${esc(tool? tool.question : "")}</div>
+    <div><strong>이번 주에 할 한 가지</strong>${esc(tool? tool.home : "")}</div>
+  </div>
+  <p class="hint" style="margin-top:10px">점수는 성적표가 아니라 다음에 신경 쓸 자리를 알려 주는 신호입니다. 회기에서 점수를 공개하지 않습니다.</p>`;
+  box.innerHTML = `<h3>자가점검 결과</h3>${sum}`;
+}
+
+/* ═══════════════ 4. 효과 ═══════════════ */
+function renderEffectForm(){
+  $("#effectForm").innerHTML = `
+    <div class="qcard">
+      <label class="fl" for="effOrg">기관·과정명 (선택)</label>
+      <input type="text" id="effOrg" placeholder="예: ○○구 건강가정지원센터 · 4회 소그룹" value="${esc(ST.org||"")}">
+      <label class="fl" for="effNote">이유·관찰 메모 (선택, 사후)</label>
+      <textarea id="effNote" rows="3" placeholder="예: 아이가 밥을 남겨도 제가 먼저 화를 내지 않게 되었습니다">${esc(ST.note||"")}</textarea>
+    </div>` + EFFECT.map((f,i)=>{
+      const o = ST.effect[f.id]||{};
+      return `<div class="qcard">
+        <h3><span class="num" style="font-size:12px;background:var(--green3);color:var(--green);border-radius:6px;padding:1px 7px">${i+1}</span> ${esc(f.kind)}</h3>
+        <p style="font-size:14.5px;margin:6px 0 2px">${esc(f.text)}</p>
+        <div class="pair">
+          <div><span class="lab">사전 · ${esc(f.lo)} 1 ↔ 5 ${esc(f.hi)}</span>${segHtml("pre", f.id, o.pre, "pre")}</div>
+          <div><span class="lab">사후 · ${esc(f.lo)} 1 ↔ 5 ${esc(f.hi)}</span>${segHtml("post", f.id, o.post, "post")}</div>
+        </div>
+      </div>`;
+    }).join("");
+  $("#effOrg").addEventListener("input",(e)=>{ ST.org = e.target.value; save(); renderEffect(); });
+  $("#effNote").addEventListener("input",(e)=>{ ST.note = e.target.value; save(); });
+}
+function effectRows(){
+  return EFFECT.map((f,i)=>{
+    const o = ST.effect[f.id]||{};
+    return {f, i:i+1, pre:o.pre, post:o.post, d:(o.pre&&o.post)? (o.post-o.pre):null};
+  });
+}
+function effSummaryText(rows, all){
+  const paired = rows.filter(r=>r.d!==null);
+  if(!paired.length) return "";
+  const up = paired.filter(r=>r.d>0).length;
+  const down = paired.filter(r=>r.d<0).length;
+  const same = paired.filter(r=>r.d===0).length;
+  const best = paired.slice().sort((a,b)=> b.d-a.d || a.i-b.i)[0];
+  let s = "";
+  if(ST.org && ST.org.trim()) s += ST.org.trim()+" ";
+  s += "부모교육 사전·사후 점검 결과, 6문항 가운데 ";
+  if(up) s += `${up}문항이 올랐고 `;
+  if(same) s += `${same}문항이 같았고 `;
+  if(down) s += `${down}문항이 내려갔습니다. `;
+  else s += "내려간 문항은 없습니다. ";
+  if(best && best.d>0) s += `가장 크게 오른 문항은 ${best.i}번 “${best.f.short}”(${best.pre}점→${best.post}점)입니다.`;
+  else s += "점수가 오른 문항은 없습니다.";
+  if(paired.length<6) s += ` (${6-paired.length}문항은 사전·사후 가운데 한쪽만 답했습니다.)`;
+  return s;
+}
+function renderEffect(){
+  const rows = effectRows();
+  const paired = rows.filter(r=>r.d!==null);
+  const box = $("#effectResult");
+  if(!paired.length){
+    box.innerHTML = `<h3>변화 요약</h3><p class="hint">사전과 사후 점수를 모두 넣으면 문항별 변화와 기관 보고용 문장이 나옵니다.</p>`;
+    return;
+  }
+  const list = rows.map(r=>{
+    let d = `<span class="delta same">미입력</span>`;
+    if(r.d!==null){
+      if(r.d>0) d = `<span class="delta up">▲ ${r.d}</span>`;
+      else if(r.d<0) d = `<span class="delta down">▼ ${Math.abs(r.d)}</span>`;
+      else d = `<span class="delta same">– 0</span>`;
+    }
+    return `<div class="eff-row">
+      <div class="top"><p><span class="num">${r.i} · ${esc(r.f.kind)}</span>${esc(r.f.text)}</p>${d}</div>
+      <div style="display:flex;gap:14px;font-size:12.5px;color:var(--ink2)">
+        <span>사전 <b style="font-size:15px;color:var(--ochre)">${r.pre||"-"}</b></span>
+        <span>사후 <b style="font-size:15px;color:var(--green)">${r.post||"-"}</b></span>
+      </div>
+    </div>`;
+  }).join("");
+  const up = paired.filter(r=>r.d>0).length, same = paired.filter(r=>r.d===0).length, down = paired.filter(r=>r.d<0).length;
+  const txt = effSummaryText(rows);
+  box.innerHTML = `<h3>변화 요약</h3>${list}
+    <div class="kv"><div><strong>기관 보고용 문장</strong>${esc(txt)}</div></div>
+    <div class="sum">올랐다 <b>${up}</b> · 같다 <b>${same}</b> · 내려갔다 <b>${down}</b> (평균은 내지 않습니다)</div>`;
+  box.dataset.summary = txt;
+}
+
+/* ═══════════════ QR ═══════════════ */
+function qrSvg(sizePx){
+  const n = QR_MATRIX.length, q = 2, cells = n + q*2;
+  const px = sizePx || 208, unit = px/cells;
+  let path = "";
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    if(QR_MATRIX[y][x]==="1"){
+      path += `M${((x+q)*unit).toFixed(2)} ${((y+q)*unit).toFixed(2)}h${unit.toFixed(2)}v${unit.toFixed(2)}h-${unit.toFixed(2)}z`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" role="img" aria-label="툴킷 주소 QR 코드"><rect width="${px}" height="${px}" fill="#fff"/><path d="${path}" fill="#1c1a17"/></svg>`;
+}
+function drawQrOnCanvas(ctx, x, y, size, dark, light){
+  const n = QR_MATRIX.length;
+  const unit = size/n;
+  ctx.fillStyle = light || "#fff"; ctx.fillRect(x,y,size,size);
+  ctx.fillStyle = dark || "#1c1a17";
+  for(let ry=0;ry<n;ry++) for(let cx=0;cx<n;cx++){
+    if(QR_MATRIX[ry][cx]==="1") ctx.fillRect(x+cx*unit, y+ry*unit, Math.ceil(unit), Math.ceil(unit));
+  }
+}
+$("#qrZone").innerHTML = qrSvg(208);
+$("#qrUrl").textContent = URL_APP;
+$("#qrOpen").addEventListener("click",()=>$("#qrModal").classList.add("on"));
+$("#qrClose").addEventListener("click",()=>$("#qrModal").classList.remove("on"));
+$("#qrModal").addEventListener("click",(e)=>{ if(e.target.id==="qrModal") e.currentTarget.classList.remove("on"); });
+$("#qrCopy").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(URL_APP); toast("주소를 복사했습니다."); }
+  catch(e){ toast(URL_APP); }
+});
+
+/* ═══════════════ 결과 카드 PNG ═══════════════ */
+function wrapLines(ctx, text, maxW){
+  const words = String(text).split(/\s+/).filter(Boolean);
+  const lines = []; let line = "";
+  for(const w of words){
+    const test = line? line+" "+w : w;
+    if(ctx.measureText(test).width <= maxW){ line = test; }
+    else {
+      if(line) lines.push(line);
+      if(ctx.measureText(w).width > maxW){
+        let chunk = "";
+        for(const ch of w){
+          if(ctx.measureText(chunk+ch).width > maxW){ lines.push(chunk); chunk = ch; }
+          else chunk += ch;
+        }
+        line = chunk;
+      } else line = w;
+    }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+const FONT = '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+
+function buildCard(opts){
+  // opts: title, badge, sub, bars:[{label,value,max,disp}], blocks:[{label,text}], foot
+  const W = 1080, PAD = 76, INNER = W - PAD*2;
+  const bars = opts.bars||[];
+  const mctx = document.createElement("canvas").getContext("2d");
+  mctx.font = "400 27px "+FONT;
+  const blocks = (opts.blocks||[]).map(b=>{
+    const lines = wrapLines(mctx, b.text, INNER-44);
+    return {label:b.label, lines:lines, h: 94 + 39*(lines.length-1)};
+  });
+  const blockTotal = blocks.reduce((a,b)=>a + b.h + 16, 0);
+  const bodyTop = 285;
+  const H = bodyTop + bars.length*86 + 12 + blockTotal + 230;
+
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d");
+
+  // 종이 바탕
+  x.fillStyle = "#FBF7EE"; x.fillRect(0,0,W,H);
+  x.fillStyle = "#EFE6D4"; x.fillRect(0,0,W,10);
+  x.fillStyle = "#3E5C4B"; x.fillRect(0,10,W,6);
+
+  // 헤더
+  x.fillStyle = "#3E5C4B"; x.font = "800 24px "+FONT;
+  x.fillText("LTP 공통 표준 툴킷", PAD, 86);
+  x.fillStyle = "#857B6C"; x.font = "500 21px "+FONT;
+  x.fillText(opts.badge||"", PAD, 118);
+  x.fillStyle = "#2C2822"; x.font = "800 48px "+FONT;
+  x.fillText(opts.title, PAD, 186);
+  if(opts.sub){
+    x.fillStyle = "#5B544A"; x.font = "400 23px "+FONT;
+    x.fillText(opts.sub, PAD, 226);
+  }
+  const dstr = today();
+  x.fillStyle = "#A9762F"; x.font = "600 21px "+FONT;
+  x.fillText(dstr, W-PAD-x.measureText(dstr).width, 86);
+
+  // 막대
+  let y = bodyTop;
+  for(const b of bars){
+    x.fillStyle = "#2C2822"; x.font = "600 27px "+FONT;
+    x.fillText(b.label, PAD, y+22);
+    const val = b.disp!==undefined? b.disp : b.value;
+    x.fillStyle = "#3E5C4B"; x.font = "800 27px "+FONT;
+    x.fillText(String(val), W-PAD-x.measureText(String(val)).width, y+22);
+    const by = y+34, bw = INNER, bh = 16;
+    x.fillStyle = "#E7DDC9"; roundRect(x,PAD,by,bw,bh,8); x.fill();
+    const ratio = Math.max(0, Math.min(1, (b.value||0)/(b.max||5)));
+    if(ratio>0){
+      const isLow = (b.max===5 && b.value<=2.4);
+      x.fillStyle = isLow ? "#A9762F" : "#3E5C4B";
+      roundRect(x,PAD,by,Math.max(bh, bw*ratio),bh,8); x.fill();
+    }
+    y += 86;
+  }
+
+  // 블록
+  y = bodyTop + bars.length*86 + 12;
+  for(const b of blocks){
+    x.fillStyle = "#FFFFFF";
+    roundRect(x,PAD,y,INNER,b.h,18); x.fill();
+    x.strokeStyle = "#E3D8C4"; x.lineWidth = 2; x.stroke();
+    x.fillStyle = "#3E5C4B"; x.font = "800 21px "+FONT;
+    x.fillText(b.label, PAD+22, y+34);
+    x.fillStyle = "#2C2822"; x.font = "400 27px "+FONT;
+    b.lines.forEach((ln,li)=>{ x.fillText(ln, PAD+22, y+72+li*39); });
+    y += b.h + 16;
+  }
+
+  // 푸터 + QR
+  const footY = H - 172;
+  x.fillStyle = "#E3D8C4"; x.fillRect(PAD, footY-14, INNER, 2);
+  x.fillStyle = "#857B6C"; x.font = "500 21px "+FONT;
+  x.fillText("cozy389-bit.github.io/ltp-toolkit", PAD, footY+38);
+  x.fillStyle = "#5B544A"; x.font = "400 20px "+FONT;
+  if(opts.foot){
+    const fl = wrapLines(x, opts.foot, INNER-190);
+    fl.slice(0,3).forEach((ln,li)=> x.fillText(ln, PAD, footY+72+li*28));
+  }
+  drawQrOnCanvas(x, W-PAD-160, footY-4, 160, "#1c1a17", "#FBF7EE");
+  return c;
+}
+function saveBlob(blob, name){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name; a.rel="noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  toast("결과 카드를 저장했습니다. 저장되지 않으면 이미지를 길게 눌러 저장하세요.");
+}
+function exportCanvas(c, name){
+  if(c.toBlob){
+    c.toBlob(b=>{ if(b) saveBlob(b,name); else toast("카드를 만들지 못했습니다."); },"image/png");
+  } else {
+    const a=document.createElement("a"); a.href=c.toDataURL("image/png"); a.download=name; a.click();
+  }
+}
+
+$("#diagPng").addEventListener("click",()=>{
+  const rows = diagScores();
+  if(rows.filter(r=>r.v).length<7){ toast("일곱 항목에 모두 답하면 결과 카드를 만들 수 있습니다."); return; }
+  const sorted = rows.slice().sort((a,b)=> b.v-a.v || a.id.localeCompare(b.id));
+  const high = sorted[0], low = sorted[sorted.length-1];
+  const highs = rows.filter(r=>r.v===high.v).map(r=>r.s.no+" "+r.s.name).join(", ");
+  const lows = rows.filter(r=>r.v===low.v).map(r=>r.s.no+" "+r.s.name).join(", ");
+  const c = buildCard({
+    title:"우리 집 일곱 시스템 진단",
+    badge:"부록 3의 1) · LTP 현행판 207~208쪽",
+    sub:"1 거의 되지 않는다 · 3 보통 · 5 아주 잘 되고 있다",
+    bars: rows.map(r=>({label:r.s.no+" "+r.s.name, value:r.v, max:5})),
+    blocks:[
+      {label:"지금 잘 돌아가는 시스템", text:highs+" ("+high.v+"점)"},
+      {label:"이번 달 먼저 보완할 시스템", text:lows+" ("+low.v+"점). "+low.s.weak},
+      {label:"읽는 법", text:"점수는 우리 집을 재는 성적표가 아니라, 다음에 신경 쓸 자리를 알려 주는 신호입니다. 한 달에 한 번 같은 표로 다시 봅니다."}
+    ],
+    foot:"부모교육강사 공통 표준 툴킷 · 진단은 아이가 아니라 집의 구조를 봅니다."
+  });
+  exportCanvas(c, "LTP_일곱시스템진단_"+today().replace(/\./g,"")+".png");
+});
+$("#checkPng").addEventListener("click",()=>{
+  const all = checkAverages();
+  if(all.reduce((a,b)=>a+b.count,0)<18){ toast("18문항에 모두 답하면 결과 카드를 만들 수 있습니다."); return; }
+  const sorted = all.slice().sort((a,b)=>a.avg-b.avg || a.tool.id.localeCompare(b.tool.id));
+  const low = sorted[0], high = sorted[sorted.length-1];
+  const tool = DATA.tools.find(t=>t.id===low.tool.id);
+  const highs = all.filter(r=>r.avg===high.avg).map(r=>r.tool.name).join(", ");
+  const lows = all.filter(r=>r.avg===low.avg).map(r=>r.tool.name).join(", ");
+  const c = buildCard({
+    title:"여섯 도구 자가점검",
+    badge:"부록 1 · LTP 현행판 199~202쪽",
+    sub:"1 거의 그렇지 않다 · 3 보통 · 5 매우 그렇다 (우리 아이의 평소 모습)",
+    bars: all.map(r=>({label:r.tool.name, value:r.avg, max:5, disp:r.avg.toFixed(1)})),
+    blocks:[
+      {label:"가장 잘 작동하는 도구", text:highs+" ("+high.avg.toFixed(1)+"점)"},
+      {label:"우선 연습할 도구", text:lows+" ("+low.avg.toFixed(1)+"점). "+(tool?tool.question:"")},
+      {label:"이번 주에 할 한 가지", text:(tool?tool.home:"")},
+      {label:"읽는 법", text:"점수가 낮은 영역은 약점이 아니라, 우리 집 환경이 다음에 신경 써야 할 자리라는 신호입니다. 이 점검은 아이 상태를 읽는 자료이며, 부모교육의 사전·사후 지표로 쓰지 않습니다."}
+    ],
+    foot:"부모교육강사 공통 표준 툴킷 · 회기에서 점수를 공개하지 않습니다."
+  });
+  exportCanvas(c, "LTP_여섯도구자가점검_"+today().replace(/\./g,"")+".png");
+});
+$("#effPng").addEventListener("click",()=>{
+  const rows = effectRows();
+  const paired = rows.filter(r=>r.d!==null);
+  if(!paired.length){ toast("사전과 사후 점수를 넣으면 결과 카드를 만들 수 있습니다."); return; }
+  const best = paired.slice().sort((a,b)=> b.d-a.d || a.i-b.i)[0];
+  const up = paired.filter(r=>r.d>0).length, down = paired.filter(r=>r.d<0).length, same = paired.filter(r=>r.d===0).length;
+  const c = buildCard({
+    title:"부모용 사전·사후 효과",
+    badge:"2차 보완본 부록 C · 부모의 인식·행동·태도",
+    sub:"1 거의 하지 않는다 · 5 거의 늘 한다 (문항별 변화)",
+    bars: paired.map(r=>({label:r.i+". "+r.f.short, value:r.post, max:5, disp:r.pre+"→"+r.post})),
+    blocks:[
+      {label:"변화", text:`올랐다 ${up}문항 · 같다 ${same}문항 · 내려갔다 ${down}문항. 평균은 내지 않고 문항별로 읽습니다.`},
+      {label:"가장 크게 오른 문항", text: best.d>0 ? `${best.i}번 “${best.f.short}” (${best.pre}점→${best.post}점)` : "점수가 오른 문항은 없습니다."},
+      {label:"기관 보고용 문장", text: effSummaryText(rows)},
+      {label:"이유·관찰 메모", text: ST.note && ST.note.trim() ? ST.note.trim() : "이유 한 줄을 함께 적으면 점수만 있을 때보다 설득력이 생깁니다."}
+    ],
+    foot:"부모교육강사 공통 표준 툴킷 · 아이 점수가 아니라 부모의 변화를 봅니다."
+  });
+  exportCanvas(c, "LTP_사전사후효과_"+today().replace(/\./g,"")+".png");
+});
+$("#effCopy").addEventListener("click",async()=>{
+  const txt = effSummaryText(effectRows());
+  if(!txt){ toast("사전과 사후 점수를 넣으면 요약 문장이 만들어집니다."); return; }
+  try{ await navigator.clipboard.writeText(txt); toast("요약 문장을 복사했습니다."); }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("요약 문장을 복사했습니다."); }catch(err){ toast("복사가 되지 않으면 문장을 길게 눌러 선택하세요."); }
+    ta.remove();
+  }
+});
+
+/* ═══════════════ 초기화 버튼 ═══════════════ */
+$("#diagReset").addEventListener("click",()=>{
+  ST.diag={}; save(); renderDiagForm(); renderDiag(); toast("진단 응답을 지웠습니다.");
+});
+$("#checkReset").addEventListener("click",()=>{
+  ST.check={}; save(); renderCheckForm(); renderCheck(); toast("자가점검 응답을 지웠습니다.");
+});
+$("#effReset").addEventListener("click",()=>{
+  ST.effect={}; ST.note=""; save(); renderEffectForm(); renderEffect(); toast("사전·사후 응답을 지웠습니다.");
+});
+
+/* ═══════════════ 시작 ═══════════════ */
+load();
+renderMap();
+renderDiagForm();
+renderCheckForm();
+renderEffectForm();
+renderDiag();
+renderCheck();
+renderEffect();
+(function(){
+  const h = (location.hash||"").replace("#","");
+  if(["map","diag","check","effect"].indexOf(h)>=0) showPanel(h,false);
+})();
+</script>
+</body>
+</html>
