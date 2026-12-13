@@ -13331,6 +13331,16 @@ function tbBind(){
     scr.addEventListener('click', tbClick);
     scr.addEventListener('input', tbInput);
     scr.addEventListener('change', tbInput);
+    /* 휴대폰 키보드가 올라와도 지금 적는 칸이 가려지지 않게 */
+    scr.addEventListener('focusin', function(e){
+      var el = e.target;
+      if (!el || !el.tagName) { return; }
+      var tag = el.tagName.toLowerCase();
+      if (tag !== 'input' && tag !== 'textarea') { return; }
+      window.setTimeout(function(){
+        if (el.scrollIntoView) { el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+      }, 260);
+    });
   }
   var go = $('tbRoomGo');
   if (go) {
